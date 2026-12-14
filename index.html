@@ -1051,7 +1051,8 @@ body{overflow-x:clip}
     <div class="g1-demo">
       <div class="g1-demo-card g1-demo-live">
         <h4>如何用AI 5分钟搞定招生视频？</h4>
-        <video controls playsinline preload="metadata" src="demo1.mp4"></video>
+        <video controls playsinline preload="metadata" data-demo1="parts"></video>
+        <p class="g1-demo-loading" id="demo1Loading" style="margin:0;color:rgba(246,234,209,.75);font-size:12.5px">演示视频加载中…</p>
       </div>
     </div>
 
@@ -2243,6 +2244,33 @@ body{overflow-x:clip}
       fallback();
     }
   });
+})();
+</script>
+<script>
+(function(){
+  var v=document.querySelector('video[data-demo1="parts"]');
+  var note=document.getElementById('demo1Loading');
+  if(!v) return;
+  var N=30, parts=new Array(N), done=0;
+  function fail(){ if(note){ note.textContent='演示视频加载失败，请刷新页面重试'; } }
+  function assemble(){
+    try{
+      var total=0, bins=[];
+      for(var i=0;i<N;i++){ var b=atob(parts[i].trim()); bins.push(b); total+=b.length; }
+      var out=new Uint8Array(total), off=0;
+      for(var j=0;j<N;j++){ var s=bins[j]; for(var k=0;k<s.length;k++){ out[off++]=s.charCodeAt(k); } }
+      v.src=URL.createObjectURL(new Blob([out],{type:'video/mp4'}));
+      if(note){ note.remove(); }
+    }catch(e){ fail(); }
+  }
+  function get(i,tries){
+    fetch('v/part_'+(i<10?'0':'')+i+'.txt').then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); }).then(function(t){
+      parts[i]=t; done++;
+      if(note){ note.textContent='演示视频加载中… '+Math.round(done*100/N)+'%'; }
+      if(done===N) assemble();
+    }).catch(function(){ if(tries<3){ setTimeout(function(){ get(i,tries+1); },800); } else { fail(); } });
+  }
+  for(var i=0;i<N;i++) get(i,0);
 })();
 </script>
 </body>
