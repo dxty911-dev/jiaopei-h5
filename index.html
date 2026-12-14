@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>H5 销售页 V17.0 · 教培独立老师获客私教</title>
+<title>H5 销售页 V17.1 · 教培独立老师获客私教</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -1558,6 +1558,17 @@ body{overflow-x:clip}
   .v17-road{padding:18px}
   .v17-only{padding:20px}
 }
+/* V17.1: 逐句拆解演示 + 按天分工 */
+.v171-split{margin-top:14px}
+.v171-split .pending-note{margin-top:16px}
+.v171-row{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.v171-row:first-of-type{border-top:0}
+.v171-row b{color:var(--gold);font-family:var(--serif);font-size:15px;line-height:1.6}
+.v171-row p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.75}
+.v171-row p strong{color:var(--ink)}
+.g5-node-body p b{color:var(--gold)}
+.g5-node.featured .g5-node-body p b{color:var(--gold-bright)}
+@media (max-width:560px){.v171-row{grid-template-columns:72px 1fr;gap:11px}}
 </style>
 </head>
 <body>
@@ -1572,10 +1583,10 @@ body{overflow-x:clip}
     <div class="v16-hero-inner">
       <span class="v16-eyebrow">给教培独立老师的一封信</span>
       <h1 id="heroTitle">不用拍视频<br class="v16-m-br">不用出镜直播<br>让家长<span class="v16-accent">主动来咨询</span>报课</h1>
-      <p class="v16-hero-sub">我是喜蛋哥，<strong>只带教培独立老师跑通获客，不教泛流量。</strong>别人卖你一门课，我带你跑通一门生意：搜索流量和付费投流只是工具，真正值钱的是我半年里替你做的判断和交付。跑通以后每天稳定有家长主动咨询，账我会在后面算给你看，不喊空口号</p>
+      <p class="v16-hero-sub">我是喜蛋哥，<strong>只带教培独立老师跑通获客，不教泛流量。</strong>这一页我不介绍什么干法，只讲一件事：我如何帮你把获客做起来、如何保障你成功率最高。搜索和投流只是我用的工具，真正值钱的是我半年里替你做的判断和交付</p>
       <div class="v16-stats" aria-label="三个关键数字">
-        <div class="v16-stat"><div class="v16-big">0<small> 次出镜</small></div><div class="v16-lbl">不拍视频、不直播<br>AI 批量生成</div></div>
-        <div class="v16-stat"><div class="v16-big">5<small> 分钟</small></div><div class="v16-lbl">AI 生成一条<br>招生视频</div></div>
+        <div class="v16-stat"><div class="v16-big">0<small> 次出镜</small></div><div class="v16-lbl">不拍视频、不直播<br>我帮你把视频做出来</div></div>
+        <div class="v16-stat"><div class="v16-big">5<small> 分钟</small></div><div class="v16-lbl">我带你做出一条<br>能发的招生视频</div></div>
         <div class="v16-stat"><div class="v16-big">5–7<small> 天</small></div><div class="v16-lbl">跑出第一批<br>家长主动咨询</div></div>
       </div>
       <div class="v16-identity">
@@ -1584,7 +1595,7 @@ body{overflow-x:clip}
           <div class="v16-id-name">喜蛋哥</div>
         </div>
         <div class="v16-id-body">
-          <p>我做营销快 10 年，2019 年开始做知识付费，靠自然流量做到每年 300 万利润；2023 年全面转向付费投流，2023~2024 年靠这套打法做到年利润 1000W。我现在只做一件事：带教培独立老师，把这套我自己真金白银跑通的获客打法，落到你的学科、你的城市</p>
+          <p>我做营销快 10 年，2019 年开始做知识付费，靠自然流量做到每年 300 万利润；2023 年全面转向付费投流，2023~2024 年靠投流做到年利润 1000W。我现在只做一件事：带教培独立老师，把我自己真金白银跑通的获客办法，落到你的学科、你的城市</p>
         </div>
       </div>
     </div>
@@ -1620,13 +1631,13 @@ body{overflow-x:clip}
           <p class="intro-lead">老师，你能看到这封信，应该是刷到了我的广告，加进来想看看：我这个人到底靠不靠谱、为什么非找我学不可，能不能帮你招到学生</p>
           <p>我知道你心里真正想问的是五件事。这封信就按这五问往下写</p>
           <ol class="intro-questions">
-            <li>这套干法有没有说的那么有效？</li>
+            <li>你真能帮我把获客做起来吗？</li>
             <li>靠不靠谱？</li>
             <li>能不能帮我拿到结果？</li>
             <li>报了私教，你怎么保障我拿到结果？</li>
             <li>找别人学投流、学搜索，不也一样吗？为什么非找你学？</li>
           </ol>
-          <p>每一条，我都先给你看演示，再讲清为什么，最后告诉你报了私教我怎么确保你做得出来。你看完，再决定要不要跟我一对一聊</p>
+          <p>每一条，我都先给你看我带学员的演示，再讲清我怎么做，最后告诉你报了私教我怎么保障你做得出来。不能演示的话我不说。你看完，再决定要不要跟我一对一聊</p>
           <div class="intro-quote"><p>跑通以后，每天稳定有家长主动咨询；咨询量能放大到多少，取决于你的<b>城市、学科、客单价和投放预算</b>。后面我会把账算给你看，不跟你喊空口号</p></div>
           <p>你想想招生主动权在自己手里是什么感觉：不用等转介绍、不用看机构脸色分生源，寒暑假前不焦虑；学生多了，你敢涨价、敢拒绝不合适的学生，把精力放回教学本身</p>
           <p class="intro-close"><span class="mk-hl">先杀掉四条弯路，再讲我怎么带你拿到结果</span></p>
@@ -1649,30 +1660,30 @@ body{overflow-x:clip}
     <div class="v17-roads">
       <article class="v17-road">
         <div class="v17-road-head"><span class="v17-road-x" aria-hidden="true">✕</span><h3>自己摸索</h3><span class="v17-tag">试错最贵</span></div>
-        <p>内容怎么写、关键词怎么挖、投哪条视频、数据怎么看，全靠你自己烧钱试。投流费烧掉几万，咨询没来几个，一年时间还搭进去了。自己摸索不是不花钱，是花得最贵、还最慢</p>
+        <p>内容怎么写、词怎么挖、投哪条、数据怎么看，全靠你自己烧钱试。钱烧掉几万，咨询没来几个，一年时间还搭进去了。自己摸索不是不花钱，是花得最贵、还最慢</p>
       </article>
       <article class="v17-road">
         <div class="v17-road-head"><span class="v17-road-x" aria-hidden="true">✕</span><h3>买投流课</h3><span class="v17-tag">只教花钱</span></div>
-        <p>投流老师教你后台怎么点、预算怎么设、人群怎么选。但家长为什么看完愿意咨询、招生内容怎么设计，他不懂教培，也教不了你。结果就是钱花出去了，视频有人看，私信没人问课</p>
+        <p>投流老师只教你后台怎么点、预算怎么设。但招生内容怎么设计、家长为什么看完愿意问课，他不懂教培，教不了你。结果钱花出去了，视频有人看，私信没人问课</p>
       </article>
       <article class="v17-road">
         <div class="v17-road-head"><span class="v17-road-x" aria-hidden="true">✕</span><h3>学短视频 IP</h3><span class="v17-tag">坚持不下来</span></div>
-        <p>要出镜、要直播、要熬几个月起号期，还要赌平台给不给你推。你本来就不想露脸，坚持不了三个月就放弃了，前面投入的时间和钱全打水漂</p>
+        <p>要出镜、要直播、要熬几个月起号，还要赌平台给不给你推。你本来就不想露脸，坚持不了三个月就放弃，投入全打水漂</p>
       </article>
       <article class="v17-road">
         <div class="v17-road-head"><span class="v17-road-x" aria-hidden="true">✕</span><h3>买录播课</h3><span class="v17-tag">没人管你</span></div>
-        <p>听的时候热血沸腾，回去一做全是问题。你的学科、你的城市、你的数据，没人帮你看；卡在哪一步，没人告诉你怎么改。最后不了了之，课买了一堆，客户一个没有</p>
+        <p>听的时候热血沸腾，回去一做全是问题。你的学科、你的城市、你的数据，没人帮你看，卡住没人告诉你怎么改。最后课买了一堆，客户一个没有</p>
       </article>
     </div>
     <div class="v17-only">
       <p>剩下能走通的只有一条：<strong>有人带你把招生内容、搜索、投流三件事一起跑通</strong>，卡住有人当场解决。这就是我的私教在做的事</p>
     </div>
-    <h3 class="v17-moat-title">我凭什么带你？就凭这四样，别人给不了</h3>
+    <h3 class="v17-moat-title">我凭什么带你？不喊口号，就看这四样演示</h3>
     <div class="v17-moat">
-      <div class="v17-moat-item"><span class="v17-moat-no">壹</span><div><b>懂家长掏钱心理</b><p>我研究的是消费心理学，会设计家长看完就想咨询的招生内容，这是投流老师没有的</p></div></div>
-      <div class="v17-moat-item"><span class="v17-moat-no">贰</span><div><b>只做教培独立老师</b><p>不教泛流量、不带网红，只带你这一个人群，方法全是冲着招生去的</p></div></div>
-      <div class="v17-moat-item"><span class="v17-moat-no">叁</span><div><b>现成资产直接交付</b><p>AI 按你的风格调教好、10 条学科招生模板现成给你，不是让你从零研究</p></div></div>
-      <div class="v17-moat-item"><span class="v17-moat-no">肆</span><div><b>一对一陪跑判断力</b><p>投哪条、数据怎么调、账划不划算，我陪你一起判断，录播课给不了这个</p></div></div>
+      <div class="v17-moat-item"><span class="v17-moat-no">壹</span><div><b>一条招生文案逐句拆解</b><p>哪句筛人、哪句让家长想问价、哪句收咨询，我拆给你看，旁边配评论区全是问报名多少钱的截图</p></div></div>
+      <div class="v17-moat-item"><span class="v17-moat-no">贰</span><div><b>给学员调教好的 AI 样例</b><p>风格、配音按学员喜好调好，他打几个字就能批量出片，你看样例就知道跟自己瞎用 AI 差在哪</p></div></div>
+      <div class="v17-moat-item"><span class="v17-moat-no">叁</span><div><b>学科招生模板节选</b><p>10 条模板露几条给你看，你看得见摸得着，报了私教按你的学科整套给你，不用从零试错</p></div></div>
+      <div class="v17-moat-item"><span class="v17-moat-no">肆</span><div><b>指导记录和投流后台</b><p>学员卡在哪、我怎么带他过去的记录摆给你看；我自己投流的消耗和结果也摆出来，数字有出处</p></div></div>
     </div>
   </section>
 
@@ -1685,10 +1696,10 @@ body{overflow-x:clip}
       </div>
       <h2 id="overviewTitle">找我学，你拿到这 5 件事</h2>
     </div>
-    <p class="lead">下面一条一条拆：每条先说你自己做、找别人学卡在哪，再看我替你做什么、我保障什么。方法讲一分，我的交付讲三分</p>
+    <p class="lead">下面一条一条拆：每条先说你自己做、找别人学卡在哪，再看我替你做什么、我保障什么。干法只是工具，我如何帮你做成，才是这一页要讲的</p>
     <div class="five-grid">
       <div class="five-card"><span class="no">01</span><h3>不用拍视频</h3><p>AI 我按你的风格调教好，你只管打字</p></div>
-      <div class="five-card"><span class="no">02</span><h3>家长主动咨询</h3><p>招生文案结构我按家长掏钱心理设计</p></div>
+      <div class="five-card"><span class="no">02</span><h3>家长主动咨询</h3><p>我陪你把招生文案改到家长愿意问课</p></div>
       <div class="five-card"><span class="no">03</span><h3>获客稳定</h3><p>关键词我带你挖，投哪条我帮你挑</p></div>
       <div class="five-card"><span class="no">04</span><h3>成功率高</h3><p>一对一带做，卡住语音找我</p></div>
       <div class="five-card wide"><span class="no">05</span><h3>5～7天就能看到效果</h3><p>前 7 天我按天带你跑，不用熬起号期</p></div>
@@ -1700,40 +1711,40 @@ body{overflow-x:clip}
       <span class="chapter-ghost" aria-hidden="true">01</span>
       <div class="chapter-row">
         <span class="chapter-badge" aria-hidden="true">1</span>
-        <span class="chapter-label">第一条</span>
+        <span class="chapter-label">第一条 · 不用出镜</span>
       </div>
-      <h2 id="gate1Title">为什么不用拍视频、不用出镜、不用直播？</h2>
-      <p class="lead">你自己研究 AI，大概率死在工具上：提示词不会写、克隆声音不像、做出来不像你。这一关我直接替你把出镜这件事取消——<strong>AI 我按你的风格调教好，招生文案结构我给你设计好，你只管在手机上打字</strong>，5 分钟出一条招生视频</p>
+      <h2 id="gate1Title">我如何帮你不用出镜<br>就把视频做出来？</h2>
+      <p class="lead">你自己研究 AI，大概率死在工具上：提示词不会写、克隆声音不像、做出来不像你。所以这一关不是教你用 AI，是我直接帮你把出镜这件事取消——<strong>AI 我按你的风格调教好，招生文案我陪你定好，你只管在手机上打字</strong>，5 分钟拿到一条能发的招生视频</p>
     </div>
 
     <div class="g1-demo">
       <div class="g1-demo-card">
-        <span class="g1-demo-tag">演示位 1 · 待替换真实录屏</span>
+        <span class="g1-demo-tag">演示位 1 · 待替换我带学员的真实录屏</span>
         <span class="g1-demo-side">演示视频 · 待替换</span>
         <span class="g1-play" aria-hidden="true"></span>
-        <h4>如何用AI 5分钟搞定招生视频？</h4>
+        <h4>我帮学员调教 AI：他打几个字，5 分钟拿到能发的视频</h4>
         <div class="g1-progress" aria-hidden="true"><i></i></div>
       </div>
     </div>
 
     <ul class="g1-points">
-      <li><strong>全程不用动手，甚至不用打开电脑。</strong>手机上打字告诉它你的需求，剩下的它全部自动完成</li>
-      <li><strong>文案也不用你写。</strong>AI 直接生成专门用于教培获客的招生文案，几分钟一条</li>
-      <li><strong>批量出片。</strong>以前大半天不一定做出一条，现在<strong> 1 小时批量做出十几条</strong>，一个人干完以前一个团队的活</li>
+      <li><strong>我先把 AI 按他的学科和风格调好。</strong>他不用打开电脑，手机上打字告诉它需求，剩下的全部自动完成</li>
+      <li><strong>文案我陪他定好结构，不用他自己憋。</strong>AI 按定好的模板生成招生文案，几分钟一条</li>
+      <li><strong>我带他批量出片。</strong>以前大半天不一定做出一条，现在<strong> 1 小时做出十几条</strong>，一个人干完以前一个团队的活</li>
     </ul>
 
     <div class="g1-demo">
       <div class="g1-demo-card">
-        <span class="g1-demo-tag">演示位 2 · 待替换真实录屏</span>
+        <span class="g1-demo-tag">演示位 2 · 待替换我带学员的真实录屏</span>
         <span class="g1-demo-side">演示视频 · 待替换</span>
         <span class="g1-play" aria-hidden="true"></span>
-        <h4>如何用AI批量生成招生文案？</h4>
+        <h4>我帮学员定招生文案：输入年级、城市，批量生成</h4>
         <div class="g1-progress" aria-hidden="true"><i></i></div>
       </div>
     </div>
 
     <div class="g1-why">
-      <p class="g1-why-q">这条做法好在哪里</p>
+      <p class="g1-why-q">我帮你取消掉的是什么</p>
       <p class="g1-why-problem">以前教培老师短视频做不起来，是被执行困住了</p>
       <ul class="g1-why-list" aria-label="被执行困住的几个问题">
         <li>不敢出镜</li>
@@ -1743,23 +1754,23 @@ body{overflow-x:clip}
         <li>拍几条没咨询就放弃了</li>
       </ul>
       <div class="g1-why-arrow" aria-hidden="true">↓</div>
-      <p class="g1-why-solve"><strong>这套干法直接把这几大问题全部解决了</strong></p>
+      <p class="g1-why-solve"><strong>这几件事我直接帮你全部取消掉，不用你自己扛</strong></p>
     </div>
 
 
     <div class="panel g1-steps-panel">
-      <h3>你真正要做的只有三步</h3>
+      <h3>我带你做，你真正要做的只有三步</h3>
       <div class="g1-step">
-        <div class="g1-step-head"><span class="g1-step-no">1</span><h4>AI设计招生文案</h4></div>
-        <p>输入年级、城市，几分钟生成</p>
+        <div class="g1-step-head"><span class="g1-step-no">1</span><h4>我帮你定招生文案</h4></div>
+        <p>模板我给、结构我陪你改，你输入年级、城市就能批量生成</p>
       </div>
       <div class="g1-step">
-        <div class="g1-step-head"><span class="g1-step-no">2</span><h4>克隆你的声音</h4></div>
-        <p>给AI一条你的声音</p>
+        <div class="g1-step-head"><span class="g1-step-no">2</span><h4>我帮你克隆声音</h4></div>
+        <p>你给我一条声音，我调到像你、调到你点头为止</p>
       </div>
       <div class="g1-step">
-        <div class="g1-step-head"><span class="g1-step-no">3</span><h4>AI 5分钟出片</h4></div>
-        <p>手机打字提需求，自动生成</p>
+        <div class="g1-step-head"><span class="g1-step-no">3</span><h4>你打字，5 分钟拿到视频</h4></div>
+        <p>手机打字提需求，剩下的我调好的 AI 全部搞定</p>
       </div>
     </div>
 
@@ -1827,8 +1838,8 @@ body{overflow-x:clip}
         <span class="chapter-badge" aria-hidden="true">2</span>
         <span class="chapter-label">第 2 关 · 内容转化</span>
       </div>
-      <h2 id="gate2Title">为什么家长看完这种视频<br>就想主动咨询报课？</h2>
-      <p class="lead">投流课只教你把视频送到家长面前，送到了家长不咨询，钱就白花。家长愿不愿意问课，看的是内容——<span class="mk-hl">这套招生文案结构，是我按家长掏钱心理设计的</span>，播放不高也能来咨询</p>
+      <h2 id="gate2Title">我如何帮你做出家长看完<br>主动咨询的视频？</h2>
+      <p class="lead">投流课只教你把视频送到家长面前，送到了家长不咨询，钱就白花。家长愿不愿意问课，看的是内容。这一关我不喊口号，<span class="mk-hl">我把一条招生文案逐句拆给你看</span>，再配上评论区，你自己判断</p>
     </div>
 
     <div class="evidence demo-grid demo-pair" aria-label="干货视频与招生视频左右对比演示">
@@ -1838,11 +1849,19 @@ body{overflow-x:clip}
       </article>
       <article class="demo portrait">
         <div class="demo-visual"><span class="demo-tag">演示 · 待放招生视频与评论区</span><span class="play" aria-hidden="true"></span><span class="demo-index">04</span></div>
-        <div class="demo-caption"><h3>我教的招生视频</h3><p>评论区全是问怎么报名、多少钱</p></div>
+        <div class="demo-caption"><h3>我帮学员做的招生视频</h3><p>评论区全是问怎么报名、多少钱</p></div>
       </article>
     </div>
 
-    <h3 class="chapter-title">为什么我这种视频能吸引家长主动咨询？</h3>
+    <div class="panel v171-split">
+      <h3>我把一条招生文案逐句拆给你看</h3>
+      <div class="v171-row"><b>第一句</b><p><strong>筛人。</strong>点名年级、学科和孩子最急的问题，没需求的划走，正在找老师的家长立刻停下来</p></div>
+      <div class="v171-row"><b>中间几句</b><p><strong>让家长想问价。</strong>说清孩子为什么一直没进步、再拖下去会怎样，再让他看到解决办法就在你这里</p></div>
+      <div class="v171-row"><b>最后一句</b><p><strong>收咨询。</strong>不求点赞关注，直接给一个现在就问清楚的理由：适不适合、多少钱、怎么上课</p></div>
+      <p class="pending-note"><span class="pending">待放素材</span> 一条真实招生文案逐句拆解（原句 + 每句在干什么），旁边配这条视频评论区全是问报名、多少钱的截图</p>
+    </div>
+
+    <h3 class="chapter-title">我帮学员做的视频，为什么家长看完就来问课？</h3>
 
     <div class="contrast">
       <article class="contrast-card bad">
@@ -1851,7 +1870,7 @@ body{overflow-x:clip}
         <p>只能让家长“觉得讲的不错”，点赞、收藏，然后划走。私信里没人问课</p>
       </article>
       <article class="contrast-card good">
-        <small>✓ 招生型内容</small>
+        <small>✓ 我帮学员做的内容</small>
         <h3>筛家长 + 建信任 + 给理由</h3>
         <p>家长看到自己孩子的问题，直接问“怎么报名”“多少钱”“能不能跟上”</p>
       </article>
@@ -1865,7 +1884,7 @@ body{overflow-x:clip}
           <p>获客的逻辑非常简单：你发出去的短视频，就像一张发出去的传单。<span class="mk-hl">传单设计得吸引人，家长看完才会咨询你</span>；传单设计得普通，就像马路上的垃圾传单，别人看一眼就扔了</p>
           <p>大多数老师做的短视频，问题恰恰出在这里。你发的都是：教学过程、干货知识、观点认知，家长看完觉得“讲得不错”，给你点个赞、点个关注，然后就划走了，<span class="mk-wave">根本不会找你咨询课程</span></p>
           <span class="mk-note">问题出在这 ↓</span>
-          <p>我看过无数老师的短视频账号，有的做了好几年，每天最多 3 到 5 个家长咨询，多数时候一个都没有；还有的老师干脆就是一顿乱发，毫无规律。问题不是你课讲得不好，而是<span class="mk-hl">内容没有按家长花钱的心理顺序设计</span></p>
+          <p>我看过无数老师的短视频账号，有的做了好几年，每天最多 3 到 5 个家长咨询，多数时候一个都没有；还有的老师干脆就是一顿乱发，毫无规律。问题不是你课讲得不好，而是<span class="mk-hl">内容根本不是冲着招生设计的</span></p>
           <div class="mk-sticky"><p>记住：你做短视频是为了招生，不是来做网红的</p></div>
           <p>做不到让家长看完就来咨询，一条视频跑出几十万播放，对独立老师来说没有意义。反过来，一条视频哪怕只有几百个播放，但看的都是正在找老师的家长，看完直接来问价格、问能不能试听，<span class="mk-hl-green">这才是能让你赚钱的内容</span></p>
           <p>如果做不到这一点，你每天做再多的短视频内容，都是在<span class="mk-wave">给平台打工，属于用爱发电</span>，没有任何意义</p>
@@ -1873,10 +1892,10 @@ body{overflow-x:clip}
         </div>
 
         <div class="deep-part">
-          <div class="deep-head"><span class="deep-no">02</span><h4>我教你做的内容，为什么家长看完就来问课程？</h4></div>
-          <p>我带出来的老师做的内容，<span class="mk-u">完全是冲着招生去设计的</span>。我把我们的视频拆开给你看，其实就干了3件事</p>
+          <div class="deep-head"><span class="deep-no">02</span><h4>我陪你做的内容，家长看完为什么就来问课？</h4></div>
+          <p>我带学员做的内容，<span class="mk-u">完全是冲着招生去做的</span>。就是上面拆给你看的那条，其实就干了 3 件事</p>
           <div class="deep-structure">
-            <h5>我教的招生视频，直戳家长的心窝！</h5>
+            <h5>筛人、勾欲望、收咨询，就这三件事</h5>
             <div class="structure-rows">
               <div class="structure-row">
                 <span class="when">开头</span>
@@ -1895,21 +1914,15 @@ body{overflow-x:clip}
         </div>
 
         <div class="deep-part">
-          <div class="deep-head"><span class="deep-no">03</span><h4>为什么我能保障你设计出这种内容？</h4></div>
-          <p>我做营销快10年了，获客和销售是我最擅长的事情。我从来不研究怎么让内容跑出更多流量，那没用！<span class="mk-hl">我只研究消费心理学，说白了就是研究人性</span></p>
-          <ul class="question-list">
-            <li>家长看到什么，会产生好奇，愿意停下来看完</li>
-            <li>家长看到什么，会觉得你靠谱、值得信任</li>
-            <li>家长看到什么，会觉得这件事不能再拖了，现在就要问清楚</li>
-            <li>家长听到什么介绍，会愿意马上掏钱</li>
-          </ul>
-          <p>带过学生的老师都懂这个道理：你懂学生的心理，你就知道怎么说话他愿意听，怎么表达他能从“完全不开窍”变成“爱上这门课”，怎么相处他会反复找你续课。这靠的<span class="mk-wave">不是讲课能力，而是你对心理和人性的理解</span></p>
-          <p>招生内容也是一样</p>
+          <div class="deep-head"><span class="deep-no">03</span><h4>我不喊懂家长，你看演示就知道</h4></div>
+          <p>你教了这么多年，肯定也懂家长。所以我不跟你喊「我懂家长心理」——喊了也证实不了，你听了也不会信</p>
+          <p>你直接看上面那条文案的逐句拆解和评论区截图：哪句让家长停下来、哪句让他想问价、哪句让他私信，摆在那，<span class="mk-hl">结论你自己下</span></p>
+          <p>报了私教也一样，我不让你回去自己悟：模板我给、第一批文案我陪你逐句改、改到能发为止。做不出来，卡在哪直接语音找我</p>
           <span class="mk-note">记住这句 ↓</span>
           <div class="conclusion-band psych-band">
-            <p class="psych-lead"><strong>能直接招生的内容，不是把知识点讲得多全，而是<span class="mk-circle gold long">按家长愿意花钱的心理顺序</span>去设计</strong></p>
+            <p class="psych-lead"><strong>能直接招生的内容，就看这三件事做没做到</strong></p>
             <ol class="psych-steps">
-              <li><b>先</b><span>让他觉得<span class="mk-hl">“这说的就是我家孩子”</span></span></li>
+              <li><b>先</b><span>筛出想买课的家长，让他觉得<span class="mk-hl">“这说的就是我家孩子”</span></span></li>
               <li><b>再</b><span>让他相信<span class="mk-hl">“这个老师懂问题出在哪”</span></span></li>
               <li><b>最后</b><span>给他一个<span class="mk-hl">现在就咨询的理由</span></span></li>
             </ol>
@@ -1981,12 +1994,12 @@ body{overflow-x:clip}
         <span class="chapter-badge" aria-hidden="true">3</span>
         <span class="chapter-label">第 3 关 · 获客稳定</span>
       </div>
-      <h2 id="gate3Title">为什么我能让你获客非常稳定？<br>每天都有家长主动咨询？</h2>
-      <p class="lead">自己投流最怕两件事：词挖不对、钱投错视频。这两件我都陪你做——<span class="mk-u">关键词我带你挖，投哪条我帮你挑，数据我陪你看</span>，稳定来自结构，不靠爆一条</p>
+      <h2 id="gate3Title">我如何帮你每天稳定<br>有家长咨询？</h2>
+      <p class="lead">自己投流最怕两件事：词挖不对、钱投错视频。这两件我都陪你做——<span class="mk-u">关键词我带你挖，投哪条我帮你挑，数据我陪你看</span>。稳定不是靠爆一条，是我带你把两条获客管道建起来</p>
     </div>
 
     <div class="panel">
-      <h3>家长报课前，真的会搜这些词</h3>
+      <h3>我带你挖的，就是家长报课前真会搜的词</h3>
       <div class="search-examples" aria-label="家长搜索词例子">
         <span>杭州少儿编程哪里好</span>
         <span>杭州数学提升选哪里</span>
@@ -1998,205 +2011,81 @@ body{overflow-x:clip}
         <div class="formula"><small>词式一 · 找老师</small><p>城市 + 学科<br>+ 怎么选 / 哪里好 / 老师推荐</p></div>
         <div class="formula"><small>词式二 · 解问题</small><p>年级 + 学科<br>+ 跟不上怎么办</p></div>
       </div>
-      <p class="keyword-result">AI 批量出内容后，可以把约 <b>100 个</b>高频词逐个铺开。家长换着搜，翻来翻去都可能看到你</p>
+      <p class="keyword-result">我带你把约 <b>100 个</b>高频词逐个铺开。家长换着搜，翻来翻去都可能看到你</p>
     </div>
 
     <div class="evidence demo-grid">
       <article class="demo wide">
         <div class="demo-visual"><span class="demo-tag">演示 · 待放现场搜索录屏</span><span class="play" aria-hidden="true"></span><span class="demo-index">07</span></div>
-        <div class="demo-caption"><h3>现场搜几个家长词，看排在前面的内容</h3><p>不切账号、不提前准备，结果页不剪辑</p></div>
+        <div class="demo-caption"><h3>我带学员铺的搜索内容，现场搜给你看</h3><p>不切账号、不提前准备，结果页不剪辑</p></div>
       </article>
     </div>
 
     <details class="fold">
-      <summary><span><span class="fold-title">完整讲解：为什么你天天拍视频，还是缺客户？</span><span class="fold-hint">推荐流量的内幕 · 商业周期 · 搜索与投流两条路</span></span></summary>
+      <summary><span><span class="fold-title">完整讲解：我如何帮你把稳定获客建起来</span><span class="fold-hint">我带你挖词 · 帮你挑投哪条 · 陪你看数据</span></span></summary>
       <div class="fold-body deep">
         <div class="deep-part">
-          <div class="deep-head"><span class="deep-no">01</span><h4>为什么我能这么稳，而大多数老师天天拍视频，客户却今天有、明天没？</h4></div>
-          <p>因为大多数老师死磕的是推荐流量。推荐流量最大的问题是<strong><span class="mk-wave">不稳定、不可持续</span></strong>：你今天发一条，运气好跑了一点播放量，但是平台不会给你一直推荐新流量进来，你只能接着发新的，新内容很快又没有流量了</p>
-          <div class="g3-loop" aria-label="推荐流量的死循环">
-            <span>发一条新内容</span><i>→</i><span>运气好跑一点播放</span><i>→</i><span>流量很快停了</span><i>→</i><span>只能再发新的</span><i>→</i><span class="end">一停下来就没客户</span>
+          <div class="deep-head"><span class="deep-no">01</span><h4>我带你挖词，陪你把搜索内容铺出去</h4></div>
+          <p>工具先一句话说清：我带你做的搜索和投流，<span class="mk-hl">不用起号、不用赌平台推流</span>，家长主动搜能找到你，花钱投本地马上能看到你。剩下的，全是我怎么带你把这两件事做成</p>
+          <div class="g3-benefits">
+            <div class="g3-benefit">
+              <span class="b-no">01</span>
+              <div>
+                <h5>按你的城市、学科、年级，我带你挖词</h5>
+                <p>不让你自己猜家长搜什么。我陪你把家长报课前真会搜的词一个个列出来，定先铺哪些、哪些往后放</p>
+              </div>
+            </div>
+            <div class="g3-benefit">
+              <span class="b-no">02</span>
+              <div>
+                <h5>词怎么放进文案，我陪你定</h5>
+                <p>词定好，我陪你把词植入招生文案，再用调好的 AI 批量生成视频。铺多少、铺多快，我按你的情况排，你只管打字确认</p>
+              </div>
+            </div>
+            <div class="g3-benefit">
+              <span class="b-no">03</span>
+              <div>
+                <h5>铺完我陪你看，哪些词真带来咨询</h5>
+                <p>不是铺完就不管了。哪些词有人搜、有人问，哪些没动静，我陪你一起看，没用的换掉，有用的继续补</p>
+              </div>
+            </div>
           </div>
-          <p>这就导致你永远在忙着做新内容，换那么一点可怜的曝光</p>
-          <div class="g3-stat">
-            <b>90%</b>
-            <p>关键是 <span class="mk-circle">90%</span> 的情况下，多数人发出去的内容根本没人看</p>
-          </div>
-
-          <h5 class="g3-subhead">你知道为什么出现这些情况吗？背后的内幕超乎你的预料</h5>
-          <p>因为不管是抖音、小红书还是视频号，平台自己不生产内容，全靠创作者贡献内容来帮它留住用户。2023 年之前平台缺内容，你随便拍一条它都会给你大量推流；如今各大平台完全不缺内容了，连大学毕业生找不到工作都去做自媒体，你想想它凭什么还要白送你流量</p>
-          <p>到了这个阶段，平台都会想尽办法把流量卖掉，<span class="mk-hl">把真正有消费能力、舍得花钱的流量卖给付费投流的人</span>。给你免费推流，你把客户拿去招生赚钱，平台一分钱好处都捞不到，它怎么可能做这种蠢事</p>
-          <div class="mk-sticky"><p>你只站在自己的角度看，你就是局中人，你永远看不透给你做局的那个人</p></div>
-          <p>所以 2025 年、2026 年但凡做过短视频的都能感觉到，推荐流量比前几年<span class="mk-u">难做了很多很多</span>，不是一点</p>
-
         </div>
 
         <div class="deep-part">
-          <div class="deep-head"><span class="deep-no">02</span><h4>我能看透这些，是因为我经历过好几次商业周期的变化</h4></div>
-          <div class="deep-structure g3-cycle">
-            <h5>从2015年到现在，淘宝、公众号、小红书这几波，我都是自己一路做过来的</h5>
-            <div class="timeline">
-              <div class="timeline-row"><time>2015</time><div><h4>淘宝</h4><p>那时候随便刷刷单，店铺就有流量；后来免费流量几乎没有了，只有充钱开直通车投流，平台才给流量</p></div></div>
-              <div class="timeline-row"><time>2017</time><div><h4>公众号</h4><p>那时候 10 万+ 的爆文还容易做；到后来，想要腾讯的流量，就得买腾讯广告</p></div></div>
-              <div class="timeline-row"><time>2019–2022</time><div><h4>小红书</h4><p>我转战小红书，靠免费流量做到了<b><span class="mk-circle">年利润 300 万</span></b></p></div></div>
-              <div class="timeline-row cycle-profit-row"><time>2023~2024</time><div><h4>平台全面商业化，我全面转向付费投流</h4><p>到这时候，商业广告已经极度成熟了，想要流量就得付费投薯条、聚光、千帆。我就是在这个阶段靠付费投流，把年利润做到了</p><p class="cycle-profit-line"><b>1000W</b><span>2023~2024 年靠投流做到的年利润</span></p></div></div>
-              <div class="timeline-row"><time>现在</time><div><h4>视频号 · 抖音 · 小红书</h4><p>到现在，视频号、抖音、小红书，都已经走到了这一步</p></div></div>
-            </div>
-          </div>
-          <p class="g3-pull">看到了吗？这些周期我都一路经历过。<span class="mk-u">历史都在重演</span></p>
-          <div class="g3-stop">
-            <h5>所以不要再花时间研究这些</h5>
-            <div class="g3-stop-chips" aria-label="不要再研究的方向">
-              <span>真人出镜做个人 IP</span><span>开直播</span><span>爆款文案</span><span>钩子开头</span><span>拍摄剪辑</span><span>打光</span><span>起号</span>
-            </div>
-            <p><span class="mk-hl">这些努力在趋势面前一文不值</span>，所有真正能够拿到结果的人，都要顺应趋势</p>
-          </div>
-
-          <span class="mk-note">记住这句 ↓</span>
-          <div class="g3-manifesto">
-            <h5 class="g3-manifesto-title">我的主张</h5>
-            <p>跟 99% 教短视频的人反着来：<strong>放弃推荐流量，只做<span class="mk-circle gold long">搜索流量 + 付费投流</span></strong></p>
-          </div>
-        </div>
-
-        <div class="deep-part g3-road">
-          <span class="g3-road-tag">第一条路</span>
-          <div class="deep-head" style="margin-top:12px"><span class="deep-no">03</span><h4>搜索流量，是 24 小时不休息的招生管道</h4></div>
-          <p>我为什么说：放弃推荐流量，转做搜索流量？这条路对独立老师来说有三个巨大的好处</p>
+          <div class="deep-head"><span class="deep-no">02</span><h4>我帮你挑投哪条，不让你自己乱投</h4></div>
+          <p>投流这条路我自己真金白银走过：2023～2024 年我靠付费投流把年利润做到了 <b><span class="mk-circle">1000W</span></b>。所以哪条值得投、哪条是白花钱，我陪你判断，不让你拿自己的钱试错</p>
+          <p class="pending-note"><span class="pending">待放素材</span> 我自己的投流后台消耗与结果截图，数字有出处你再信</p>
           <div class="g3-benefits">
             <div class="g3-benefit">
               <span class="b-no">01</span>
               <div>
-                <h5>搜索流量来的客户，付费意向极强，成交极其痛快</h5>
-                <p>你想想，一个家长在刷视频的时候，他只是无聊打发时间；但打开搜索框主动搜的家长，说明他家孩子正遇到学习问题，此刻非常着急、就是带着解决问题的需求来的。<span class="mk-hl-green">他是主动来找你的，不是你硬推销拉过来的</span>。这种家长加到微信，根本不需要你费尽口舌铺垫，很多聊不了几句就直接付款报课了</p>
+                <h5>从铺出去的内容里，我帮你挑</h5>
+                <p>先看哪些视频已经有人问课、家长对不对口，挑表现好的出来投，不拿没验证过的内容直接砸钱</p>
               </div>
             </div>
             <div class="g3-benefit">
               <span class="b-no">02</span>
               <div>
-                <h5>内容一次弄好，长期给你带新客户进来</h5>
-                <p>怎么拿搜索流量？方法非常简单：你在做招生内容的时候，把家长报课之前高频搜索的那些关键词植入进去。比如说</p>
-                <div class="search-examples" aria-label="高频搜索关键词例子">
-                  <span>杭州少儿编程哪里好</span>
-                  <span>杭州数学提升选哪里</span>
-                  <span>杭州英语老师推荐</span>
-                </div>
-                <p>这些词本身就自带流量，每天都有大量本地家长在搜索。哪怕平台一丁点推荐流量都不给你，你的视频也能源源不断地被人搜到。这就相当于你建了一条<span class="mk-u">全自动的获客管道</span>：今天发出去的内容，未来半年、一年，只要家长还在搜，它就一直在给你带客户进来。<span class="mk-hl-green">你在上课、在睡觉，它都在工作</span></p>
+                <h5>先小预算只投同城，验证了再说</h5>
+                <p>只投你城市的家长，先验证单个咨询多少钱、家长质量怎么样。账算得过来再放大，算不过来就停</p>
               </div>
             </div>
             <div class="g3-benefit">
               <span class="b-no">03</span>
               <div>
-                <h5>靠数量实现“关键词霸屏”，形成包围式信任</h5>
-                <p>你不是只能做一个关键词。AI <span class="mk-circle">5 分钟</span>就能生成一条招生内容，意味着你可以把家长高频搜的一百个关键词，全部批量做成招生内容铺出去。你想想那个画面：当你有了一百个关键词内容铺在平台上，那就相当于你的招生传单已经把本地家长彻底包围了</p>
-                <div class="g3-surround" aria-label="一百个关键词包围本地家长">
-                  <div class="s-head"><b>100</b><span>个关键词内容铺出去<br>家长换着搜，看到的都是你</span></div>
-                  <ul>
-                    <li><span>搜「初二数学跟不上怎么办」</span><em>看到你</em></li>
-                    <li><span>搜「一对一补习怎么选」</span><em>看到你</em></li>
-                    <li><span>搜「本地靠谱数学老师」</span><em>还是看到你</em></li>
-                  </ul>
-                </div>
-                <p style="margin-top:14px">翻来翻去全是你的内容，这种包围式触达，家长对你的<span class="mk-wave">信任和买课欲望基本直接拉满</span></p>
+                <h5>放大还是暂停，我陪你定</h5>
+                <p>想多招学生就加预算，忙不过来就暂停。节奏你说了算，判断我陪你做</p>
               </div>
-            </div>
-          </div>
-
-          <div class="g3-shots">
-            <h5>现场展示：搜索结果页，排在前面的全是招生内容</h5>
-            <p>在搜索框输入“地区 + 学科”相关关键词后，排在最前面的全是你或学员老师发出的招生内容，直观体现“搜索霸屏”效果</p>
-            <div class="g3-shot-grid" aria-label="搜索结果页截图占位">
-              <article class="g3-shot">
-                <div class="g3-shot-bar">杭州数学提升选哪里</div>
-                <div class="g3-shot-body"><span class="pending">待放真实截图</span><span class="play" aria-hidden="true"></span></div>
-                <div class="g3-shot-cap">搜索结果页截图 1：前排全是招生内容</div>
-              </article>
-              <article class="g3-shot">
-                <div class="g3-shot-bar">初二数学跟不上怎么办</div>
-                <div class="g3-shot-body"><span class="pending">待放真实截图</span><span class="play" aria-hidden="true"></span></div>
-                <div class="g3-shot-cap">搜索结果页截图 2：换个词，还是你</div>
-              </article>
-              <article class="g3-shot">
-                <div class="g3-shot-bar">本地靠谱数学老师</div>
-                <div class="g3-shot-body"><span class="pending">待放真实截图</span><span class="play" aria-hidden="true"></span></div>
-                <div class="g3-shot-cap">搜索结果页截图 3：包围式信任</div>
-              </article>
             </div>
           </div>
         </div>
 
-        <div class="deep-part g3-road">
-          <span class="g3-road-tag">第二条路</span>
-          <div class="deep-head" style="margin-top:12px"><span class="deep-no">04</span><h4>付费投流，花钱买确定性的客户</h4></div>
-          <p>除了搜索流量，我们还有第二把武器，就是<strong><span class="mk-hl">付费投流放大</span></strong>。很多老师一听“投流”两个字就害怕，觉得那是大机构烧钱玩的，其实付费投流反而是最省心、最确定的来客户办法</p>
-          <span class="mk-note">先看我的证据 ↓</span>
-          <p>我自己的经历就是证据：2019 年我开始做知识付费，前几年做自然流量，做到每年 300 万左右利润就上不去了，因为自然流量解决不了稳定、批量、可持续获客。从 2023 年我全面转向付费投流，2023～2024 年将近一年，我总共只发了 15 条短视频，靠持续给这 15 条投流加热，卖出去 300 多个 6 万块的高客单课程，刨去投流成本实打实<span class="mk-circle">超过 1000 万</span></p>
-          <div class="g3-data" aria-label="作者本人投流经历数据">
-            <div class="g3-data-cell"><b>15 条</b><span>短视频持续投流加热</span></div>
-            <div class="g3-data-cell"><b>300+</b><span>个课程卖出去</span></div>
-            <div class="g3-data-cell"><b>6 万</b><span>单个课程客单价</span></div>
-            <div class="g3-data-cell"><b>1000万+</b><span>刨去投流成本后</span></div>
-          </div>
-          <p class="g3-data-cap">作者本人 2023～2024 年近一年的经历</p>
-          <p>我靠这笔收入在杭州站稳了脚跟，全款买了车子房子。如果继续做自然流量，<span class="mk-wave">无论如何不可能卖出 300 个 6 万块的课程</span></p>
-
-          <h5 class="g3-benefits-title">投流对你有四个好处</h5>
-          <div class="g3-benefits">
-            <div class="g3-benefit">
-              <span class="b-no">01</span>
-              <div>
-                <h5>不用天天死磕新内容，5 条好视频就能一直获客</h5>
-                <p>当你跑出 5 条能带来家长咨询的视频，就不用天天做新内容了。把这 5 条拿去投流，它就能源源不断给你带来新客户。你在睡觉、旅游、带孩子的时候，<span class="mk-hl-green">它也在源源不断地帮你获取新客户</span>，免费的推荐流量完全做不到这一点</p>
-              </div>
-            </div>
-            <div class="g3-benefit">
-              <span class="b-no">02</span>
-              <div>
-                <h5>付费投流可以随时放大和暂停</h5>
-                <p>想放大流量，加钱就能放大；不想投了，停了就行。自然流量不是你想放大就能放大的，<span class="mk-u">流量放大不了，你的利润规模就做不上去</span></p>
-              </div>
-            </div>
-            <div class="g3-benefit">
-              <span class="b-no">03</span>
-              <div>
-                <h5>只要投入产出比划算，就直接花钱买客户，不存在“做不起来”</h5>
-                <p>你做独立老师，就是自己创业当老板。做生意最重要的不是省钱，是投入产出比。<span class="mk-u">划算就放大，不划算就停</span>，就这么简单</p>
-                <div class="g3-roi" aria-label="投入产出比">
-                  <span>花 1 块钱投流</span><i>→</i><span>招到学生赚回 2 块、3 块</span><i>→</i><span>直接花钱买精准流量</span>
-                </div>
-                <p style="margin-top:14px">就没必要自己苦哈哈找客户</p>
-              </div>
-            </div>
-            <div class="g3-benefit">
-              <span class="b-no">04</span>
-              <div>
-                <h5>可以只投同城，咨询天然精准</h5>
-                <p>自然流量发出去，平台推给全国的人，绝大多数对你没用。付费投流可以<span class="mk-hl">只让你的城市、甚至你周边的家长看到</span>，来的咨询都是你接得住的学生，不浪费一分钱</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="g3-pipes">
-            <p>所以我之所以能让你「稳定获客」，不是靠某条视频突然爆了，而是<strong><span class="mk-hl-green">两条管道一起工作</span></strong></p>
-            <div class="g3-pipe-grid">
-              <div class="g3-pipe">
-                <small>管道一 · 搜索流量</small>
-                <h5>每天承接主动找老师的家长</h5>
-                <p>家长带着问题主动搜，搜到的就是你铺好的招生内容</p>
-                <span class="pipe-mode">长期积累</span>
-              </div>
-              <div class="g3-pipe dark">
-                <small>管道二 · 付费投流</small>
-                <h5>按你的预算和城市持续放大</h5>
-                <p>只投同城家长，预算多少、投给谁，你说了算</p>
-                <span class="pipe-mode">即时可控</span>
-              </div>
-            </div>
-            <div class="g3-pipe-arrow" aria-hidden="true">↓</div>
-            <div class="g3-pipe-result">
-              <p>每天有家长主动咨询，是这个结构运转的<strong><span class="mk-circle gold">必然结果，不是运气</span></strong></p>
-            </div>
-          </div>
+        <div class="deep-part">
+          <div class="deep-head"><span class="deep-no">03</span><h4>我陪你看数据，稳定是这么跑出来的</h4></div>
+          <p>每天有没有咨询、咨询成本涨没涨、哪条视频在带人，我陪你一起盯。数据一变，我告诉你改词、改文案还是调预算，不让你一个人对着后台猜</p>
+          <p>卡在哪一步，直接语音，我现场告诉你怎么调整</p>
+          <div class="mk-sticky"><p>稳定不是赌一条视频爆，是我带你把挖词、挑投、看数据这个循环一周一周跑起来</p></div>
         </div>
       </div>
     </details>
@@ -2307,7 +2196,7 @@ body{overflow-x:clip}
         </svg>
       </span>
       <div class="assurance-kicker">私教给你的保障</div>
-      <h3>报了私教，我怎么确保你把<br>两条获客管道跑起来？</h3>
+      <h3>报了私教，我怎么确保你<br>每天有家长咨询？</h3>
       <p class="assurance-promise">不是把方法讲完，就让你回去自己试</p>
       <div class="assurance-list">
         <div class="assurance-item">
@@ -2351,13 +2240,13 @@ body{overflow-x:clip}
   <span class="chapter-badge" aria-hidden="true">4</span>
   <span class="chapter-label">第 4 关 · 成功率高</span>
 </div>
-<h2 id="gate4Title" class="title-long">为什么我的私教成功率很高？<br>多数老师学完都能拿到结果</h2>
+<h2 id="gate4Title" class="title-long">我如何保障你成功率最高？<br>多数老师学完都能拿到结果</h2>
 <p class="lead">先看我实际交付给学员的东西——这些是我的交付，不是方法演示。找别人学，你拿不到这些</p>
 </div>
 <div class="g4-deliveries" aria-label="私教实际交付演示">
 <article class="g4-delivery">
 <div class="g4-delivery-head"><span class="d-no">01</span><div>
-<h3>为学员调教好的 AI 样例</h3>
+<h3>我给学员调教好的 AI 样例</h3>
 <p>第一个，这是我给一位老师调教好的 AI 出的视频，风格、配音都是按他的喜好调的，他拿到手就能直接批量出片</p>
 </div></div>
 <div class="g4-visual"><span class="demo-tag">演示 · 待放真实样例</span>
@@ -2371,7 +2260,7 @@ body{overflow-x:clip}
 </article>
 <article class="g4-delivery">
 <div class="g4-delivery-head"><span class="d-no">02</span><div>
-<h3>学科 10 条招生模板节选</h3>
+<h3>我给学员的学科招生模板节选</h3>
 <p>第二个，这是某个学科 10 条招生模板里的几条，你看它是怎么一句一句让家长停下来、信任你、来咨询的</p>
 </div></div>
 <div class="g4-visual"><span class="demo-tag">演示 · 待放模板节选</span>
@@ -2385,7 +2274,7 @@ body{overflow-x:clip}
 </article>
 <article class="g4-delivery">
 <div class="g4-delivery-head"><span class="d-no">03</span><div>
-<h3>语音 / 聊天指导记录</h3>
+<h3>我带学员的语音 / 聊天指导记录</h3>
 <p>第三个，这是我和学员的语音指导记录，他卡在哪、我怎么带他过去的，你可以直接看到</p>
 </div></div>
 <div class="g4-visual"><span class="demo-tag">演示 · 待放指导记录</span>
@@ -2406,47 +2295,32 @@ body{overflow-x:clip}
 </div>
 </div>
 <details class="fold">
-<summary><span><span class="fold-title">完整讲解</span><span class="fold-hint">为什么我的私教成功率很高？多数老师学完都能拿到结果</span></span></summary>
+<summary><span><span class="fold-title">完整讲解</span><span class="fold-hint">我如何保障你成功率最高？多数老师学完都能拿到结果</span></span></summary>
 <div class="fold-body deep">
 <div class="deep-part">
-<div class="deep-head"><span class="deep-no">01</span><h4>第一个原因：我只教你做搜索流量和付费投流，从来不教你做免费推荐流量</h4></div>
-<p>你回想一下，以前学的短视频课，为什么学完做不起来？因为<span class="mk-u">它们教的都是推荐流量</span>。推荐流量能不能做起来要看你：</p>
-<div class="g4-chips" aria-label="推荐流量的不确定因素"><span>会不会出镜</span><span>镜头感好不好</span><span>文案写得怎么样</span><span>熬过几个月起号期</span><span>平台给不给你推</span><span>哪条能不能爆</span></div>
-<p>每一个环节都是不确定的，任何一个卡住，你就做不起来。说白了，推荐流量是在<span class="mk-wave">拼老师的个人能力，再加上赌运气</span></p>
-<div class="g4-manifesto"><p>我只教你做<strong><span class="mk-circle gold">搜索流量+付费投流</span></strong></p></div>
-<div class="g3-stat"><b>≈100%</b><p>尤其是付费投流，它几乎是 <span class="mk-circle">100%</span> 的成功率。为什么</p></div>
-<div class="g3-benefits">
-<div class="g3-benefit"><span class="b-no">一</span><div><h5>不需要起号</h5><p>新账号也一样，<span class="mk-hl">今天充钱，今天平台就把你的招生视频推给精准的家长</span>，不用熬几个月等账号起来</p></div></div>
-<div class="g3-benefit"><span class="b-no">二</span><div><h5>不需要你个人能力有多强</h5><p>你不用会出镜，不用会写爆款，不用懂算法。你不是在跟几百万创作者抢免费流量，<span class="mk-u">你是在花钱买流量</span></p></div></div>
-<div class="g3-benefit"><span class="b-no">三</span><div><h5>只要充钱，就能拿到精准客资</h5><p>平台就是靠卖流量赚钱的，你付钱，它就一定给你流量；你还能<span class="mk-hl">选城市、选人群</span>，只让本地有孩子上学的家长看到</p></div></div>
-</div>
-<div class="g4-ladder" aria-label="投流预算阶梯">
-<div class="g4-step"><small>今天</small><b>100 块</b><span>获取一批精准客户</span></div>
-<div class="g4-step"><small>明天还想要</small><b>再花 100</b><span>继续拿一批</span></div>
-<div class="g4-step"><small>后天想招更多</small><b>200 块</b><span>加预算就行</span></div>
-</div>
-<p><span class="mk-hl-green">想要多少客户，加预算就行</span>，只要你带得过来。自然流量你想要 50 个客户相当难，投流没有难度，只需要加预算即可</p>
-<span class="mk-note">记住这句 ↓</span>
-<div class="mk-sticky"><p>所以从根子上，就不存在「学完以后做不起来」的可能性，对不对？你要做的，是把钱花在能带来咨询的视频上，这一步我陪你一起做</p></div>
+<div class="deep-head"><span class="deep-no">01</span><h4>第一个原因：工具我只说一句，成功率不靠工具喊</h4></div>
+<p>我选搜索加付费投流来保障你，只因为它<span class="mk-hl">不用起号、不用赌平台推流</span>——家长主动搜能找到你，花钱投本地马上能看到你。工具就这一句，成功率靠下面我怎么带你一步步验证</p>
 </div>
 <div class="deep-part">
-<div class="deep-head"><span class="deep-no">02</span><h4>第二个原因：搜索流量吃的是刚需，不是赌算法</h4></div>
-<div class="g4-search" aria-label="家长搜索词例子">
-<div><i>⌕</i>某某年级数学跟不上怎么办</div>
-<div><i>⌕</i>本地英语老师推荐</div>
-</div>
-<p>家长搜这些词，<span class="mk-hl">需求是每天客观存在的</span>。只要有孩子在上学，就有家长在搜，跟平台推不推你没关系</p>
-<p>你用 AI 把这些高频搜索词批量铺开，铺一个就多一个被搜到的机会。<strong><span class="mk-hl-green">结果是靠数量堆出来的，不是靠运气碰出来的</span></strong></p>
+<div class="deep-head"><span class="deep-no">02</span><h4>第二个原因：我用分阶段验证保障你，不让你一把全押</h4></div>
+<p>我不跟你喊成功率有多高。我带你分三关走，每一关先验证、再往下走，钱花在哪一步、值不值，你都看得清清楚楚</p>
+<ul class="g4-checklist">
+<li><span><strong>第一关先铺搜索</strong>：我带你挖词铺内容，先验证你这个学科、这个城市，家长到底搜不搜、问不问</span></li>
+<li><span><strong>第二关小额投本地</strong>：我帮你挑视频小预算验证，先算清单个家长咨询多少钱、家长对不对口</span></li>
+<li><span><strong>第三关账算清再放大</strong>：划算就加预算放大；算不过来就停下来，我陪你改词、改文案，不硬烧</span></li>
+<li><span><strong>每一关我都陪你看数据</strong>：过一关再进下一关，卡住直接语音，我现场告诉你怎么调整</span></li>
+</ul>
+<p>这样走，风险被切成一小段一小段，你不用一上来就把钱和时间全押上</p>
 </div>
 <div class="deep-part">
-<div class="deep-head"><span class="deep-no">03</span><h4>第三个原因：最容易劝退老师的门槛，全被 AI 拆掉了</h4></div>
+<div class="deep-head"><span class="deep-no">03</span><h4>第三个原因：最容易劝退你的门槛，我逐个帮你拆掉</h4></div>
 <p>很多老师不是不想做，是<span class="mk-wave">死在了第一步</span>：不敢出镜，没时间拍剪，憋不出文案，拍几条就放弃了</p>
 <div class="g4-threshold">
 <div class="g4-threshold-card"><small>× 以前的门槛</small><ul><li>不敢出镜</li><li>没时间拍剪</li><li>憋不出文案</li><li>拍几条就放弃</li></ul></div>
 <div class="g4-threshold-arrow" aria-hidden="true">→</div>
-<div class="g4-threshold-card good"><small>✓ 在这套干法里</small><ul><li>手机打字告诉 AI 需求</li><li>AI 自动写教培招生文案</li><li>用你的声音直接生成视频</li><li>不用露脸、不用剪辑</li></ul></div>
+<div class="g4-threshold-card good"><small>✓ 在我这里</small><ul><li>手机打字，AI 我已调好</li><li>招生文案我陪你定、模板我给</li><li>声音我帮你克隆调好</li><li>不用露脸、不用剪辑</li></ul></div>
 </div>
-<p>在这套干法里，这些门槛全都不存在了。手机上打字告诉 AI 你的需求，它就能自动写出教培招生文案，再用你的声音直接生成视频，不用露脸，不用剪辑，<strong><span class="mk-circle">一个小时十几条</span></strong></p>
+<p>在我这里，这些门槛我逐个帮你拆掉：AI 我先调好，你手机上打字提需求，它就按定好的模板出招生文案，再用我帮你克隆的声音生成视频，不用露脸，不用剪辑，<strong><span class="mk-circle">一个小时十几条</span></strong></p>
 </div>
 <div class="deep-part">
 <div class="deep-head"><span class="deep-no">04</span><h4>第四个原因：报了私教，不是丢给你一套录播课让你回去自己摸索</h4></div>
@@ -2465,9 +2339,9 @@ body{overflow-x:clip}
 <div class="g4-contrast">
 <h3 class="chapter-title">老师以前做不起来，<br>在我这里怎么解决</h3>
 <div class="g4-contrast-head"><span>× 老师以前做不起来的原因</span><span>✓ 在我这里怎么解决</span></div>
-<div class="g4-row"><div class="g4-cell"><small>× 以前做不起来</small>做推荐流量，拼个人能力 + 赌运气</div><div class="g4-row-arrow" aria-hidden="true">→</div><div class="g4-cell good"><small>✓ 在我这里</small>只做搜索流量和付费投流，充钱就有精准客资</div></div>
-<div class="g4-row"><div class="g4-cell"><small>× 以前做不起来</small>不敢出镜、没时间拍剪</div><div class="g4-row-arrow" aria-hidden="true">→</div><div class="g4-cell good"><small>✓ 在我这里</small>AI 用你的声音直接生成视频，不露脸，手机打字就能做</div></div>
-<div class="g4-row"><div class="g4-cell"><small>× 以前做不起来</small>不会写招生文案</div><div class="g4-row-arrow" aria-hidden="true">→</div><div class="g4-cell good"><small>✓ 在我这里</small>AI 直接生成教培营销文案，加上对应学科 10 条招生模板</div></div>
+<div class="g4-row"><div class="g4-cell"><small>× 以前做不起来</small>做推荐流量，拼个人能力 + 赌运气</div><div class="g4-row-arrow" aria-hidden="true">→</div><div class="g4-cell good"><small>✓ 在我这里</small>我带你分阶段验证，算清账再放大</div></div>
+<div class="g4-row"><div class="g4-cell"><small>× 以前做不起来</small>不敢出镜、没时间拍剪</div><div class="g4-row-arrow" aria-hidden="true">→</div><div class="g4-cell good"><small>✓ 在我这里</small>我帮你克隆声音生成视频，不露脸，手机打字就能做</div></div>
+<div class="g4-row"><div class="g4-cell"><small>× 以前做不起来</small>不会写招生文案</div><div class="g4-row-arrow" aria-hidden="true">→</div><div class="g4-cell good"><small>✓ 在我这里</small>我陪你定招生文案，再给你对应学科 10 条招生模板</div></div>
 <div class="g4-row"><div class="g4-cell"><small>× 以前做不起来</small>学完回去落不了地</div><div class="g4-row-arrow" aria-hidden="true">→</div><div class="g4-cell good"><small>✓ 在我这里</small>一对一带着做，卡在哪语音现场解决</div></div>
 </div>
 <div class="conclusion-band g4-conclusion">
@@ -2519,8 +2393,8 @@ body{overflow-x:clip}
   <span class="chapter-badge" aria-hidden="true">5</span>
   <span class="chapter-label">第 5 关 · 见效快</span>
 </div>
-<h2 id="gate5Title">为什么见效快，<br>5～7天就能看到效果？</h2>
-<p class="lead">见效快不是因为方法神，是因为顺序我替你排好了：前 7 天我按天带你跑，你不用自己摸</p>
+<h2 id="gate5Title">我如何带你 5～7 天<br>跑出第一批咨询？</h2>
+<p class="lead">见效快不是因为工具神，是因为顺序我替你排好了：前 7 天我按天带你跑，每天我做什么、你做什么，都写得明明白白，你不用自己摸</p>
 </div>
 
 <ol class="g5-timeline" aria-label="从启动到第一批家长咨询的七天记录">
@@ -2528,48 +2402,48 @@ body{overflow-x:clip}
 <span class="g5-dot" aria-hidden="true"></span>
 <div class="g5-node-body">
 <div class="g5-node-head"><span class="g5-day">第 1 天</span><h3>定方向</h3></div>
-<p>理清学科、年级段、城市，整理出第一批家长高频搜索的关键词；录一条声音，把 AI 调成喜欢的风格</p>
+<p><b>我做什么：</b>陪你理清学科、年级段、城市，带你挖第一批家长高频搜索的关键词，把 AI 按你喜欢的风格调好<br><b>你做什么：</b>把课程情况告诉我，录一条声音给我</p>
 </div>
 </li>
 <li class="g5-node">
 <span class="g5-dot" aria-hidden="true"></span>
 <div class="g5-node-body">
 <div class="g5-node-head"><span class="g5-day">第 2 天</span><h3>出内容</h3></div>
-<p>用 AI 写好招生文案、批量生成视频，一个小时十几条，第一批关键词的内容就做出来了</p>
+<p><b>我做什么：</b>陪你定招生文案，带你用调好的 AI 批量生成视频，一个小时十几条<br><b>你做什么：</b>手机打字提需求，确认第一批关键词的内容</p>
 </div>
 </li>
 <li class="g5-node">
 <span class="g5-dot" aria-hidden="true"></span>
 <div class="g5-node-body">
 <div class="g5-node-head"><span class="g5-day">第 3 天</span><h3>铺出去</h3></div>
-<p>第一批招生视频发布上线；同时挑表现好的视频，开小预算只投本地</p>
+<p><b>我做什么：</b>陪你把第一批招生视频发布上线，帮你挑表现好的视频，开小预算只投本地<br><b>你做什么：</b>照着清单发布，接住开始进来的家长咨询</p>
 </div>
 </li>
 <li class="g5-node featured">
 <span class="g5-dot" aria-hidden="true"></span>
 <div class="g5-node-body">
 <div class="g5-node-head"><span class="g5-day">第 3～7 天</span><h3>看咨询</h3></div>
-<p>投流当天就有本地家长看到视频，搜索结果里也开始能搜到自己的内容，私信开始出现主动来问课的家长</p>
+<p><b>我做什么：</b>陪你看咨询和数据，该调整的当场调整，卡住直接语音解决<br><b>你做什么：</b>回复主动来问课的家长，把咨询接住</p>
 </div>
 </li>
 </ol>
 
 <details class="fold">
-<summary><span><span class="fold-title">完整讲解</span><span class="fold-hint">为什么别人做短视频要熬3～6个月，我的私教5～7天就能看到效果？</span></span></summary>
+<summary><span><span class="fold-title">完整讲解</span><span class="fold-hint">我如何带你 5～7 天跑出第一批咨询，别人为什么要熬 3～6 个月</span></span></summary>
 <div class="fold-body deep">
 <div class="deep-part">
-<div class="deep-head"><span class="deep-no">01</span><h4>付费投流根本不用经历起号期</h4></div>
-<p>做免费流量，新账号前面发的内容基本没人看，你得熬 <span class="mk-circle">3～6 个月</span>起号，很多人熬不到那一天就放弃了。付费投流不用起号，今天充钱，今天平台就把你的视频推给本地精准家长</p>
+<div class="deep-head"><span class="deep-no">01</span><h4>我带你跳过起号期，不用熬 3～6 个月</h4></div>
+<p>别人做免费流量，新账号前面基本没人看，要熬 <span class="mk-circle">3～6 个月</span>起号，很多人熬不到那一天就放弃了。我带你投本地不用起号，今天充钱，今天平台就把你的视频推给本地精准家长</p>
 <div class="mk-sticky"><p>最耗时间的那段路，直接跳过了</p></div>
 <div class="g5-vs" aria-label="起号期对比">
 <div class="g5-vs-card bad"><small>免费推荐流量</small><b>熬 3～6 个月</b><span>新账号前面基本没人看，很多人熬不到那一天就放弃</span></div>
-<div class="g5-vs-card good"><small>付费投流</small><b>5～7 天见效果</b><span>今天充钱，今天就推给本地精准家长，不用起号</span></div>
+<div class="g5-vs-card good"><small>我带你投本地</small><b>5～7 天见效果</b><span>今天充钱，今天就推给本地精准家长，不用起号</span></div>
 </div>
 </div>
 
 <div class="deep-part">
-<div class="deep-head"><span class="deep-no">02</span><h4>内容生产几乎不花时间</h4></div>
-<p>以前一条视频写稿、拍摄、剪辑，折腾一两天，一周也就做出两三条。现在 AI 写文案，<span class="mk-circle">5 分钟</span>出一条视频，一个小时十几条，<span class="mk-hl">前两天就能把第一批高频搜索关键词的内容全部铺出去</span></p>
+<div class="deep-head"><span class="deep-no">02</span><h4>我帮你把内容生产压到几乎不花时间</h4></div>
+<p>以前一条视频写稿、拍摄、剪辑，折腾一两天，一周也就做出两三条。现在我调好的 AI 按定好的文案出片，<span class="mk-circle">5 分钟</span>一条，一个小时十几条，<span class="mk-hl">前两天我就能带你把第一批高频搜索关键词的内容全部铺出去</span></p>
 <div class="g5-stats" aria-label="内容生产速度">
 <div class="g5-stat"><b>5 分钟</b><span>出一条视频</span></div>
 <div class="g5-stat"><b>十几条</b><span>一个小时批量生成</span></div>
@@ -2592,7 +2466,7 @@ body{overflow-x:clip}
 <div class="g5-honest">
 <small>我也跟你说句实在话</small>
 <p>5～7 天看到效果，指的是<strong><span class="mk-circle gold long">跑出第一批精准家长主动来咨询</span></strong>，不是 7 天就把班招满</p>
-<p class="g5-honest-next">但这第一批咨询，意味着你的视频、关键词和投流都跑通了。接下来要做的，就是把关键词铺得更多，把能出咨询的视频拿去加大投流，咨询会越来越多</p>
+<p class="g5-honest-next">这就是分阶段验证：先跑通第一批咨询，证明你的视频、关键词和投流都通了，再把关键词铺得更多、把能出咨询的视频加大投流。风险切小了，你敢迈第一步，咨询也会越来越多</p>
 </div>
 </div>
 </details>
@@ -2632,7 +2506,7 @@ body{overflow-x:clip}
 <div class="assurance-item"><span class="a-no">03</span><div><h4>第 3 天 · 陪你发布、挑片投本地</h4><p>陪你把第一批招生视频发布上线，带你挑表现好的视频，开小预算只投本地</p></div></div>
 <div class="assurance-item"><span class="a-no">04</span><div><h4>第 3～7 天 · 陪你看咨询与数据</h4><p>陪你一起看家长咨询和投流、搜索数据，该调整的当场调整；卡在哪一步，直接语音解决</p></div></div>
 </div>
-<p class="assurance-close">前 7 天我来保障你跑通：<strong>方向我陪你定对，内容我陪你出，只投本地急着找老师的家长</strong>，不靠运气靠顺序</p>
+<p class="assurance-close">前 7 天我来保障你跑通：<strong>方向我陪你定对，内容我陪你出，先跑通第一批咨询再放大</strong>，不靠运气靠顺序</p>
 </div>
 </section>
 
@@ -2664,7 +2538,7 @@ body{overflow-x:clip}
       <h3>报了私教，你拿到这 8 样东西</h3>
       <ul class="delivery-list">
         <li>专属 AI（提前调好）</li>
-        <li>AI 招生文案工具</li>
+        <li>我调教好的文案生成（不用自己写）</li>
         <li>10 条学科招生模板</li>
         <li>一对一改招生内容</li>
         <li>本地搜索关键词布局</li>
@@ -2871,7 +2745,7 @@ body{overflow-x:clip}
     }
 
     outputText.value =
-      "老师你好，我想一对一聊聊这套获客干法适不适合我\n" +
+      "老师你好，我想一对一聊聊你带我做获客适不适合我\n" +
       "1. 学科和年级：" + (subject || "（待填写）") + "\n" +
       "2. 所在城市 / 招生方式：" + (city || "（待填写）") + "\n" +
       "3. 现在的生源情况：" + (source || "（待填写）") + "\n" +
