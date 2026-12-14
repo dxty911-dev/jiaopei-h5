@@ -1507,6 +1507,23 @@ body{overflow-x:clip}
   .deep-part p.cycle-profit-line{gap:2px 12px;margin-top:10px;padding-top:10px}
   .cycle-profit-line span{font-size:14px}
 }
+
+/* ===== V16.4：首屏数字协调 + 主张标题 + 投流好处标题 ===== */
+.v16-big{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:34px;font-weight:800;letter-spacing:.01em;line-height:1.15;color:#e3bc6b}
+.v16-big small{font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.02em;color:#f2ead6;margin-left:3px}
+.v16-lbl{margin-top:7px}
+.g3-manifesto .g3-manifesto-title{margin:0 0 16px;color:#fff7e5;font-family:var(--serif);font-size:clamp(30px,7.5vw,38px);font-weight:900;line-height:1.25;letter-spacing:.1em;text-indent:.1em}
+.g3-manifesto .g3-manifesto-title:after{content:"";display:block;width:40px;height:3px;margin:14px auto 0;border-radius:99px;background:var(--gold-bright)}
+.g3-benefits-title{margin:36px 0 2px;color:var(--ink);font-family:var(--serif);font-size:clamp(23px,6vw,28px);font-weight:900;line-height:1.4;letter-spacing:-.015em}
+.g3-benefits-title:before{content:"";display:block;width:34px;height:3px;margin-bottom:14px;border-radius:99px;background:var(--gold)}
+@media (max-width:560px){
+  .v16-stat{padding:15px 5px 13px}
+  .v16-big{font-size:27px}
+  .v16-big small{font-size:12.5px}
+  .v16-lbl{font-size:11.5px;margin-top:6px}
+  .g3-manifesto{padding:28px 20px}
+  .g3-benefits-title{margin-top:30px}
+}
 </style>
 </head>
 <body>
@@ -1878,7 +1895,7 @@ body{overflow-x:clip}
           </div>
         </div>
       </div>
-      <p class="assurance-close">私教的目标不是把你变成营销高手，而是把复杂事情简单化，简单到照着做就能推进。<strong>你负责提供真实教学经验，我负责把它变成家长愿意咨询的内容结构</strong></p>
+      <p class="assurance-close">私教的目标不是把你变成营销高手，而是把复杂事情简单化，简单到照着做就能推进</p>
     </div>
   </section>
 
@@ -1962,8 +1979,8 @@ body{overflow-x:clip}
 
           <span class="mk-note">记住这句 ↓</span>
           <div class="g3-manifesto">
-            <small>我的主张</small>
-            <p>我的主张跟外面 99% 教短视频的人完全反着来：<strong>彻底放弃推荐流量，只做<span class="mk-circle gold long">搜索流量 + 付费投流</span></strong></p>
+            <h5 class="g3-manifesto-title">我的主张</h5>
+            <p>跟 99% 教短视频的人反着来：<strong>放弃推荐流量，只做<span class="mk-circle gold long">搜索流量 + 付费投流</span></strong></p>
           </div>
         </div>
 
@@ -2048,17 +2065,24 @@ body{overflow-x:clip}
           <p class="g3-data-cap">作者本人 2023～2024 年近一年的经历</p>
           <p>我靠这笔收入在杭州站稳了脚跟，全款买了车子房子。如果继续做自然流量，<span class="mk-wave">无论如何不可能卖出 300 个 6 万块的课程</span></p>
 
-          <p>投流对你有三个好处</p>
+          <h5 class="g3-benefits-title">投流对你有四个好处</h5>
           <div class="g3-benefits">
             <div class="g3-benefit">
               <span class="b-no">01</span>
               <div>
-                <h5>不用天天死磕新内容，5 条好视频就能一直用</h5>
+                <h5>不用天天死磕新内容，5 条好视频就能一直获客</h5>
                 <p>当你跑出 5 条能带来家长咨询的视频，就不用天天做新内容了。把这 5 条拿去投流，它就能源源不断给你带来新客户。你在睡觉、旅游、带孩子的时候，<span class="mk-hl-green">它也在源源不断地帮你获取新客户</span>，免费的推荐流量完全做不到这一点</p>
               </div>
             </div>
             <div class="g3-benefit">
               <span class="b-no">02</span>
+              <div>
+                <h5>付费投流可以随时放大和暂停</h5>
+                <p>想放大流量，加钱就能放大；不想投了，停了就行。自然流量不是你想放大就能放大的，<span class="mk-u">流量放大不了，你的利润规模就做不上去</span></p>
+              </div>
+            </div>
+            <div class="g3-benefit">
+              <span class="b-no">03</span>
               <div>
                 <h5>只要投入产出比划算，就直接花钱买客户，不存在“做不起来”</h5>
                 <p>你做独立老师，就是自己创业当老板。做生意最重要的不是省钱，是投入产出比。<span class="mk-u">划算就放大，不划算就停</span>，就这么简单</p>
@@ -2069,7 +2093,7 @@ body{overflow-x:clip}
               </div>
             </div>
             <div class="g3-benefit">
-              <span class="b-no">03</span>
+              <span class="b-no">04</span>
               <div>
                 <h5>可以只投同城，咨询天然精准</h5>
                 <p>自然流量发出去，平台推给全国的人，绝大多数对你没用。付费投流可以<span class="mk-hl">只让你的城市、甚至你周边的家长看到</span>，来的咨询都是你接得住的学生，不浪费一分钱</p>
@@ -2252,7 +2276,7 @@ body{overflow-x:clip}
   <span class="chapter-badge" aria-hidden="true">4</span>
   <span class="chapter-label">第 4 关 · 成功率高</span>
 </div>
-<h2 id="gate4Title" class="title-long">为什么找我学私教成功率很高？<br>多数老师学完都能拿到结果？</h2>
+<h2 id="gate4Title" class="title-long">为什么我的私教成功率很高？<br>多数老师学完都能拿到结果</h2>
 <p class="lead">先看我私教里实际交付给学员的东西</p>
 </div>
 <div class="g4-deliveries" aria-label="私教实际交付演示">
@@ -2307,7 +2331,7 @@ body{overflow-x:clip}
 </div>
 </div>
 <details class="fold">
-<summary><span><span class="fold-title">完整讲解</span><span class="fold-hint">为什么我敢说，找我学私教，多数老师学完都能拿到结果？</span></span></summary>
+<summary><span><span class="fold-title">完整讲解</span><span class="fold-hint">为什么我的私教成功率很高？多数老师学完都能拿到结果</span></span></summary>
 <div class="fold-body deep">
 <div class="deep-part">
 <div class="deep-head"><span class="deep-no">01</span><h4>第一个原因：我只教你做搜索流量和付费投流，从来不教你做免费推荐流量</h4></div>
