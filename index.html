@@ -1483,6 +1483,30 @@ body{overflow-x:clip}
   .g4-threshold-card small{font-size:11.5px;letter-spacing:.04em;white-space:nowrap}
   .g4-threshold-card ul{margin-top:10px;gap:8px;font-size:13.5px;line-height:1.55}
 }
+
+/* ===== V16.3：保障金章入流排版（绝不盖字）+ 1000W 融入时间线 ===== */
+.assurance-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;padding:24px 28px 22px}
+.assurance-panel>.assurance-kicker{grid-column:1;grid-row:1;min-height:0;align-self:center}
+.assurance-panel>.assurance-kicker:after{margin-right:0}
+.assurance-panel>.assurance-stamp{position:static;grid-column:2;grid-row:1;justify-self:end;width:84px;height:84px;transform:rotate(-8deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.30))}
+.assurance-panel>h3,.assurance-panel>.assurance-promise,.assurance-panel>.assurance-list,.assurance-panel>.assurance-close{grid-column:1/-1;min-width:0}
+.assurance-panel h3{margin:14px 0 8px}
+#gate1 .assurance-panel h3{white-space:normal}
+.assurance-item{padding:16px 0}
+.assurance-close{padding-top:16px}
+.deep-part p.cycle-profit-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:12px 0 2px;padding-top:12px;border-top:1px dashed rgba(189,132,39,.45)}
+.cycle-profit-line b{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:clamp(34px,9vw,44px);font-weight:900;line-height:1.05;letter-spacing:.01em;color:var(--gold)}
+.cycle-profit-line span{color:var(--ink);font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.55}
+@media (max-width:560px){
+  .assurance-panel{column-gap:14px;padding:20px 18px 16px;border-radius:22px}
+  .assurance-panel .assurance-kicker{font-size:21px;gap:10px}
+  .assurance-panel>.assurance-stamp{width:68px;height:68px}
+  .assurance-panel h3{margin:12px 0 7px}
+  .assurance-item{padding:13px 0}
+  .assurance-close{padding-top:14px}
+  .deep-part p.cycle-profit-line{gap:2px 12px;margin-top:10px;padding-top:10px}
+  .cycle-profit-line span{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -1699,7 +1723,7 @@ body{overflow-x:clip}
           </div>
         </div>
       </div>
-      <p class="assurance-close">说白了，这一关你买到的不是一个 AI 账号，是不用出镜、不用写文案，也能批量出片。你只提供一条声音和课程信息，剩下的我陪你跑通</p>
+      <p class="assurance-close">说白了，这一关你买到的不是一个 AI 账号，是不用出镜、不用写文案，也能批量出片</p>
     </div>
 
   </section>
@@ -1795,7 +1819,7 @@ body{overflow-x:clip}
             <ol class="psych-steps">
               <li><b>先</b><span>让他觉得<span class="mk-hl">“这说的就是我家孩子”</span></span></li>
               <li><b>再</b><span>让他相信<span class="mk-hl">“这个老师懂问题出在哪”</span></span></li>
-              <li><b>最后</b><span>给他一个<span class="mk-hl">现在就咨询的理由</span>和一个<span class="mk-hl">极低门槛的行动入口</span></span></li>
+              <li><b>最后</b><span>给他一个<span class="mk-hl">现在就咨询的理由</span></span></li>
             </ol>
           </div>
         </div>
@@ -1913,13 +1937,6 @@ body{overflow-x:clip}
           <div class="mk-sticky"><p>你只站在自己的角度看，你就是局中人，你永远看不透给你做局的那个人</p></div>
           <p>所以 2025 年、2026 年但凡做过短视频的都能感觉到，推荐流量比前几年<span class="mk-u">难做了很多很多</span>，不是一点</p>
 
-          <div class="g3-stop">
-            <h5>所以不要再花时间研究这些</h5>
-            <div class="g3-stop-chips" aria-label="不要再研究的方向">
-              <span>真人出镜做个人 IP</span><span>开直播</span><span>爆款文案</span><span>钩子开头</span><span>拍摄剪辑</span><span>打光</span><span>起号</span>
-            </div>
-            <p>不要再花时间研究怎么做内容、怎么获取推荐流量。<span class="mk-hl">这些努力在趋势面前一文不值</span>，所有真正能够拿到结果的人，都要顺应趋势</p>
-          </div>
         </div>
 
         <div class="deep-part">
@@ -1930,12 +1947,18 @@ body{overflow-x:clip}
               <div class="timeline-row"><time>2015</time><div><h4>淘宝</h4><p>那时候随便刷刷单，店铺就有流量；后来免费流量几乎没有了，只有充钱开直通车投流，平台才给流量</p></div></div>
               <div class="timeline-row"><time>2017</time><div><h4>公众号</h4><p>那时候 10 万+ 的爆文还容易做；到后来，想要腾讯的流量，就得买腾讯广告</p></div></div>
               <div class="timeline-row"><time>2019–2022</time><div><h4>小红书</h4><p>我转战小红书，靠免费流量做到了<b><span class="mk-circle">年利润 300 万</span></b></p></div></div>
-              <div class="timeline-row cycle-profit-row"><time>2023~2024</time><div><h4>平台全面商业化，我全面转向付费投流</h4><p>到这时候，商业广告已经极度成熟了，想要流量就得付费投薯条、聚光、千帆。我就是在这个阶段靠付费投流，把年利润做到了</p><div class="cycle-profit"><b>1000W</b><span>2023~2024 年靠投流做到的年利润</span></div></div></div>
+              <div class="timeline-row cycle-profit-row"><time>2023~2024</time><div><h4>平台全面商业化，我全面转向付费投流</h4><p>到这时候，商业广告已经极度成熟了，想要流量就得付费投薯条、聚光、千帆。我就是在这个阶段靠付费投流，把年利润做到了</p><p class="cycle-profit-line"><b>1000W</b><span>2023~2024 年靠投流做到的年利润</span></p></div></div>
               <div class="timeline-row"><time>现在</time><div><h4>视频号 · 抖音 · 小红书</h4><p>到现在，视频号、抖音、小红书，都已经走到了这一步</p></div></div>
             </div>
           </div>
           <p class="g3-pull">看到了吗？这些周期我都一路经历过。<span class="mk-u">历史都在重演</span></p>
-          <p>所以不要再研究真人出镜做个人 IP、开直播、爆款文案、钩子开头、拍摄剪辑、打光、起号了，这些努力在趋势面前一文不值。真正能拿到结果的人，都要顺应趋势</p>
+          <div class="g3-stop">
+            <h5>所以不要再花时间研究这些</h5>
+            <div class="g3-stop-chips" aria-label="不要再研究的方向">
+              <span>真人出镜做个人 IP</span><span>开直播</span><span>爆款文案</span><span>钩子开头</span><span>拍摄剪辑</span><span>打光</span><span>起号</span>
+            </div>
+            <p><span class="mk-hl">这些努力在趋势面前一文不值</span>，所有真正能够拿到结果的人，都要顺应趋势</p>
+          </div>
 
           <span class="mk-note">记住这句 ↓</span>
           <div class="g3-manifesto">
