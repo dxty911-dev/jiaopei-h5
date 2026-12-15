@@ -1597,32 +1597,38 @@ body{overflow-x:clip}
 .g5-node.featured .g5-node-body p b{color:var(--gold-bright)}
 @media (max-width:560px){.v171-row{grid-template-columns:72px 1fr;gap:11px}}
 
-/* V18.2 第一章重设：痛点→一句主张→演示→三步→保障兜底，每件事只讲一次 */
-.g1-claim{margin:36px 0 0;padding-top:30px;border-top:1px solid var(--line);text-align:center;color:var(--ink);font-family:var(--serif);font-size:clamp(22px,6vw,27px);font-weight:900;line-height:1.55}
-.g1-claim-sub{display:block;margin-bottom:8px;color:var(--muted);font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:.02em}
-.g1-demo-lead{margin:38px 0 0;color:var(--ink);font-family:var(--serif);font-size:19px;font-weight:900;line-height:1.5}
-.g1-demo-lead:before{content:"";display:inline-block;width:8px;height:8px;margin-right:12px;background:var(--gold);transform:rotate(45deg);vertical-align:2px}
-#gate1 .g1-demo{margin-top:16px}
+/* V18.2 第一章叙事版：场景→取消拍视频→演示→调好的三件事→金章兜底，平面无阴影 */
+#gate1 .g1-scenes{margin-top:6px}
+#gate1 .g1-scene{margin:0;padding:26px 2px;color:var(--text);font-size:16.5px;line-height:1.95}
+#gate1 .g1-scene+.g1-scene{border-top:1px solid var(--line)}
+#gate1 .g1-scene strong{display:block;margin-bottom:7px;color:var(--ink);font-family:var(--serif);font-size:19.5px;font-weight:900;line-height:1.55}
+#gate1 .g1-turn{margin:40px 0 0;padding:36px 8px 0;border-top:1px solid var(--line-strong);text-align:center;color:var(--ink);font-family:var(--serif);font-size:clamp(23px,6.2vw,29px);font-weight:900;line-height:1.6}
+#gate1 .g1-turn-sub{display:block;margin-top:16px;color:var(--muted);font-family:var(--sans);font-size:15px;font-weight:500;line-height:1.7}
+#gate1 .g1-demo{margin-top:26px}
 #gate1 .g1-demo-card{box-shadow:none}
-#gate1 .g1-steps-panel{margin-top:38px;padding:30px 28px 24px;box-shadow:none}
-#gate1 .g1-step{padding:24px 0 22px}
-#gate1 .g1-step p{display:grid;grid-template-columns:42px 1fr;gap:10px;margin:9px 0 0 48px;font-size:15px;line-height:1.75}
-#gate1 .g1-step p b{color:var(--gold);font-size:13px;font-weight:900;letter-spacing:.08em;line-height:2.05;white-space:nowrap}
-.g1-steps-foot{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding-top:22px;border-top:1px solid var(--line)}
-.g1-steps-foot span{padding:6px 14px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink);font-size:14px;font-weight:800;line-height:1.4}
-.g1-steps-foot b{margin-left:2px;color:var(--ink);font-family:var(--serif);font-size:16.5px}
-#gate1 .assurance-panel{margin-top:38px;box-shadow:none}
-#gate1 .assurance-item:last-child{padding-bottom:6px}
+#gate1 .g1-tuned{margin-top:44px}
+#gate1 .g1-tuned-lead{margin:0;color:var(--ink);font-family:var(--serif);font-size:clamp(20px,5.6vw,24px);font-weight:900;line-height:1.6}
+#gate1 .g1-tuned-lead:before{content:"";display:block;width:38px;height:3px;margin-bottom:16px;border-radius:99px;background:var(--gold)}
+#gate1 .g1-tuned-row{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}
+#gate1 .g1-tuned-row:first-of-type{margin-top:10px}
+#gate1 .g1-tuned-no{color:var(--gold);font-family:var(--serif);font-size:17px;font-weight:900;letter-spacing:.08em;line-height:1.9}
+#gate1 .g1-tuned-row h3{margin:0;color:var(--ink);font-family:var(--serif);font-size:19.5px;font-weight:900;line-height:1.55}
+#gate1 .g1-tuned-row p{margin:5px 0 0;color:var(--muted);font-size:15px;line-height:1.8}
+#gate1 .g1-tuned-close{margin:28px 0 0;color:var(--text);font-size:16.5px;line-height:1.95}
+#gate1 .g1-tuned-close strong{color:var(--ink);font-weight:900}
+#gate1 .g1-tuned-close b{color:var(--gold);font-family:var(--serif);font-size:20px;font-weight:900;white-space:nowrap}
+#gate1 .g1-fear{margin-top:44px;box-shadow:none}
+#gate1 .g1-fear-body{grid-column:1/-1;margin:4px 0 6px;color:#e8dfc9;font-size:16px;line-height:1.95}
+#gate1 .g1-fear-body strong{color:var(--gold-bright);font-weight:900}
 @media (max-width:560px){
-  .g1-claim{margin-top:32px;padding-top:26px}
-  .g1-demo-lead{margin-top:34px;font-size:18px}
-  #gate1 .g1-steps-panel{margin-top:34px;padding:26px 20px 20px}
-  #gate1 .g1-step{padding:21px 0 19px}
-  #gate1 .g1-step p{margin-left:0;grid-template-columns:40px 1fr}
-  #gate1 .assurance-panel{margin-top:34px}
+  #gate1 .g1-scene{padding:22px 0;font-size:16px}
+  #gate1 .g1-scene strong{font-size:18.5px}
+  #gate1 .g1-turn{margin-top:34px;padding-top:30px}
+  #gate1 .g1-tuned{margin-top:38px}
+  #gate1 .g1-tuned-row{grid-template-columns:44px 1fr;gap:14px;padding:20px 0}
+  #gate1 .g1-tuned-row h3{font-size:18.5px}
+  #gate1 .g1-fear{margin-top:38px}
 }
-.g1-fold{margin-top:34px}
-@media (max-width:560px){.g1-fold{margin-top:30px}}
 </style>
 </head>
 <body>
@@ -1682,89 +1688,53 @@ body{overflow-x:clip}
         <span class="chapter-label">第一条 · 不用拍视频</span>
       </div>
       <h2 id="gate1Title">我如何帮你不用出镜就把视频做出来？</h2>
-      <div class="g1-open">
-        <p class="g1-open-intro">很多老师不是不想做视频<br>是卡在<span class="mk-hl">拍这一步</span>就动不了了</p>
-        <ol class="g1-pains">
-          <li class="g1-pain">
-            <span class="g1-pain-no" aria-hidden="true">1</span>
-            <div>
-              <h3>不敢出镜</h3>
-              <p>怕被家长、熟人、同行看到，觉得丢人</p>
-            </div>
-          </li>
-          <li class="g1-pain">
-            <span class="g1-pain-no" aria-hidden="true">2</span>
-            <div>
-              <h3>拍剪太耗时</h3>
-              <p>好不容易鼓起勇气拍一条，NG 十几次，剪辑又不会，一条折腾大半天，课都耽误了；直播更不用想，没人看，还得天天守着</p>
-            </div>
-          </li>
-          <li class="g1-pain">
-            <span class="g1-pain-no" aria-hidden="true">3</span>
-            <div>
-              <h3>自己研究 AI 更折腾</h3>
-              <p>工具一个个试，提示词不会写，克隆出来的声音一听就是假的，做出来的视频根本不像你，做出一条下一条又从头来，风格还不统一</p>
-            </div>
-          </li>
-        </ol>
-        <p class="g1-open-close">折腾几周，<span class="mk-wave">一条能发的都没有</span><br>人先放弃了</p>
-        <p class="g1-claim"><span class="g1-claim-sub">所以我不是教你拍，也不是教你用 AI</span>我直接帮你把<span class="mk-hl">拍视频这件事取消</span></p>
-      </div>
     </div>
 
-    <p class="g1-demo-lead">先别听我讲，看我带学员做一遍</p>
+    <div class="g1-scenes">
+      <p class="g1-scene"><strong>先说出镜这件事，很多老师是真过不去</strong>一想到要对着镜头露脸，就怕被家长刷到、被熟人看到、被同行议论，课讲得再好，<span class="mk-hl">一露脸就浑身不自在</span>，视频这件事还没开始，人先退回去了</p>
+      <p class="g1-scene"><strong>硬着头皮拍，时间又耗不起</strong>白天备课、上课、回家长消息，晚上好不容易坐下来拍一条，重录十几遍才有一条勉强能看，后面还有剪辑、字幕、封面，一条视频折腾大半天，第二天还要上课，<span class="mk-wave">根本坚持不下来</span></p>
+      <p class="g1-scene"><strong>自己研究 AI，也没想象中那么简单</strong>工具一个个试，克隆出来的声音像机器人，说话的语气不像自己，每条视频的画面风格还飘来飘去，研究了几天，<span class="mk-hl">一条能发的都没有</span>，最后只能放下</p>
+    </div>
+
+    <p class="g1-turn">所以我私教里第一件事，<br>不是教你拍视频，<br>是<span class="mk-hl">直接帮你把拍视频这件事取消</span><span class="g1-turn-sub">你先看我怎么帮学员不用出镜把视频做出来</span></p>
+
     <div class="g1-demo">
       <div class="g1-demo-card">
         <span class="g1-demo-tag">演示位 1 · 待替换我带学员的真实录屏</span>
         <span class="g1-demo-side">演示视频 · 待替换</span>
         <span class="g1-play" aria-hidden="true"></span>
-        <h4>我帮学员调教 AI：他打几个字，拿到能发的视频</h4>
+        <h4>我帮学员调教 AI：他打几个字<br>5 分钟拿到能发的视频</h4>
         <div class="g1-progress" aria-hidden="true"><i></i></div>
       </div>
     </div>
 
-    <div class="panel g1-steps-panel">
-      <h3>我带你做，你真正要做的只有三步</h3>
-      <div class="g1-step">
-        <div class="g1-step-head"><span class="g1-step-no">1</span><h4>我帮你定招生文案</h4></div>
-        <p><b>我做</b>按你的学科陪你把文案结构定好，模板提前备好</p>
-        <p><b>你做</b>输入年级、城市，确认生成的内容</p>
+    <div class="g1-tuned">
+      <p class="g1-tuned-lead">演示里出片这么快，是因为这三件事，我提前替你调好了</p>
+      <div class="g1-tuned-row">
+        <span class="g1-tuned-no" aria-hidden="true">01</span>
+        <div>
+          <h3>声音克隆到像你本人</h3>
+          <p>不是一听就假的机器人腔，是家长听着像你在说话</p>
+        </div>
       </div>
-      <div class="g1-step">
-        <div class="g1-step-head"><span class="g1-step-no">2</span><h4>我帮你克隆声音</h4></div>
-        <p><b>我做</b>把声音调到像你本人，调到自然为止</p>
-        <p><b>你做</b>给我一条你的声音就行</p>
+      <div class="g1-tuned-row">
+        <span class="g1-tuned-no" aria-hidden="true">02</span>
+        <div>
+          <h3>说话的节奏停顿，按你平时讲课的样子调</h3>
+          <p>哪里停、哪里加重，都照着你讲课的习惯来，不生硬、不别扭</p>
+        </div>
       </div>
-      <div class="g1-step">
-        <div class="g1-step-head"><span class="g1-step-no">3</span><h4>你打字，5 分钟拿到视频</h4></div>
-        <p><b>我做</b>AI 提前按你的学科和风格调教好，剩下的全部自动完成</p>
-        <p><b>你做</b>在手机上打字提需求，一小时能出十几条</p>
+      <div class="g1-tuned-row">
+        <span class="g1-tuned-no" aria-hidden="true">03</span>
+        <div>
+          <h3>画面风格固定下来，每条都一致</h3>
+          <p>家长反复刷到你，看到的始终是同一个靠谱的老师</p>
+        </div>
       </div>
-      <div class="g1-steps-foot">
-        <span>不出镜</span><span>不直播</span><span>不剪辑</span>
-        <b>视频照样天天发</b>
-      </div>
+      <p class="g1-tuned-close">这些是我调好交付给你的，<strong>不是发个教程让你自己研究</strong>。调好之后，<b>5 分钟</b>一条，<b>一小时十几条</b>，你不出镜、不直播、不剪辑，视频照样天天发</p>
     </div>
 
-    <details class="fold g1-fold">
-      <summary><span><span class="fold-title">完整讲解</span><span class="fold-hint">为什么不用出镜，也能天天有视频发</span></span></summary>
-      <div class="fold-body deep">
-        <div class="deep-part">
-          <div class="deep-head"><span class="deep-no">01</span><h4>老师卡住的从来不是教学，是执行</h4></div>
-          <p>你教了这么多年，课讲得好不好你自己最清楚。真正把老师挡在门外的，是出镜这个性格门槛：<span class="mk-hl">它筛掉的不是教得差的人，是不爱露脸的人</span>。我把这个门槛拆掉，你拼的就回到教学本身，而不是谁更敢对着镜头说话</p>
-        </div>
-        <div class="deep-part">
-          <div class="deep-head"><span class="deep-no">02</span><h4>做出一条不难，难的是天天有</h4></div>
-          <p>招生不是发一条视频就完事，家长是在一段时间里反复看到你，才慢慢信任你。真人拍，状态好一条、状态差断更，账号永远热不起来。AI 出片不看状态、不看心情，<span class="mk-hl">风格统一、节奏稳定</span>，家长每次刷到你，看到的都是同一个靠谱的老师</p>
-        </div>
-        <div class="deep-part">
-          <div class="deep-head"><span class="deep-no">03</span><h4>声音像不像，家长听的是语气</h4></div>
-          <p>你可能担心克隆的声音假，家长一听就划走。家长其实分不清音色差了几分，他听的是停顿、重音、说话的节奏像不像真人。我调声音调的就是这个：<span class="mk-wave">不追求一模一样，追求听起来就是你在说话</span>。上面演示里你可以直接听，自己判断</p>
-        </div>
-      </div>
-    </details>
-
-    <div class="assurance-panel">
+    <div class="assurance-panel g1-fear">
       <span class="assurance-stamp" role="img" aria-label="保障，私教专属">
         <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
           <defs>
@@ -1791,25 +1761,9 @@ body{overflow-x:clip}
         </svg>
       </span>
       <div class="assurance-kicker">私教给你的保障</div>
-      <h3>你不用拿自己的账号试错</h3>
-      <div class="assurance-list">
-        <div class="assurance-item">
-          <span class="a-no">01</span>
-          <div>
-            <h4>样片先过你这一关</h4>
-            <p>先做出样片给你看，你不点头，就不批量、不发布</p>
-          </div>
-        </div>
-        <div class="assurance-item">
-          <span class="a-no">02</span>
-          <div>
-            <h4>卡住，我语音陪你当场解决</h4>
-            <p>哪一步卡住直接找我，语音一对一当场解决，陪你到第一条视频做出来为止</p>
-          </div>
-        </div>
-      </div>
+      <h3>你最怕做出来假、不像你</h3>
+      <p class="g1-fear-body">这个担心我直接给你兜底：样片先过你这一关，不像我继续调，<strong>你不点头，就不批量、不发布</strong>。第一条我陪你语音做出来，卡住当场解决，不让你一个人对着工具干耗</p>
     </div>
-
   </section>
 
   <section class="gate" id="gate2" aria-labelledby="gate2Title">
