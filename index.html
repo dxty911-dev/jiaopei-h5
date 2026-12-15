@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>H5 销售页 V18.6 · 教培独立老师获客私教</title>
+<title>H5 销售页 V18.7 · 教培独立老师获客私教</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -1722,7 +1722,9 @@ body{overflow-x:clip}
 .g184-kicker:after{content:"";flex:1 1 auto;height:1px;background:linear-gradient(90deg,currentColor,transparent);opacity:.45}
 .g184-kicker.gold{color:var(--gold)}
 .g184-kicker.red{color:var(--danger)}
-.g184-card h3{margin:18px 0 0;color:var(--ink);font-family:var(--serif);font-size:clamp(24px,6.2vw,30px);font-weight:900;line-height:1.45;letter-spacing:-.01em;text-wrap:balance}
+.g184-card h3{margin:20px 0 0;color:var(--ink);font-family:var(--serif);font-size:clamp(20px,5.4vw,26px);font-weight:700;line-height:1.7;letter-spacing:.015em;text-wrap:balance}
+.g184-card h3 .g187-accent{color:var(--gold);font-weight:900}
+.g184-card h3 .g187-quote{font-weight:900}
 .g184-card .g184-sub{margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.7}
 .g184-chips{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 0;padding:0;list-style:none}
 .g184-chips li{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid rgba(155,61,50,.30);border-radius:999px;background:var(--danger-bg);color:var(--danger);font-size:14.5px;font-weight:800;line-height:1.4;white-space:nowrap}
@@ -1763,6 +1765,16 @@ body{overflow-x:clip}
 .g186-list strong em{font-style:normal;color:var(--gold-bright)}
 .g186-list p{margin:7px 0 0;color:#c7d5c4;font-size:15px;line-height:1.75;letter-spacing:.01em}
 .g186-list p b{color:#f0c96e;font-weight:900}
+/* V18.7 第一章保障最终成果区 */
+.g187-result{margin-top:26px;padding-top:26px;border-top:1px dashed rgba(240,217,168,.34);text-align:center}
+.g187-result-tag{margin:0;color:#e9dfc6;font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.22em;text-indent:.22em}
+.g187-nums{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}
+.g187-num{padding:4px 8px 2px}
+.g187-num+.g187-num{border-left:1px dashed rgba(240,217,168,.34)}
+.g187-num b{display:block;color:var(--gold-bright);font-family:var(--serif);font-size:clamp(38px,10.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:.01em;white-space:nowrap}
+.g187-num span{display:block;margin-top:8px;color:#f4ead4;font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.14em;text-indent:.14em}
+.g187-close{margin:26px 0 2px;padding-top:22px;border-top:1px dashed rgba(240,217,168,.34);color:#fff7e5;font-family:var(--serif);font-size:clamp(19px,5.4vw,23px);font-weight:900;line-height:1.6;letter-spacing:.02em}
+.g187-close em{font-style:normal;color:var(--gold-bright)}
 @media (max-width:560px){
   #gate1{padding-top:56px}
   .g184-lead{font-size:15.5px}
@@ -1774,7 +1786,7 @@ body{overflow-x:clip}
   .g184-play{width:62px;height:62px;margin:30px auto 21px}
   .g184-demo h3{font-size:21px}
   .g184-demo p{font-size:14px}
-  .g184-card{padding:26px 20px 24px;border-radius:22px}
+  .g184-card{padding:28px 22px 26px;border-radius:22px}
   .g184-chips{gap:8px;margin-top:20px}
   .g184-chips li{padding:7px 12px;font-size:13.5px}
   .g184-bar{padding:18px 16px;border-radius:15px}
@@ -1866,7 +1878,7 @@ body{overflow-x:clip}
 
     <div class="g184-card">
       <div class="g184-kicker gold">我帮你取消掉的是什么</div>
-      <h3>以前教培老师短视频做不起来，是被执行困住了</h3>
+      <h3>以前教培老师短视频做不起来<br><span class="g187-accent">是被执行困住了</span></h3>
       <ul class="g184-chips" aria-label="被执行困住的五件事">
         <li><i aria-hidden="true">✕</i>不敢出镜</li>
         <li><i aria-hidden="true">✕</i>没时间拍视频</li>
@@ -1875,18 +1887,19 @@ body{overflow-x:clip}
         <li><i aria-hidden="true">✕</i>拍几条没咨询就放弃了</li>
       </ul>
       <div class="g184-arrow" aria-hidden="true"><b>↓</b></div>
-      <div class="g184-bar"><p><span class="g184-tick" aria-hidden="true">✓</span>这几件事我直接帮你全部取消掉，<br>不用你自己扛</p></div>
+      <div class="g184-bar"><p><span class="g184-tick" aria-hidden="true">✓</span>这几件事我一次性帮你搞定<br>不用你自己扛</p></div>
     </div>
 
     <div class="g184-card">
       <div class="g184-kicker red">换条路：自己学、自己用 AI</div>
-      <h3>看完演示，你可能会想：那我自己也能用 AI 做视频</h3>
+      <h3>看完演示，你可能会想<br><span class="g187-quote">那我自己也能用 AI 做视频</span></h3>
       <p class="g184-sub">你自己研究 AI，大概率死在工具上</p>
       <ul class="g184-chips" aria-label="自己用 AI 做视频会撞上的问题">
         <li><i aria-hidden="true">✕</i>提示词不会写</li>
-        <li><i aria-hidden="true">✕</i>AI 做出来的视频不像</li>
+        <li><i aria-hidden="true">✕</i>不会写获客文案</li>
+        <li><i aria-hidden="true">✕</i>AI 做的视频太假</li>
         <li><i aria-hidden="true">✕</i>克隆声音不像</li>
-        <li><i aria-hidden="true">✕</i>做出来的视频很乱</li>
+        <li><i aria-hidden="true">✕</i>白花很多冤枉钱</li>
         <li><i aria-hidden="true">✕</i>学习门槛太高</li>
       </ul>
       <div class="g184-arrow" aria-hidden="true"><b>↓</b></div>
@@ -1920,8 +1933,16 @@ body{overflow-x:clip}
         <li><i aria-hidden="true">✓</i><div><strong>我帮你定招生文案</strong><p>模板我给、结构我陪你改，你输入年级、城市就能批量生成</p></div></li>
         <li><i aria-hidden="true">✓</i><div><strong>我帮你定制专属 <em>AI</em></strong><p>让你能 <b>5 分钟</b>一键出片</p></div></li>
         <li><i aria-hidden="true">✓</i><div><strong>我帮你克隆声音</strong><p>你给我一条声音，我调到像你、调到你点头为止</p></div></li>
-        <li><i aria-hidden="true">✓</i><div><strong>有困难 <em>1 对 1</em> 现场解决</strong><p>卡在哪一步，语音连线当场陪你过，不让你一个人对着工具干瞪眼</p></div></li>
+        <li><i aria-hidden="true">✓</i><div><strong>有困难 <em>1 对 1</em> 现场解决</strong><p>卡在哪一步，语音通话当场解决，不让你一个人面对困难、不知所措</p></div></li>
       </ul>
+      <div class="g187-result">
+        <p class="g187-result-tag">调好交付给你</p>
+        <div class="g187-nums">
+          <div class="g187-num"><b>5 分钟</b><span>一条</span></div>
+          <div class="g187-num"><b>一小时</b><span>十几条</span></div>
+        </div>
+        <p class="g187-close">你只管打字，<em>AI 一键出视频</em></p>
+      </div>
     </div>
   </section>
 
