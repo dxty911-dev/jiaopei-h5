@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>H5 销售页 V18.8 · 教培独立老师获客私教</title>
+<title>H5 销售页 V18.9 · 教培独立老师获客私教</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -1892,6 +1892,36 @@ body{overflow-x:clip}
   .g188-vs{background:var(--card-2)}
   .g188-stage{background:rgba(255,250,240,.04)}
 }
+
+/* ===== V18.9 第二章上半重排：演示→对比卡解释→为什么我能做→风险→保障→完整讲解 ===== */
+.g189-why{margin-top:46px}
+.g189-why-title{margin:0;text-align:center;color:var(--ink);font-family:var(--serif);font-size:clamp(25px,6.8vw,33px);font-weight:900;line-height:1.4;letter-spacing:-.01em;text-wrap:balance}
+.g189-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.g189-cmp{padding:25px 21px 23px;border:1px solid;border-radius:22px;color:#1d2b24}
+.g189-cmp.bad{border-color:rgba(155,61,50,.22);background:linear-gradient(160deg,#f9e9e1,#f4dbcf)}
+.g189-cmp.good{border-color:rgba(122,132,52,.30);background:linear-gradient(160deg,#eff1dd,#e3e8c6)}
+.g189-cmp small{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:900;letter-spacing:.06em;line-height:1.45}
+.g189-cmp.bad small{color:#9b3d32}
+.g189-cmp.good small{color:#7c6414}
+.g189-cmp small i{font-style:normal;font-size:13px;font-weight:900}
+.g189-cmp h4{margin:14px 0 0;font-family:var(--serif);font-size:21px;font-weight:900;line-height:1.5;letter-spacing:.01em}
+.g189-cmp p{margin:11px 0 0;color:#55615a;font-size:14.5px;line-height:1.8}
+.g189-cred-rows{margin:22px 0 2px;padding:0;list-style:none}
+.g189-cred-rows li{display:flex;gap:16px;padding:17px 2px;border-top:1px dashed var(--line)}
+.g189-cred-rows li:last-child{padding-bottom:4px}
+.g189-cred-rows b{flex:0 0 auto;color:var(--gold);font-family:var(--serif);font-size:15px;font-weight:900;letter-spacing:.08em;padding-top:3px}
+.g189-cred-rows span{color:var(--text);font-size:16px;line-height:1.75}
+.g189-cred-rows span strong{color:var(--ink);font-weight:900}
+@media (max-width:560px){
+  .g189-why{margin-top:40px}
+  .g189-compare{gap:10px;margin-top:20px}
+  .g189-cmp{padding:20px 15px 19px;border-radius:19px}
+  .g189-cmp small{font-size:12.5px}
+  .g189-cmp h4{font-size:18.5px;margin-top:12px}
+  .g189-cmp p{font-size:13.5px;line-height:1.75}
+  .g189-cred-rows li{gap:13px;padding:15px 1px}
+  .g189-cred-rows span{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -2067,6 +2097,41 @@ body{overflow-x:clip}
       </article>
     </div>
 
+    <div class="g189-why">
+      <h3 class="g189-why-title">我帮学员做的视频，为什么家长看完就来问课？</h3>
+      <div class="g189-compare" aria-label="传统干货内容与我帮学员做的内容对比">
+        <article class="g189-cmp bad">
+          <small><i aria-hidden="true">✕</i>传统干货内容</small>
+          <h4>讲题、讲知识点</h4>
+          <p>只能让家长“觉得讲得不错”，点赞、收藏，然后划走。私信里没人问课</p>
+        </article>
+        <article class="g189-cmp good">
+          <small><i aria-hidden="true">✓</i>我帮学员做的内容</small>
+          <h4>筛家长 + 建信任 + 给理由</h4>
+          <p>家长看到自己孩子的问题，直接问“怎么报名”“多少钱”“能不能跟上”</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="g184-card">
+      <div class="g184-kicker gold">为什么我能做出来这种内容</div>
+      <h3>我做营销快 10 年<br>只研究一件事：<span class="g187-accent">家长为什么愿意掏钱</span></h3>
+      <ul class="g189-cred-rows">
+        <li><b>01</b><span><strong>不研究怎么涨粉</strong>，只研究家长在什么情况下愿意为孩子花钱</span></li>
+        <li><b>02</b><span>文案按家长掏钱的心理顺序设计，<strong>不是把知识点堆满</strong></span></li>
+      </ul>
+    </div>
+
+    <div class="g188-wide-demo">
+      <article class="g184-demo g188-demo-wide" data-no="04">
+        <div class="g184-demo-top"><b>演示位 4</b><span>待放逐句拆解素材</span></div>
+        <span class="g184-play" aria-hidden="true"></span>
+        <h3>一条招生文案，我逐句拆给你看</h3>
+        <p>每句在干什么，配评论区全是问报名、多少钱的截图</p>
+        <div class="g184-progress" aria-hidden="true"><i style="width:32%"></i></div>
+      </article>
+    </div>
+
     <div class="g184-card">
       <div class="g184-kicker red">换条路：自己写招生文案</div>
       <h3>视频发得再多，家长不问课<br><span class="g187-accent">等于白发</span></h3>
@@ -2080,36 +2145,6 @@ body{overflow-x:clip}
       <p class="g184-verdict">报私教，<em>这些问题我来替你解决</em></p>
     </div>
 
-    <details class="fold">
-      <summary><span><span class="fold-title">完整讲解</span><span class="fold-hint">为什么家长看完就来问课</span></span></summary>
-      <div class="fold-body deep">
-        <div class="deep-part">
-          <div class="deep-head"><span class="deep-no">01</span><h4>你以往做的内容不吸引家长，问题出在哪？</h4></div>
-          <p>获客的逻辑非常简单：你发出去的短视频，就像一张发出去的传单。<span class="mk-hl">传单设计得吸引人，家长看完才会咨询你</span>；传单设计得普通，就像马路上的垃圾传单，别人看一眼就扔了</p>
-          <p>大多数老师做的短视频，问题恰恰出在这里。你发的都是：教学过程、干货知识、观点认知，家长看完觉得“讲得不错”，给你点个赞、点个关注，然后就划走了，<span class="mk-wave">根本不会找你咨询课程</span></p>
-          <div class="mk-sticky"><p>记住：你做短视频是为了招生，不是来做网红的</p></div>
-          <p>如果做不到这一点，你每天做再多的短视频内容，都是在<span class="mk-wave">给平台打工，属于用爱发电</span>，没有任何意义</p>
-        </div>
-
-        <div class="deep-part">
-          <div class="deep-head"><span class="deep-no">02</span><h4>我陪你做的内容，家长看完为什么就来问课？</h4></div>
-          <p>我带学员做的内容，<span class="mk-u">完全是冲着招生去做的</span>，不是讲给所有人听的。右边那条招生视频就是这样做的：第一句点名年级、学科和孩子最急的问题，没需求的直接划走，<span class="mk-hl">正在找老师的家长会立刻停下来：这说的不就是我家孩子吗</span></p>
-          <p>中间不堆知识点，先让他看清孩子为什么一直没进步、再拖下去会怎样，再让他看到解决办法就在你这里。看完不是觉得你讲得好，而是开始想：这个老师，能不能帮我家孩子。最后一句不求点赞关注，直接给他一个现在就问清楚的理由，真想解决问题的家长，<span class="mk-wave">自己就会来找你</span></p>
-        </div>
-
-        <div class="deep-part">
-          <div class="deep-head"><span class="deep-no">03</span><h4>我不喊懂家长，你看演示就知道</h4></div>
-          <p>你教了这么多年，肯定也懂家长。所以我不跟你喊「我懂家长心理」——喊了也证实不了，你听了也不会信</p>
-          <p>你直接看右边那条招生视频和它的评论区：家长问报名、问多少钱、问怎么上课，摆在那，<span class="mk-hl">结论你自己下</span></p>
-          <p class="pending-note"><span class="pending">待放素材</span> 一条真实招生文案逐句拆解（原句 + 每句在干什么），配这条视频评论区全是问报名、多少钱的截图</p>
-          <p>报了私教也一样，我不让你回去自己悟：第一批文案我陪你逐句改、改到能发为止</p>
-          <span class="mk-note">记住这句 ↓</span>
-          <div class="conclusion-band psych-band">
-            <p class="psych-lead"><strong>能直接招生的内容，不看点赞多少，只看一件事：正在找老师的家长，看完有没有<span class="mk-hl">私信问你</span></strong></p>
-          </div>
-        </div>
-      </div>
-    </details>
 
     <div class="g184-assure">
       <div class="g184-assure-head">
@@ -2146,6 +2181,29 @@ body{overflow-x:clip}
       </div>
     </div>
 
+    <details class="fold">
+      <summary><span><span class="fold-title">完整讲解</span><span class="fold-hint">为什么家长看完就来问课</span></span></summary>
+      <div class="fold-body deep">
+        <div class="deep-part">
+          <div class="deep-head"><span class="deep-no">01</span><h4>你的视频，就是一张发出去的传单</h4></div>
+          <p>获客的逻辑非常简单：你发出去的短视频，就像一张发出去的传单。<span class="mk-hl">传单设计得吸引人，家长看完才会咨询你</span>；传单设计得普通，就像马路上的垃圾传单，别人看一眼就扔了</p>
+          <div class="mk-sticky"><p>记住：你做短视频是为了招生，不是来做网红的</p></div>
+          <p>如果做不到这一点，你每天做再多的短视频内容，都是在<span class="mk-wave">给平台打工，属于用爱发电</span>，没有任何意义</p>
+        </div>
+
+        <div class="deep-part">
+          <div class="deep-head"><span class="deep-no">02</span><h4>筛家长、建信任、给理由，具体怎么做？</h4></div>
+          <p>我带学员做的内容，<span class="mk-u">完全是冲着招生去做的</span>，不是讲给所有人听的。第一句点名年级、学科和孩子最急的问题，没需求的直接划走，<span class="mk-hl">正在找老师的家长会立刻停下来：这说的不就是我家孩子吗</span></p>
+          <p>中间不堆知识点，先让他看清孩子为什么一直没进步、再拖下去会怎样，再让他看到解决办法就在你这里。看完不是觉得你讲得好，而是开始想：这个老师，能不能帮我家孩子。最后一句不求点赞关注，直接给他一个现在就问清楚的理由，真想解决问题的家长，<span class="mk-wave">自己就会来找你</span></p>
+          <p>你教了这么多年，肯定也懂家长。所以我不跟你喊「我懂家长心理」，喊了也证实不了——上面那条逐句拆解和评论区截图摆在那，<span class="mk-hl">结论你自己下</span></p>
+          <span class="mk-note">记住这句 ↓</span>
+          <div class="conclusion-band psych-band">
+            <p class="psych-lead"><strong>能直接招生的内容，不看点赞多少，只看一件事：正在找老师的家长，看完有没有<span class="mk-hl">私信问你</span></strong></p>
+          </div>
+        </div>
+      </div>
+    </details>
+
     <div class="g188-subhead">
       <span class="g188-subhead-tag">下半程 · 流量</span>
       <h3>视频做出来了，家长从哪来？</h3>
@@ -2178,8 +2236,8 @@ body{overflow-x:clip}
     </div>
 
     <div class="g188-wide-demo">
-      <article class="g184-demo g188-demo-wide" data-no="04">
-        <div class="g184-demo-top"><b>演示位 4</b><span>待放现场搜索录屏</span></div>
+      <article class="g184-demo g188-demo-wide" data-no="05">
+        <div class="g184-demo-top"><b>演示位 5</b><span>待放现场搜索录屏</span></div>
         <span class="g184-play" aria-hidden="true"></span>
         <h3>我带学员铺的搜索内容<br>现场搜给你看</h3>
         <p>不切账号、不提前准备，结果页不剪辑</p>
@@ -2420,11 +2478,11 @@ body{overflow-x:clip}
 </div>
 <div class="g4-deliveries" aria-label="私教实际交付演示">
 <article class="g4-delivery">
-<div class="g4-delivery-head"><span class="d-no">演示 5</span><div>
+<div class="g4-delivery-head"><span class="d-no">演示 6</span><div>
 <h3>我给学员调教好的 AI 样例</h3>
 <p>这是我给一位老师调教好的 AI 出的视频，风格、配音都是按他的喜好调的，他拿到手就能直接批量出片</p>
 </div></div>
-<div class="g4-visual"><span class="demo-tag">演示 5 · 待放真实样例</span>
+<div class="g4-visual"><span class="demo-tag">演示 6 · 待放真实样例</span>
 <div class="g4-frames" aria-hidden="true">
 <div class="g4-frame"><span class="play"></span><span>样例 1</span></div>
 <div class="g4-frame"><span class="play"></span><span>样例 2</span></div>
@@ -2434,11 +2492,11 @@ body{overflow-x:clip}
 <p class="g4-material"><span class="pending">待放素材</span> 为学员调教好的 AI 风格样例 2～3 条（截图或 15 秒片段），须征得学员同意</p>
 </article>
 <article class="g4-delivery">
-<div class="g4-delivery-head"><span class="d-no">演示 6</span><div>
+<div class="g4-delivery-head"><span class="d-no">演示 7</span><div>
 <h3>我给学员的学科招生模板节选</h3>
 <p>这是某个学科 10 条招生模板里的几条，你看它是怎么一句一句让家长停下来、信任你、来咨询的</p>
 </div></div>
-<div class="g4-visual"><span class="demo-tag">演示 6 · 待放模板节选</span>
+<div class="g4-visual"><span class="demo-tag">演示 7 · 待放模板节选</span>
 <div class="g4-doc" aria-hidden="true">
 <div class="g4-doc-row"><b>模板节选 01</b><div class="g4-line"></div><div class="g4-line mid"></div><div class="g4-line short"></div></div>
 <div class="g4-doc-row"><b>模板节选 02</b><div class="g4-line mid"></div><div class="g4-line"></div><div class="g4-line short"></div></div>
@@ -2673,11 +2731,11 @@ body{overflow-x:clip}
 
     <div class="g4-deliveries" aria-label="一对一指导记录演示">
 <article class="g4-delivery">
-<div class="g4-delivery-head"><span class="d-no">演示 7</span><div>
+<div class="g4-delivery-head"><span class="d-no">演示 8</span><div>
 <h3>我带学员的语音 / 聊天指导记录</h3>
 <p>这是我和学员的语音指导记录，他卡在哪、我怎么带他过去的，你可以直接看到</p>
 </div></div>
-<div class="g4-visual"><span class="demo-tag">演示 7 · 待放指导记录</span>
+<div class="g4-visual"><span class="demo-tag">演示 8 · 待放指导记录</span>
 <div class="g4-chat" aria-hidden="true">
 <div class="g4-bubble"><small>学员提问题</small><div class="g4-line"></div><div class="g4-line short"></div></div>
 <div class="g4-bubble me"><small>我给出具体解决办法</small><div class="g4-line"></div><div class="g4-line mid"></div><div class="g4-line short"></div></div>
