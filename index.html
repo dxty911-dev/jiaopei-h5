@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>H5 销售页 V18.9 · 教培独立老师获客私教</title>
+<title>H5 销售页 V18.10 · 教培独立老师获客私教</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -1922,6 +1922,35 @@ body{overflow-x:clip}
   .g189-cred-rows li{gap:13px;padding:15px 1px}
   .g189-cred-rows span{font-size:15px}
 }
+
+/* ===== V18.10 第二章上半：演示→完整讲解原版→招生标准黑框→三步图示→背书→风险→保障 ===== */
+#gate2 .fold{margin-top:26px}
+.g1810-band{position:relative;overflow:hidden;margin-top:18px;padding:38px 30px 36px;border-radius:26px;text-align:center;color:#f4ead4;background:radial-gradient(rgba(240,217,168,.07) 1px,transparent 1.5px),radial-gradient(circle at 50% -10%,rgba(221,162,62,.26),transparent 15rem),linear-gradient(165deg,#143d31,#071f18 78%);background-size:28px 28px,auto,auto}
+.g1810-band:before{content:"";position:absolute;inset:10px;border:1px solid rgba(240,217,168,.20);border-radius:18px;pointer-events:none}
+.g1810-band>*{position:relative;z-index:1}
+.g1810-band-kicker{margin:0;color:var(--gold-bright);font-family:var(--serif);font-size:15px;font-weight:900;letter-spacing:.34em;text-indent:.34em}
+.g1810-band-main{margin:20px 0 0;color:#fff7e5;font-family:var(--serif);font-size:clamp(30px,8.4vw,42px);font-weight:900;line-height:1.35;letter-spacing:.01em}
+.g1810-band-sub{margin:22px 0 0;padding-top:22px;border-top:1px dashed rgba(240,217,168,.34);color:#e9dfc6;font-family:var(--serif);font-size:clamp(19px,5.4vw,24px);font-weight:700;line-height:1.65}
+.g1810-band-sub em{font-style:normal;color:var(--gold-bright);font-weight:900}
+.g1810-flow{margin:28px 0 4px;padding:0;list-style:none}
+.g1810-flow li{position:relative;display:flex;gap:20px;padding-bottom:30px}
+.g1810-flow li:last-child{padding-bottom:2px}
+.g1810-flow li:before{content:"";position:absolute;left:37px;top:82px;bottom:6px;border-left:1.5px dashed rgba(189,132,39,.55)}
+.g1810-flow li:last-child:before{display:none}
+.g1810-node{flex:0 0 auto;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;border:1.5px solid rgba(189,132,39,.65);background:radial-gradient(circle at 34% 28%,rgba(221,162,62,.22),transparent 70%),var(--card);color:var(--ink)}
+.g1810-node b{font-family:var(--serif);font-size:19px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.g1810-step{padding-top:2px}
+.g1810-step small{color:var(--gold);font-size:12.5px;font-weight:900;letter-spacing:.22em}
+.g1810-step strong{display:block;margin-top:5px;color:var(--ink);font-family:var(--serif);font-size:clamp(19px,5.2vw,22px);font-weight:900;line-height:1.45}
+.g1810-step p{margin:7px 0 0;color:var(--muted);font-size:15px;line-height:1.75}
+@media (max-width:560px){
+  .g1810-band{padding:32px 22px 30px;border-radius:22px}
+  .g1810-flow li{gap:16px;padding-bottom:26px}
+  .g1810-flow li:before{left:32px;top:72px}
+  .g1810-node{width:66px;height:66px}
+  .g1810-node b{font-size:16.5px}
+  .g1810-step p{font-size:14.5px}
+}
 </style>
 </head>
 <body>
@@ -2075,7 +2104,7 @@ body{overflow-x:clip}
       <h2 id="gate2Title">我如何帮你做出家长看完<br>就想报课的视频？</h2>
     </div>
 
-    <p class="g184-lead"><span class="g184-lead-tag">先看演示</span>左边是老师们常发的干货视频，右边是我帮学员做的招生视频，<strong>差别一眼就看出来</strong></p>
+    <p class="g184-lead"><span class="g184-lead-tag">先看演示</span>左边是你常发的干货视频，右边是我帮学员做的招生视频，<strong>差别一眼就能看出来</strong></p>
 
     <div class="g188-pair" aria-label="干货视频与招生视频左右对比演示">
       <article class="g184-demo g188-demo dim" data-no="02">
@@ -2097,25 +2126,52 @@ body{overflow-x:clip}
       </article>
     </div>
 
-    <div class="g189-why">
-      <h3 class="g189-why-title">我帮学员做的视频，为什么家长看完就来问课？</h3>
-      <div class="g189-compare" aria-label="传统干货内容与我帮学员做的内容对比">
-        <article class="g189-cmp bad">
-          <small><i aria-hidden="true">✕</i>传统干货内容</small>
-          <h4>讲题、讲知识点</h4>
-          <p>只能让家长“觉得讲得不错”，点赞、收藏，然后划走。私信里没人问课</p>
-        </article>
-        <article class="g189-cmp good">
-          <small><i aria-hidden="true">✓</i>我帮学员做的内容</small>
-          <h4>筛家长 + 建信任 + 给理由</h4>
-          <p>家长看到自己孩子的问题，直接问“怎么报名”“多少钱”“能不能跟上”</p>
-        </article>
+    <details class="fold">
+      <summary><span><span class="fold-title">完整讲解</span><span class="fold-hint">你以往做的内容不吸引家长，问题出在哪</span></span></summary>
+      <div class="fold-body deep">
+        <div class="deep-part">
+          <div class="deep-head"><span class="deep-no">01</span><h4>你以往做的内容不吸引家长，问题出在哪？</h4></div>
+          <p>获客的逻辑非常简单：你发出去的短视频，就像一张发出去的传单。<span class="mk-hl">传单设计得吸引人，家长看完才会咨询你</span>；传单设计得普通，就像马路上的垃圾传单，别人看一眼就扔了</p>
+          <p>大多数老师做的短视频，问题恰恰出在这里。你发的都是：教学过程、干货知识、观点认知，家长看完觉得“讲得不错”，给你点个赞、点个关注，然后就划走了，<span class="mk-wave">根本不会找你咨询课程</span></p>
+          <span class="mk-note">问题出在这 ↓</span>
+          <p>我看过无数老师的短视频账号，有的做了好几年，每天最多 3 到 5 个家长咨询，多数时候一个都没有；还有的老师干脆就是一顿乱发，毫无规律。问题不是你课讲得不好，而是<span class="mk-hl">内容根本不是冲着招生设计的</span></p>
+          <div class="mk-sticky"><p>记住：你做短视频是为了招生，不是来做网红的</p></div>
+          <p>做不到让家长看完就来咨询，一条视频跑出几十万播放，对独立老师来说没有意义。反过来，一条视频哪怕只有几百个播放，但看的都是正在找老师的家长，看完直接来问价格、问能不能试听，<span class="mk-hl-green">这才是能让你赚钱的内容</span></p>
+          <p>如果做不到这一点，你每天做再多的短视频内容，都是在<span class="mk-wave">给平台打工，属于用爱发电</span>，没有任何意义</p>
+          <p>所以你的招生内容必须要设计得非常吸引人，<span class="mk-hl">必须让家长看完以后，就想来主动找你咨询课程</span></p>
+        </div>
       </div>
+    </details>
+
+    <div class="g1810-band">
+      <p class="g1810-band-kicker">能直接招生的内容</p>
+      <p class="g1810-band-main">不看点赞多少<br>只看一件事</p>
+      <p class="g1810-band-sub">正在找老师的家长看完后<br><em>有没有私信问你</em></p>
+    </div>
+
+    <div class="g184-card g1810-flow-card">
+      <div class="g184-kicker gold">我陪你做的内容</div>
+      <h3>为什么家长看完就来问课？</h3>
+      <p class="g184-sub">我带学员做的内容，完全是冲着招生去做的。每一步都在筛人</p>
+      <ol class="g1810-flow" aria-label="招生内容三步：筛人、勾欲望、收咨询">
+        <li>
+          <span class="g1810-node"><b>筛人</b></span>
+          <div class="g1810-step"><small>开头</small><strong>筛选想买课的家长</strong><p>第一句点名年级、学科和孩子最急的问题，没需求的直接划走，正在找老师的家长立刻停下来</p></div>
+        </li>
+        <li>
+          <span class="g1810-node"><b>勾欲望</b></span>
+          <div class="g1810-step"><small>中间</small><strong>刺激买课欲望</strong><p>不堆知识点，先让他看清孩子为什么一直没进步、再拖下去会怎样，再让他看到解决办法就在你这里</p></div>
+        </li>
+        <li>
+          <span class="g1810-node"><b>收咨询</b></span>
+          <div class="g1810-step"><small>结尾</small><strong>引导家长主动咨询</strong><p>不求点赞关注，直接给他一个现在就问清楚的理由，真想解决问题的家长自己就来找你</p></div>
+        </li>
+      </ol>
     </div>
 
     <div class="g184-card">
-      <div class="g184-kicker gold">为什么我能做出来这种内容</div>
-      <h3>我做营销快 10 年<br>只研究一件事：<span class="g187-accent">家长为什么愿意掏钱</span></h3>
+      <div class="g184-kicker gold">为什么我能带你做出这种内容</div>
+      <h3>因为我做营销 10 年<br>只研究一件事：<span class="g187-accent">家长为什么愿意掏钱</span></h3>
       <ul class="g189-cred-rows">
         <li><b>01</b><span><strong>不研究怎么涨粉</strong>，只研究家长在什么情况下愿意为孩子花钱</span></li>
         <li><b>02</b><span>文案按家长掏钱的心理顺序设计，<strong>不是把知识点堆满</strong></span></li>
@@ -2134,17 +2190,16 @@ body{overflow-x:clip}
 
     <div class="g184-card">
       <div class="g184-kicker red">换条路：自己写招生文案</div>
-      <h3>视频发得再多，家长不问课<br><span class="g187-accent">等于白发</span></h3>
-      <p class="g184-sub">文案不对，招生就卡在最后一步</p>
+      <h3>不学私教，自己写<br><span class="g187-accent">大概率卡在这几件事上</span></h3>
       <ul class="g184-chips" aria-label="自己写招生文案会撞上的问题">
-        <li><i aria-hidden="true">✕</i>只会讲干货没人咨询</li>
-        <li><i aria-hidden="true">✕</i>写得像广告家长直接划走</li>
-        <li><i aria-hidden="true">✕</i>不知道家长到底想听什么</li>
+        <li><i aria-hidden="true">✕</i>文案不对，客户就不来</li>
+        <li><i aria-hidden="true">✕</i>只讲干货没人咨询</li>
+        <li><i aria-hidden="true">✕</i>文案像广告，家长直接划走</li>
+        <li><i aria-hidden="true">✕</i>不懂家长想听什么</li>
       </ul>
       <div class="g184-arrow" aria-hidden="true"><b>↓</b></div>
       <p class="g184-verdict">报私教，<em>这些问题我来替你解决</em></p>
     </div>
-
 
     <div class="g184-assure">
       <div class="g184-assure-head">
@@ -2180,29 +2235,6 @@ body{overflow-x:clip}
         <p class="g187-close">不是你去追家长，<em>是家长来找你</em></p>
       </div>
     </div>
-
-    <details class="fold">
-      <summary><span><span class="fold-title">完整讲解</span><span class="fold-hint">为什么家长看完就来问课</span></span></summary>
-      <div class="fold-body deep">
-        <div class="deep-part">
-          <div class="deep-head"><span class="deep-no">01</span><h4>你的视频，就是一张发出去的传单</h4></div>
-          <p>获客的逻辑非常简单：你发出去的短视频，就像一张发出去的传单。<span class="mk-hl">传单设计得吸引人，家长看完才会咨询你</span>；传单设计得普通，就像马路上的垃圾传单，别人看一眼就扔了</p>
-          <div class="mk-sticky"><p>记住：你做短视频是为了招生，不是来做网红的</p></div>
-          <p>如果做不到这一点，你每天做再多的短视频内容，都是在<span class="mk-wave">给平台打工，属于用爱发电</span>，没有任何意义</p>
-        </div>
-
-        <div class="deep-part">
-          <div class="deep-head"><span class="deep-no">02</span><h4>筛家长、建信任、给理由，具体怎么做？</h4></div>
-          <p>我带学员做的内容，<span class="mk-u">完全是冲着招生去做的</span>，不是讲给所有人听的。第一句点名年级、学科和孩子最急的问题，没需求的直接划走，<span class="mk-hl">正在找老师的家长会立刻停下来：这说的不就是我家孩子吗</span></p>
-          <p>中间不堆知识点，先让他看清孩子为什么一直没进步、再拖下去会怎样，再让他看到解决办法就在你这里。看完不是觉得你讲得好，而是开始想：这个老师，能不能帮我家孩子。最后一句不求点赞关注，直接给他一个现在就问清楚的理由，真想解决问题的家长，<span class="mk-wave">自己就会来找你</span></p>
-          <p>你教了这么多年，肯定也懂家长。所以我不跟你喊「我懂家长心理」，喊了也证实不了——上面那条逐句拆解和评论区截图摆在那，<span class="mk-hl">结论你自己下</span></p>
-          <span class="mk-note">记住这句 ↓</span>
-          <div class="conclusion-band psych-band">
-            <p class="psych-lead"><strong>能直接招生的内容，不看点赞多少，只看一件事：正在找老师的家长，看完有没有<span class="mk-hl">私信问你</span></strong></p>
-          </div>
-        </div>
-      </div>
-    </details>
 
     <div class="g188-subhead">
       <span class="g188-subhead-tag">下半程 · 流量</span>
