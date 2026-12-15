@@ -1596,6 +1596,33 @@ body{overflow-x:clip}
 .g5-node-body p b{color:var(--gold)}
 .g5-node.featured .g5-node-body p b{color:var(--gold-bright)}
 @media (max-width:560px){.v171-row{grid-template-columns:72px 1fr;gap:11px}}
+
+/* V18.2 第一章重设：痛点→一句主张→演示→三步→保障兜底，每件事只讲一次 */
+.g1-claim{margin:36px 0 0;padding-top:30px;border-top:1px solid var(--line);text-align:center;color:var(--ink);font-family:var(--serif);font-size:clamp(22px,6vw,27px);font-weight:900;line-height:1.55}
+.g1-claim-sub{display:block;margin-bottom:8px;color:var(--muted);font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:.02em}
+.g1-demo-lead{margin:38px 0 0;color:var(--ink);font-family:var(--serif);font-size:19px;font-weight:900;line-height:1.5}
+.g1-demo-lead:before{content:"";display:inline-block;width:8px;height:8px;margin-right:12px;background:var(--gold);transform:rotate(45deg);vertical-align:2px}
+#gate1 .g1-demo{margin-top:16px}
+#gate1 .g1-demo-card{box-shadow:none}
+#gate1 .g1-steps-panel{margin-top:38px;padding:30px 28px 24px;box-shadow:none}
+#gate1 .g1-step{padding:24px 0 22px}
+#gate1 .g1-step p{display:grid;grid-template-columns:42px 1fr;gap:10px;margin:9px 0 0 48px;font-size:15px;line-height:1.75}
+#gate1 .g1-step p b{color:var(--gold);font-size:13px;font-weight:900;letter-spacing:.08em;line-height:2.05;white-space:nowrap}
+.g1-steps-foot{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding-top:22px;border-top:1px solid var(--line)}
+.g1-steps-foot span{padding:6px 14px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink);font-size:14px;font-weight:800;line-height:1.4}
+.g1-steps-foot b{margin-left:2px;color:var(--ink);font-family:var(--serif);font-size:16.5px}
+#gate1 .assurance-panel{margin-top:38px;box-shadow:none}
+#gate1 .assurance-item:last-child{padding-bottom:6px}
+@media (max-width:560px){
+  .g1-claim{margin-top:32px;padding-top:26px}
+  .g1-demo-lead{margin-top:34px;font-size:18px}
+  #gate1 .g1-steps-panel{margin-top:34px;padding:26px 20px 20px}
+  #gate1 .g1-step{padding:21px 0 19px}
+  #gate1 .g1-step p{margin-left:0;grid-template-columns:40px 1fr}
+  #gate1 .assurance-panel{margin-top:34px}
+}
+.g1-fold{margin-top:34px}
+@media (max-width:560px){.g1-fold{margin-top:30px}}
 </style>
 </head>
 <body>
@@ -1681,43 +1708,17 @@ body{overflow-x:clip}
           </li>
         </ol>
         <p class="g1-open-close">折腾几周，<span class="mk-wave">一条能发的都没有</span><br>人先放弃了</p>
-        <div class="g1-solve">
-          <p class="g1-solve-head">所以这一关，我直接帮你<br>把<strong>拍视频这件事取消</strong></p>
-          <p class="g1-solve-sub">不是教你拍，也不是教你用 AI</p>
-          <ul class="g1-solve-rows">
-            <li>AI 我按你的学科和风格调教好，声音克隆到像你本人，招生模板我给你备好</li>
-            <li>你只管在手机上打字确认，<span class="num">5 分钟</span>拿到一条能发的招生视频，一小时能出<span class="num">十几条</span></li>
-          </ul>
-          <div class="g1-solve-chips">
-            <span>不出镜</span><span>不直播</span><span>不剪辑</span>
-            <b>视频照样天天发</b>
-          </div>
-        </div>
+        <p class="g1-claim"><span class="g1-claim-sub">所以我不是教你拍，也不是教你用 AI</span>我直接帮你把<span class="mk-hl">拍视频这件事取消</span></p>
       </div>
     </div>
 
+    <p class="g1-demo-lead">先别听我讲，看我带学员做一遍</p>
     <div class="g1-demo">
       <div class="g1-demo-card">
         <span class="g1-demo-tag">演示位 1 · 待替换我带学员的真实录屏</span>
         <span class="g1-demo-side">演示视频 · 待替换</span>
         <span class="g1-play" aria-hidden="true"></span>
-        <h4>我帮学员调教 AI：他打几个字，5 分钟拿到能发的视频</h4>
-        <div class="g1-progress" aria-hidden="true"><i></i></div>
-      </div>
-    </div>
-
-    <ul class="g1-points">
-      <li><strong>我先把 AI 按他的学科和风格调好。</strong>他不用打开电脑，手机上打字告诉它需求，剩下的全部自动完成</li>
-      <li><strong>文案我陪他定好结构，不用他自己憋。</strong>AI 按定好的模板生成招生文案，几分钟一条</li>
-      <li><strong>我带他批量出片。</strong>以前大半天不一定做出一条，现在<strong> 1 小时做出十几条</strong>，一个人干完以前一个团队的活</li>
-    </ul>
-
-    <div class="g1-demo">
-      <div class="g1-demo-card">
-        <span class="g1-demo-tag">演示位 2 · 待替换我带学员的真实录屏</span>
-        <span class="g1-demo-side">演示视频 · 待替换</span>
-        <span class="g1-play" aria-hidden="true"></span>
-        <h4>我帮学员定招生文案：输入年级、城市，批量生成</h4>
+        <h4>我帮学员调教 AI：他打几个字，拿到能发的视频</h4>
         <div class="g1-progress" aria-hidden="true"><i></i></div>
       </div>
     </div>
@@ -1726,17 +1727,42 @@ body{overflow-x:clip}
       <h3>我带你做，你真正要做的只有三步</h3>
       <div class="g1-step">
         <div class="g1-step-head"><span class="g1-step-no">1</span><h4>我帮你定招生文案</h4></div>
-        <p>结构我陪你改，你输入年级、城市就能批量生成</p>
+        <p><b>我做</b>按你的学科陪你把文案结构定好，模板提前备好</p>
+        <p><b>你做</b>输入年级、城市，确认生成的内容</p>
       </div>
       <div class="g1-step">
         <div class="g1-step-head"><span class="g1-step-no">2</span><h4>我帮你克隆声音</h4></div>
-        <p>你给我一条声音，我调到像你、调到你点头为止</p>
+        <p><b>我做</b>把声音调到像你本人，调到自然为止</p>
+        <p><b>你做</b>给我一条你的声音就行</p>
       </div>
       <div class="g1-step">
         <div class="g1-step-head"><span class="g1-step-no">3</span><h4>你打字，5 分钟拿到视频</h4></div>
-        <p>手机打字提需求，剩下的我调好的 AI 全部搞定</p>
+        <p><b>我做</b>AI 提前按你的学科和风格调教好，剩下的全部自动完成</p>
+        <p><b>你做</b>在手机上打字提需求，一小时能出十几条</p>
+      </div>
+      <div class="g1-steps-foot">
+        <span>不出镜</span><span>不直播</span><span>不剪辑</span>
+        <b>视频照样天天发</b>
       </div>
     </div>
+
+    <details class="fold g1-fold">
+      <summary><span><span class="fold-title">完整讲解</span><span class="fold-hint">为什么不用出镜，也能天天有视频发</span></span></summary>
+      <div class="fold-body deep">
+        <div class="deep-part">
+          <div class="deep-head"><span class="deep-no">01</span><h4>老师卡住的从来不是教学，是执行</h4></div>
+          <p>你教了这么多年，课讲得好不好你自己最清楚。真正把老师挡在门外的，是出镜这个性格门槛：<span class="mk-hl">它筛掉的不是教得差的人，是不爱露脸的人</span>。我把这个门槛拆掉，你拼的就回到教学本身，而不是谁更敢对着镜头说话</p>
+        </div>
+        <div class="deep-part">
+          <div class="deep-head"><span class="deep-no">02</span><h4>做出一条不难，难的是天天有</h4></div>
+          <p>招生不是发一条视频就完事，家长是在一段时间里反复看到你，才慢慢信任你。真人拍，状态好一条、状态差断更，账号永远热不起来。AI 出片不看状态、不看心情，<span class="mk-hl">风格统一、节奏稳定</span>，家长每次刷到你，看到的都是同一个靠谱的老师</p>
+        </div>
+        <div class="deep-part">
+          <div class="deep-head"><span class="deep-no">03</span><h4>声音像不像，家长听的是语气</h4></div>
+          <p>你可能担心克隆的声音假，家长一听就划走。家长其实分不清音色差了几分，他听的是停顿、重音、说话的节奏像不像真人。我调声音调的就是这个：<span class="mk-wave">不追求一模一样，追求听起来就是你在说话</span>。上面演示里你可以直接听，自己判断</p>
+        </div>
+      </div>
+    </details>
 
     <div class="assurance-panel">
       <span class="assurance-stamp" role="img" aria-label="保障，私教专属">
@@ -1765,25 +1791,23 @@ body{overflow-x:clip}
         </svg>
       </span>
       <div class="assurance-kicker">私教给你的保障</div>
-      <h3>这一关，你不用自己研究 AI</h3>
-      <p class="assurance-promise">不像你、不对味，就不往下走</p>
+      <h3>你不用拿自己的账号试错</h3>
       <div class="assurance-list">
         <div class="assurance-item">
           <span class="a-no">01</span>
           <div>
-            <h4>风格不对，我重新调</h4>
-            <p>先出样片给你看，风格、语气不像你就重调。你点头了，再批量出后面的</p>
+            <h4>样片先过你这一关</h4>
+            <p>先做出样片给你看，你不点头，就不批量、不发布</p>
           </div>
         </div>
         <div class="assurance-item">
           <span class="a-no">02</span>
           <div>
-            <h4>声音不像，不拿你的账号试错</h4>
-            <p>克隆声音先做样片给你听，不自然就继续调。没调像之前，一条都不往外发</p>
+            <h4>卡住，我语音陪你当场解决</h4>
+            <p>哪一步卡住直接找我，语音一对一当场解决，陪你到第一条视频做出来为止</p>
           </div>
         </div>
       </div>
-      <p class="assurance-close">我来保障你：样片不过你这一关，就不批量、不发布</p>
     </div>
 
   </section>
@@ -1801,11 +1825,11 @@ body{overflow-x:clip}
 
     <div class="evidence demo-grid demo-pair" aria-label="干货视频与招生视频左右对比演示">
       <article class="demo portrait">
-        <div class="demo-visual"><span class="demo-tag">演示 · 待放对比素材</span><span class="play" aria-hidden="true"></span><span class="demo-index">3</span></div>
+        <div class="demo-visual"><span class="demo-tag">演示 · 待放对比素材</span><span class="play" aria-hidden="true"></span><span class="demo-index">2</span></div>
         <div class="demo-caption"><h3>老师们最常发的干货类视频</h3><p>家长看完点个赞、点个关注，然后就划走了</p></div>
       </article>
       <article class="demo portrait">
-        <div class="demo-visual"><span class="demo-tag">演示 · 待放招生视频与评论区</span><span class="play" aria-hidden="true"></span><span class="demo-index">4</span></div>
+        <div class="demo-visual"><span class="demo-tag">演示 · 待放招生视频与评论区</span><span class="play" aria-hidden="true"></span><span class="demo-index">3</span></div>
         <div class="demo-caption"><h3>我帮学员做的招生视频</h3><p>评论区全是问怎么报名、多少钱</p></div>
       </article>
     </div>
@@ -1881,7 +1905,7 @@ body{overflow-x:clip}
 
     <div class="evidence demo-grid">
       <article class="demo wide">
-        <div class="demo-visual"><span class="demo-tag">演示 · 待放现场搜索录屏</span><span class="play" aria-hidden="true"></span><span class="demo-index">5</span></div>
+        <div class="demo-visual"><span class="demo-tag">演示 · 待放现场搜索录屏</span><span class="play" aria-hidden="true"></span><span class="demo-index">4</span></div>
         <div class="demo-caption"><h3>我带学员铺的搜索内容，现场搜给你看</h3><p>不切账号、不提前准备，结果页不剪辑</p></div>
       </article>
     </div>
@@ -2105,11 +2129,11 @@ body{overflow-x:clip}
 </div>
 <div class="g4-deliveries" aria-label="私教实际交付演示">
 <article class="g4-delivery">
-<div class="g4-delivery-head"><span class="d-no">演示 6</span><div>
+<div class="g4-delivery-head"><span class="d-no">演示 5</span><div>
 <h3>我给学员调教好的 AI 样例</h3>
 <p>这是我给一位老师调教好的 AI 出的视频，风格、配音都是按他的喜好调的，他拿到手就能直接批量出片</p>
 </div></div>
-<div class="g4-visual"><span class="demo-tag">演示 6 · 待放真实样例</span>
+<div class="g4-visual"><span class="demo-tag">演示 5 · 待放真实样例</span>
 <div class="g4-frames" aria-hidden="true">
 <div class="g4-frame"><span class="play"></span><span>样例 1</span></div>
 <div class="g4-frame"><span class="play"></span><span>样例 2</span></div>
@@ -2119,11 +2143,11 @@ body{overflow-x:clip}
 <p class="g4-material"><span class="pending">待放素材</span> 为学员调教好的 AI 风格样例 2～3 条（截图或 15 秒片段），须征得学员同意</p>
 </article>
 <article class="g4-delivery">
-<div class="g4-delivery-head"><span class="d-no">演示 7</span><div>
+<div class="g4-delivery-head"><span class="d-no">演示 6</span><div>
 <h3>我给学员的学科招生模板节选</h3>
 <p>这是某个学科 10 条招生模板里的几条，你看它是怎么一句一句让家长停下来、信任你、来咨询的</p>
 </div></div>
-<div class="g4-visual"><span class="demo-tag">演示 7 · 待放模板节选</span>
+<div class="g4-visual"><span class="demo-tag">演示 6 · 待放模板节选</span>
 <div class="g4-doc" aria-hidden="true">
 <div class="g4-doc-row"><b>模板节选 01</b><div class="g4-line"></div><div class="g4-line mid"></div><div class="g4-line short"></div></div>
 <div class="g4-doc-row"><b>模板节选 02</b><div class="g4-line mid"></div><div class="g4-line"></div><div class="g4-line short"></div></div>
@@ -2358,11 +2382,11 @@ body{overflow-x:clip}
 
     <div class="g4-deliveries" aria-label="一对一指导记录演示">
 <article class="g4-delivery">
-<div class="g4-delivery-head"><span class="d-no">演示 8</span><div>
+<div class="g4-delivery-head"><span class="d-no">演示 7</span><div>
 <h3>我带学员的语音 / 聊天指导记录</h3>
 <p>这是我和学员的语音指导记录，他卡在哪、我怎么带他过去的，你可以直接看到</p>
 </div></div>
-<div class="g4-visual"><span class="demo-tag">演示 8 · 待放指导记录</span>
+<div class="g4-visual"><span class="demo-tag">演示 7 · 待放指导记录</span>
 <div class="g4-chat" aria-hidden="true">
 <div class="g4-bubble"><small>学员提问题</small><div class="g4-line"></div><div class="g4-line short"></div></div>
 <div class="g4-bubble me"><small>我给出具体解决办法</small><div class="g4-line"></div><div class="g4-line mid"></div><div class="g4-line short"></div></div>
