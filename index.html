@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>H5 销售页 V18.2 · 教培独立老师获客私教</title>
+<title>H5 销售页 V18.3 · 教培独立老师获客私教</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -1597,37 +1597,101 @@ body{overflow-x:clip}
 .g5-node.featured .g5-node-body p b{color:var(--gold-bright)}
 @media (max-width:560px){.v171-row{grid-template-columns:72px 1fr;gap:11px}}
 
-/* V18.2 第一章叙事版：场景→取消拍视频→演示→调好的三件事→金章兜底，平面无阴影 */
-#gate1 .g1-scenes{margin-top:6px}
-#gate1 .g1-scene{margin:0;padding:26px 2px;color:var(--text);font-size:16.5px;line-height:1.95}
-#gate1 .g1-scene+.g1-scene{border-top:1px solid var(--line)}
-#gate1 .g1-scene strong{display:block;margin-bottom:7px;color:var(--ink);font-family:var(--serif);font-size:19.5px;font-weight:900;line-height:1.55}
-#gate1 .g1-turn{margin:40px 0 0;padding:36px 8px 0;border-top:1px solid var(--line-strong);text-align:center;color:var(--ink);font-family:var(--serif);font-size:clamp(23px,6.2vw,29px);font-weight:900;line-height:1.6}
-#gate1 .g1-turn-sub{display:block;margin-top:16px;color:var(--muted);font-family:var(--sans);font-size:15px;font-weight:500;line-height:1.7}
-#gate1 .g1-demo{margin-top:26px}
-#gate1 .g1-demo-card{box-shadow:none}
-#gate1 .g1-tuned{margin-top:44px}
-#gate1 .g1-tuned-lead{margin:0;color:var(--ink);font-family:var(--serif);font-size:clamp(20px,5.6vw,24px);font-weight:900;line-height:1.6}
-#gate1 .g1-tuned-lead:before{content:"";display:block;width:38px;height:3px;margin-bottom:16px;border-radius:99px;background:var(--gold)}
-#gate1 .g1-tuned-row{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}
-#gate1 .g1-tuned-row:first-of-type{margin-top:10px}
-#gate1 .g1-tuned-no{color:var(--gold);font-family:var(--serif);font-size:17px;font-weight:900;letter-spacing:.08em;line-height:1.9}
-#gate1 .g1-tuned-row h3{margin:0;color:var(--ink);font-family:var(--serif);font-size:19.5px;font-weight:900;line-height:1.55}
-#gate1 .g1-tuned-row p{margin:5px 0 0;color:var(--muted);font-size:15px;line-height:1.8}
-#gate1 .g1-tuned-close{margin:28px 0 0;color:var(--text);font-size:16.5px;line-height:1.95}
-#gate1 .g1-tuned-close strong{color:var(--ink);font-weight:900}
-#gate1 .g1-tuned-close b{color:var(--gold);font-family:var(--serif);font-size:20px;font-weight:900;white-space:nowrap}
-#gate1 .g1-fear{margin-top:44px;box-shadow:none}
-#gate1 .g1-fear-body{grid-column:1/-1;margin:4px 0 6px;color:#e8dfc9;font-size:16px;line-height:1.95}
-#gate1 .g1-fear-body strong{color:var(--gold-bright);font-weight:900}
+/* V18.2 第一章视觉版：痛点条目→主张横幅→演示→打勾三件事→数字→金章兜底，平面无阴影 */
+#gate1 .g1-pains{margin:4px 0 0;padding:0;list-style:none}
+#gate1 .g1-pain{display:flex;align-items:center;gap:16px;padding:27px 2px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+#gate1 .g1-pain:last-child{border-bottom:1px solid var(--line)}
+#gate1 .g1-x{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--danger);border-radius:50%;color:var(--danger);font-size:14px;font-weight:900;line-height:1}
+#gate1 .g1-pain b{color:var(--ink);font-family:var(--serif);font-size:clamp(27px,7.4vw,34px);font-weight:900;line-height:1.2;letter-spacing:.01em;white-space:nowrap}
+#gate1 .g1-pain span{margin-left:auto;text-align:right;color:var(--muted);font-size:14.5px;line-height:1.55}
+#gate1 .g1-claim{margin-top:38px;padding:42px 24px 40px;border-radius:24px;text-align:center;color:#f4ead4;background:radial-gradient(rgba(240,217,168,.13) 1px,transparent 1.5px),linear-gradient(155deg,#17463a,#0a2a21 76%);background-size:26px 26px,auto}
+#gate1 .g1-claim small{display:block;color:var(--gold-bright);font-size:12.5px;font-weight:900;letter-spacing:.34em;text-indent:.34em}
+#gate1 .g1-claim p{margin:18px 0 0;color:#fff7e5;font-family:var(--serif);font-size:clamp(28px,7.8vw,37px);font-weight:900;line-height:1.5;letter-spacing:.01em}
+#gate1 .g1-claim p strong{color:var(--gold-bright)}
+#gate1 .g1-demo{margin-top:16px}
+#gate1 .g1-demo-card{box-shadow:none;min-height:212px}
+#gate1 .g1-assure{margin-top:22px;padding:32px 26px 28px;border-radius:24px;color:#f4ead4;background:radial-gradient(rgba(240,217,168,.10) 1px,transparent 1.5px),linear-gradient(155deg,#17463a,#0a2a21 76%);background-size:26px 26px,auto}
+#gate1 .g1-assure-head{display:flex;align-items:center;gap:16px}
+#gate1 .g1-assure-head small{color:var(--gold-bright);font-family:var(--serif);font-size:21px;font-weight:900;letter-spacing:.1em}
+#gate1 .g1-assure-head:after{content:"";order:2;flex:1 1 auto;border-top:1px dashed rgba(240,217,168,.38)}
+#gate1 .g1-stamp{order:3;flex:0 0 auto;width:78px;height:78px;transform:rotate(-8deg)}
+#gate1 .g1-stamp svg{display:block;width:100%;height:100%}
+#gate1 .g1-stamp text{font-family:var(--serif)}
+#gate1 .g1-assure h3{margin:16px 0 4px;color:#fff7e5;font-family:var(--serif);font-size:clamp(23px,6.2vw,28px);font-weight:900;line-height:1.45}
+#gate1 .g1-checks{margin:8px 0 0;padding:0;list-style:none}
+#gate1 .g1-check{display:flex;align-items:center;gap:15px;padding:19px 0;border-bottom:1px solid rgba(240,217,168,.18);color:#f6ead1;font-family:var(--serif);font-size:clamp(18.5px,5.2vw,21px);font-weight:900;line-height:1.45}
+#gate1 .g1-check i{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--gold-bright);border-radius:50%;color:var(--gold-bright);font-style:normal;font-size:15px;font-weight:900;line-height:1}
+#gate1 .g1-nums{margin-top:26px;text-align:center}
+#gate1 .g1-nums small{display:block;color:#cbd8c9;font-size:13px;font-weight:700;letter-spacing:.3em;text-indent:.3em}
+#gate1 .g1-num-row{display:flex;align-items:stretch;justify-content:center;margin-top:14px}
+#gate1 .g1-num{flex:1;max-width:220px;padding:2px 10px}
+#gate1 .g1-num+.g1-num{border-left:1px solid rgba(240,217,168,.22)}
+#gate1 .g1-num b{display:block;color:var(--gold-bright);font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:900;line-height:1.15;white-space:nowrap}
+#gate1 .g1-num span{display:block;margin-top:5px;color:#cbd8c9;font-size:14px}
+#gate1 .g1-assure-close{margin:28px 0 0;padding-top:22px;border-top:1px dashed rgba(240,217,168,.38);text-align:center;color:#fff7e5;font-family:var(--serif);font-size:clamp(19px,5.4vw,22px);font-weight:900;line-height:1.55}
+#gate1 .g1-assure-close strong{color:var(--gold-bright)}
 @media (max-width:560px){
-  #gate1 .g1-scene{padding:22px 0;font-size:16px}
-  #gate1 .g1-scene strong{font-size:18.5px}
-  #gate1 .g1-turn{margin-top:34px;padding-top:30px}
-  #gate1 .g1-tuned{margin-top:38px}
-  #gate1 .g1-tuned-row{grid-template-columns:44px 1fr;gap:14px;padding:20px 0}
-  #gate1 .g1-tuned-row h3{font-size:18.5px}
-  #gate1 .g1-fear{margin-top:38px}
+  #gate1 .g1-pain{gap:13px;padding:24px 0}
+  #gate1 .g1-x{width:27px;height:27px;font-size:13px}
+  #gate1 .g1-pain span{font-size:13.5px}
+  #gate1 .g1-claim{margin-top:34px;padding:36px 18px 34px;border-radius:20px}
+  #gate1 .g1-demo-card{min-height:206px}
+  #gate1 .g1-assure{margin-top:18px;padding:28px 20px 24px;border-radius:20px}
+  #gate1 .g1-assure-head small{font-size:19px}
+  #gate1 .g1-stamp{width:68px;height:68px}
+  #gate1 .g1-check{gap:13px;padding:17px 0}
+  #gate1 .g1-check i{width:27px;height:27px;font-size:14px}
+}
+
+/* V18.3 第一章：别的出路 vs 私教保障左右对照，平面无阴影 */
+#gate1 .g183-tone{margin:6px 0 0;color:var(--ink);font-family:var(--serif);font-size:clamp(25px,6.6vw,33px);font-weight:900;line-height:1.52;letter-spacing:.005em;text-wrap:balance}
+#gate1 .g183-tone em{font-style:normal;color:var(--danger)}
+#gate1 .g183-tone .mk-hl{padding:0 .1em}
+#gate1 .g183-vs{margin-top:30px;border:1px solid var(--line-strong);border-radius:22px;overflow:hidden}
+#gate1 .g183-row{display:grid;grid-template-columns:1fr 1fr}
+#gate1 .g183-cell{padding:20px 18px 18px}
+#gate1 .g183-left{background:color-mix(in srgb,var(--card-2) 72%,#cfc8b8)}
+#gate1 .g183-right{background:linear-gradient(160deg,#17463a,#0b2c23 78%);color:#f4ead4}
+#gate1 .g183-row+.g183-row .g183-left{border-top:1px solid var(--line)}
+#gate1 .g183-row+.g183-row .g183-right{border-top:1px solid rgba(240,217,168,.18)}
+#gate1 .g183-head{display:flex;align-items:center;gap:9px;padding:17px 18px 15px}
+#gate1 .g183-head b{font-family:var(--serif);font-size:16.5px;font-weight:900;line-height:1.35;letter-spacing:.02em}
+#gate1 .g183-head .g183-mark{flex:0 0 auto;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;font-size:12.5px;font-weight:900;line-height:1}
+#gate1 .g183-head.g183-left{color:#5d5c52}
+#gate1 .g183-head.g183-left .g183-mark{border:1.5px solid var(--danger);color:var(--danger)}
+#gate1 .g183-head.g183-right{color:var(--gold-bright)}
+#gate1 .g183-head.g183-right .g183-mark{border:1.5px solid var(--gold-bright);color:var(--gold-bright)}
+#gate1 .g183-cell h3{margin:0;font-family:var(--serif);font-size:17px;font-weight:900;line-height:1.5}
+#gate1 .g183-left h3{color:#4c4b43}
+#gate1 .g183-right h3{color:#fff7e5}
+#gate1 .g183-cell p{margin:7px 0 0;font-size:13.5px;line-height:1.68}
+#gate1 .g183-left p{color:#7a786c}
+#gate1 .g183-right p{color:#cfdcc9}
+#gate1 .g183-right p strong,#gate1 .g183-right h3 strong{color:var(--gold-bright);font-weight:900}
+#gate1 .g183-demo{margin-top:18px}
+#gate1 .g183-close{margin-top:18px;padding:28px 24px;border-radius:22px;color:#f4ead4;background:radial-gradient(rgba(240,217,168,.10) 1px,transparent 1.5px),linear-gradient(155deg,#17463a,#0a2a21 76%);background-size:26px 26px,auto;display:flex;align-items:center;gap:20px}
+#gate1 .g183-close p{margin:0;flex:1;color:#fff7e5;font-family:var(--serif);font-size:clamp(20px,5.4vw,24px);font-weight:900;line-height:1.6}
+#gate1 .g183-close p strong{color:var(--gold-bright)}
+#gate1 .g183-stamp{flex:0 0 auto;width:74px;height:74px;transform:rotate(-8deg)}
+#gate1 .g183-stamp svg{display:block;width:100%;height:100%}
+#gate1 .g183-stamp text{font-family:var(--serif)}
+@media (max-width:560px){
+  #gate1 .g183-vs{margin-top:26px;border-radius:19px}
+  #gate1 .g183-cell{padding:17px 13px 15px}
+  #gate1 .g183-head{gap:7px;padding:15px 13px 13px}
+  #gate1 .g183-head b{font-size:15px}
+  #gate1 .g183-head .g183-mark{width:22px;height:22px;font-size:11px}
+  #gate1 .g183-cell h3{font-size:15.5px;line-height:1.52}
+  #gate1 .g183-cell p{font-size:12.8px;line-height:1.66}
+  #gate1 .g183-close{padding:24px 20px;border-radius:19px;gap:14px}
+  #gate1 .g183-stamp{width:62px;height:62px}
+}
+
+@media (prefers-color-scheme:dark){
+  #gate1 .g183-left{background:#2c332c}
+  #gate1 .g183-head.g183-left{color:#a9a698}
+  #gate1 .g183-left h3{color:#c7c4b4}
+  #gate1 .g183-left p{color:#9d9c8e}
 }
 </style>
 </head>
@@ -1690,53 +1754,58 @@ body{overflow-x:clip}
       <h2 id="gate1Title">我如何帮你不用出镜就把视频做出来？</h2>
     </div>
 
-    <div class="g1-scenes">
-      <p class="g1-scene"><strong>先说出镜这件事，很多老师是真过不去</strong>一想到要对着镜头露脸，就怕被家长刷到、被熟人看到、被同行议论，课讲得再好，<span class="mk-hl">一露脸就浑身不自在</span>，视频这件事还没开始，人先退回去了</p>
-      <p class="g1-scene"><strong>硬着头皮拍，时间又耗不起</strong>白天备课、上课、回家长消息，晚上好不容易坐下来拍一条，重录十几遍才有一条勉强能看，后面还有剪辑、字幕、封面，一条视频折腾大半天，第二天还要上课，<span class="mk-wave">根本坚持不下来</span></p>
-      <p class="g1-scene"><strong>自己研究 AI，也没想象中那么简单</strong>工具一个个试，克隆出来的声音像机器人，说话的语气不像自己，每条视频的画面风格还飘来飘去，研究了几天，<span class="mk-hl">一条能发的都没有</span>，最后只能放下</p>
+    <p class="g183-tone">自己用 AI 做视频，最怕的不是做不出来，是<span class="mk-hl">做出来一条<em>假的</em>发出去</span></p>
+
+    <div class="g183-vs" aria-label="你自己做与我的私教保障对照">
+      <div class="g183-row">
+        <div class="g183-head g183-left"><span class="g183-mark" aria-hidden="true">✕</span><b>你自己学、自己做</b></div>
+        <div class="g183-head g183-right"><span class="g183-mark" aria-hidden="true">✓</span><b>我的私教保障</b></div>
+      </div>
+      <div class="g183-row">
+        <div class="g183-cell g183-left">
+          <h3>AI 做出来不像你</h3>
+          <p>声音一听就是机器腔，家长觉得这老师不靠谱</p>
+        </div>
+        <div class="g183-cell g183-right">
+          <h3>声音克隆到像你本人</h3>
+          <p>样片你不点头，就<strong>不批量、不发布</strong></p>
+        </div>
+      </div>
+      <div class="g183-row">
+        <div class="g183-cell g183-left">
+          <h3>提示词不会写</h3>
+          <p>做出来的视频很乱，每条一个样</p>
+        </div>
+        <div class="g183-cell g183-right">
+          <h3>节奏停顿按你讲课的样子调</h3>
+          <p>画面风格固定，每条一致</p>
+        </div>
+      </div>
+      <div class="g183-row">
+        <div class="g183-cell g183-left">
+          <h3>学习门槛太高</h3>
+          <p>工具试一圈，几周过去，一条能发的都没有</p>
+        </div>
+        <div class="g183-cell g183-right">
+          <h3>AI 我提前按你的学科调好交付</h3>
+          <p>打字就出片，<strong>5 分钟一条、一小时十几条</strong></p>
+        </div>
+      </div>
     </div>
 
-    <p class="g1-turn">所以我私教里第一件事，<br>不是教你拍视频，<br>是<span class="mk-hl">直接帮你把拍视频这件事取消</span><span class="g1-turn-sub">你先看我怎么帮学员不用出镜把视频做出来</span></p>
-
-    <div class="g1-demo">
+    <div class="g1-demo g183-demo">
       <div class="g1-demo-card">
         <span class="g1-demo-tag">演示位 1 · 待替换我带学员的真实录屏</span>
-        <span class="g1-demo-side">演示视频 · 待替换</span>
         <span class="g1-play" aria-hidden="true"></span>
         <h4>我帮学员调教 AI：他打几个字<br>5 分钟拿到能发的视频</h4>
         <div class="g1-progress" aria-hidden="true"><i></i></div>
       </div>
     </div>
 
-    <div class="g1-tuned">
-      <p class="g1-tuned-lead">演示里出片这么快，是因为这三件事，我提前替你调好了</p>
-      <div class="g1-tuned-row">
-        <span class="g1-tuned-no" aria-hidden="true">01</span>
-        <div>
-          <h3>声音克隆到像你本人</h3>
-          <p>不是一听就假的机器人腔，是家长听着像你在说话</p>
-        </div>
-      </div>
-      <div class="g1-tuned-row">
-        <span class="g1-tuned-no" aria-hidden="true">02</span>
-        <div>
-          <h3>说话的节奏停顿，按你平时讲课的样子调</h3>
-          <p>哪里停、哪里加重，都照着你讲课的习惯来，不生硬、不别扭</p>
-        </div>
-      </div>
-      <div class="g1-tuned-row">
-        <span class="g1-tuned-no" aria-hidden="true">03</span>
-        <div>
-          <h3>画面风格固定下来，每条都一致</h3>
-          <p>家长反复刷到你，看到的始终是同一个靠谱的老师</p>
-        </div>
-      </div>
-      <p class="g1-tuned-close">这些是我调好交付给你的，<strong>不是发个教程让你自己研究</strong>。调好之后，<b>5 分钟</b>一条，<b>一小时十几条</b>，你不出镜、不直播、不剪辑，视频照样天天发</p>
-    </div>
-
-    <div class="assurance-panel g1-fear">
-      <span class="assurance-stamp" role="img" aria-label="保障，私教专属">
-        <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <div class="g183-close">
+      <p>我私教里第一件事，就是帮你把自己做的这些风险<strong>直接取消</strong></p>
+      <span class="g183-stamp" role="img" aria-label="保障，私教专属">
+<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="gold1" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="#f7e2a8"/>
@@ -1760,9 +1829,6 @@ body{overflow-x:clip}
           <text x="61.8" y="86.5" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="3.6" fill="#6d4b0d">私教专属</text>
         </svg>
       </span>
-      <div class="assurance-kicker">私教给你的保障</div>
-      <h3>你最怕做出来假、不像你</h3>
-      <p class="g1-fear-body">这个担心我直接给你兜底：样片先过你这一关，不像我继续调，<strong>你不点头，就不批量、不发布</strong>。第一条我陪你语音做出来，卡住当场解决，不让你一个人对着工具干耗</p>
     </div>
   </section>
 
