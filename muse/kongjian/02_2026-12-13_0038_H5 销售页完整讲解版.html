@@ -1,0 +1,1633 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>H5 销售页完整讲解版 · 教培独立老师获客私教</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0c2b26; --green-2:#123a32; --green-3:#1a4a3f;
+  --cream:#faf5ea; --cream-2:#f4ecdb; --paper:#fffdf7;
+  --gold:#c9973f; --gold-2:#e3bc6b; --gold-deep:#96702a;
+  --ink:#22302a; --muted:#6e776d; --line:#e7dcc4; --line-soft:#efe6d2;
+  --terra:#b4502e; --terra-bg:#f9ece5;
+  --shadow-lg:0 24px 60px -18px rgba(12,43,38,.28),0 4px 14px rgba(12,43,38,.07);
+  --shadow-md:0 14px 36px -14px rgba(12,43,38,.22),0 2px 8px rgba(12,43,38,.05);
+  --shadow-sm:0 6px 20px -8px rgba(12,43,38,.16);
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --num:"Cormorant Garamond","Noto Serif SC",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background:
+    radial-gradient(900px 520px at 85% -120px,rgba(201,151,63,.14),transparent 60%),
+    radial-gradient(760px 560px at -10% 22%,rgba(18,58,50,.07),transparent 60%),
+    var(--cream);
+  padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+::selection{background:var(--gold-2);color:var(--green)}
+button,input,select,summary{min-height:40px}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{max-width:760px;padding:0 24px}}
+section{scroll-margin-top:132px}
+@media(max-width:560px){section{scroll-margin-top:196px}}
+h1,h2,h3{font-family:var(--serif);line-height:1.4;margin:0;font-weight:700}
+p{margin:12px 0}
+.muted{color:var(--muted)}
+strong.hl{color:var(--gold-deep);font-weight:700}
+.tag{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.6;letter-spacing:.08em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* ---------- 顶部进度 + 目录 ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(250,245,234,.88);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line-soft)}
+.progress-track{height:3px;background:transparent}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold-2));transition:width .15s linear}
+.topbar-inner{max-width:760px;margin:0 auto;padding:12px 20px 12px}
+.topbar-row{display:flex;align-items:baseline;gap:12px}
+.topbar-title{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.14em;color:var(--green);white-space:nowrap}
+.topbar-title::after{content:"";display:inline-block;width:26px;height:1px;background:var(--gold);vertical-align:middle;margin-left:12px}
+.read-pct{margin-left:auto;font-size:12px;color:var(--gold-deep);letter-spacing:.1em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip-nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.chip-nav a{
+  display:inline-flex;align-items:center;min-height:34px;padding:4px 14px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,253,247,.7);color:var(--muted);
+  font-size:13px;font-weight:500;text-decoration:none;line-height:1.3;
+  transition:all .35s cubic-bezier(.22,1,.36,1);
+}
+.chip-nav a:hover{border-color:var(--gold);color:var(--green)}
+.chip-nav a.active{background:var(--green);border-color:var(--green);color:var(--cream);box-shadow:0 8px 18px -8px rgba(12,43,38,.55)}
+
+/* ---------- 卡片与章节 ---------- */
+.card{
+  position:relative;background:var(--paper);border:1px solid var(--line-soft);border-radius:28px;
+  box-shadow:var(--shadow-md);padding:34px 28px;margin:26px 0;overflow:hidden;
+}
+@media(max-width:520px){.card{padding:28px 22px;border-radius:24px}}
+@media(max-width:560px){.topbar-inner{padding:10px 16px 10px}.chip-nav{gap:6px;margin-top:9px}.chip-nav a{min-height:32px;padding:3px 11px;font-size:12.5px}}
+.card>*{position:relative;z-index:1}
+#ch1>.card::after,#ch2>.card::after,#ch3>.card::after,#ch4>.card::after,#ch5>.card::after,
+#offer>.card:nth-child(1)::after,#offer>.card:nth-child(2)::after{
+  position:absolute;z-index:0;right:2px;top:-38px;font-family:var(--num);font-style:italic;font-weight:600;
+  font-size:168px;line-height:1;color:rgba(18,58,50,.055);pointer-events:none;letter-spacing:-.02em;
+}
+#ch1>.card::after{content:"01"} #ch2>.card::after{content:"02"} #ch3>.card::after{content:"03"}
+#ch4>.card::after{content:"04"} #ch5>.card::after{content:"05"}
+#offer>.card:nth-child(1)::after{content:"06";color:rgba(227,188,107,.10)}
+#offer>.card:nth-child(2)::after{content:"07";color:rgba(227,188,107,.10)}
+
+.chapter-head{display:flex;gap:18px;align-items:flex-start}
+.chapter-num{
+  flex:none;width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);
+  display:grid;place-items:center;font-family:var(--num);font-style:italic;font-size:27px;font-weight:600;
+  color:var(--gold-deep);line-height:1;background:radial-gradient(circle at 32% 28%,#fff8e8,var(--cream-2));
+  box-shadow:inset 0 0 0 4px var(--paper),0 6px 16px -8px rgba(150,112,42,.6);
+}
+.kicker{font-size:11.5px;font-weight:700;color:var(--gold-deep);letter-spacing:.34em;text-transform:uppercase}
+.kicker::after{content:"";display:inline-block;width:30px;height:1px;background:var(--gold);vertical-align:middle;margin-left:12px;opacity:.75}
+.chapter-head h2{font-size:25px;margin-top:7px;color:var(--green);letter-spacing:.01em}
+@media(max-width:520px){.chapter-head h2{font-size:22.5px}.chapter-num{width:48px;height:48px;font-size:24px}}
+.conclusion{font-family:var(--serif);font-size:19.5px;font-weight:600;line-height:1.75;margin:22px 0 6px;color:var(--green)}
+@media(max-width:520px){.conclusion{font-size:18px}}
+
+.why-list{margin:16px 0;padding:0;list-style:none}
+.why-list li{position:relative;padding:13px 0 13px 30px;border-bottom:1px solid var(--line-soft)}
+.why-list li:last-child{border-bottom:none}
+.why-list li::before{content:"";position:absolute;left:5px;top:26px;width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+.why-list b{color:var(--green)}
+
+.guarantee-box{
+  margin-top:24px;border-radius:20px;padding:22px 24px;
+  background:linear-gradient(150deg,#eef3ec,#f6efdd);
+  border:1px solid #dde3d2;box-shadow:inset 0 1px 0 #fff;
+}
+.guarantee-box h3{color:var(--green);font-size:16.5px;letter-spacing:.04em}
+.guarantee-box h3::before{content:"✦";color:var(--gold);margin-right:9px;font-size:14px}
+.guarantee-box p{margin:8px 0 0}
+.summary-line{
+  margin-top:22px;padding:16px 22px;border-radius:16px;background:var(--green);color:#e9e2cf;
+  font-family:var(--serif);font-weight:600;font-size:15.5px;line-height:1.75;
+  box-shadow:0 14px 28px -14px rgba(12,43,38,.6);
+}
+.summary-line span{color:var(--gold-2);letter-spacing:.14em;margin-right:4px}
+
+/* 待填标注：融入设计但清晰可见 */
+.todo{
+  display:flex;gap:12px;align-items:flex-start;margin:18px 0;padding:15px 18px;border-radius:16px;
+  background:linear-gradient(150deg,#fbf2dc,#f7ead0);border:1px solid #e8d3a4;
+  color:#7c5c1c;font-size:14px;line-height:1.75;
+}
+.todo .todo-ic{
+  flex:none;width:22px;height:22px;border-radius:50%;margin-top:3px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--gold-2),var(--gold));color:#fff;font-weight:800;font-size:13px;
+  box-shadow:0 4px 10px -4px rgba(150,112,42,.8);
+}
+.todo b{color:#6d4f12}
+
+/* ---------- 演示位：深色播放器 ---------- */
+.demo{
+  position:relative;margin:22px 0;padding:44px 26px 40px;border-radius:22px;text-align:center;overflow:hidden;
+  color:#f2ead6;background:
+    radial-gradient(420px 220px at 50% -60px,rgba(227,188,107,.28),transparent 65%),
+    radial-gradient(rgba(250,245,234,.14) 1px,transparent 1.4px),
+    linear-gradient(160deg,#164034,var(--green) 55%,#081f1b);
+  background-size:auto,22px 22px,auto;
+  box-shadow:var(--shadow-lg),inset 0 1px 0 rgba(250,245,234,.18);
+}
+.demo::before{ /* 播放进度条 */
+  content:"";position:absolute;left:26px;right:26px;bottom:18px;height:3px;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold-2) 0 32%,rgba(250,245,234,.22) 32% 100%);
+}
+.demo::after{ /* 时长标签 */
+  content:"演示视频 · 待替换";position:absolute;right:22px;top:16px;
+  font-size:11px;letter-spacing:.18em;color:rgba(242,234,214,.65);
+}
+.demo .tag{
+  position:absolute;left:20px;top:14px;background:rgba(227,188,107,.16);color:var(--gold-2);
+  border:1px solid rgba(227,188,107,.45);backdrop-filter:blur(4px);
+}
+.demo .play{
+  width:72px;height:72px;margin:16px auto 16px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#f0d08a,var(--gold) 60%,#a87c2e);
+  box-shadow:0 16px 34px -10px rgba(201,151,63,.75),inset 0 1px 0 rgba(255,255,255,.65),0 0 0 10px rgba(227,188,107,.14);
+  transition:transform .4s cubic-bezier(.22,1,.36,1);
+}
+.demo:hover .play{transform:scale(1.06)}
+.demo .play svg{margin-left:4px}
+.demo .play svg path{fill:var(--green)}
+.demo-title{font-family:var(--serif);font-weight:700;font-size:19px;color:#fdf8ec;letter-spacing:.03em}
+.demo-desc{font-size:13.5px;line-height:1.8;margin:8px auto 0;max-width:520px;color:rgba(242,234,214,.78)}
+
+/* ---------- 首屏 Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#f2ead6;
+  background:
+    radial-gradient(640px 420px at 88% -10%,rgba(227,188,107,.30),transparent 62%),
+    radial-gradient(560px 460px at -12% 108%,rgba(38,110,90,.55),transparent 62%),
+    linear-gradient(163deg,#17463a,var(--green) 52%,#07211c);
+  border-radius:0 0 40px 40px;padding:58px 0 48px;
+  box-shadow:0 34px 70px -30px rgba(7,33,28,.65);
+}
+@media(min-width:900px){
+  .hero{max-width:880px;margin:26px auto 0;border-radius:40px;padding:72px 0 56px}
+  .hero .wrap{max-width:760px}
+}
+.hero .wrap{position:relative;z-index:2;padding:0 24px}
+.hero-orn{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-orn .ring{position:absolute;border:1px solid rgba(227,188,107,.30);border-radius:50%}
+.hero-orn .r1{width:340px;height:340px;right:-120px;top:-150px}
+.hero-orn .r2{width:220px;height:220px;right:-60px;top:-90px;border-color:rgba(227,188,107,.45)}
+.hero-orn .r3{width:110px;height:110px;right:6px;top:-34px;background:radial-gradient(circle at 35% 30%,rgba(227,188,107,.35),transparent 70%);border:none}
+.hero-orn .dots{
+  position:absolute;left:0;bottom:0;width:230px;height:150px;opacity:.5;
+  background-image:radial-gradient(rgba(227,188,107,.55) 1.3px,transparent 1.7px);background-size:20px 20px;
+  -webkit-mask-image:linear-gradient(45deg,#000,transparent 78%);mask-image:linear-gradient(45deg,#000,transparent 78%);
+}
+.hero-orn .vtext{
+  position:absolute;right:26px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;
+  font-family:var(--serif);font-size:12.5px;letter-spacing:.55em;color:rgba(242,234,214,.5);
+}
+@media(max-width:760px){.hero-orn .vtext{display:none}}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(227,188,107,.55);border-radius:999px;
+  padding:6px 18px;font-size:12.5px;font-weight:600;letter-spacing:.3em;color:var(--gold-2);
+  background:rgba(227,188,107,.08);
+}
+.hero-eyebrow::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--gold-2)}
+.hero h1{
+  font-size:clamp(30px,7.9vw,54px);font-weight:900;line-height:1.34;margin:26px 0 18px;
+  color:#fdf8ec;letter-spacing:.01em;text-shadow:0 2px 24px rgba(0,0,0,.25);
+}
+.hero h1 .accent{
+  color:var(--gold-2);white-space:nowrap;
+  background:linear-gradient(transparent 82%,rgba(201,151,63,.5) 82%,rgba(201,151,63,.5) 96%,transparent 96%);
+}
+.m-br{display:none}
+@media(max-width:560px){.m-br{display:inline}}
+.hero-sub{font-size:16.5px;line-height:1.95;color:rgba(242,234,214,.86);margin:0;max-width:620px}
+.hero-sub strong{color:#fdf8ec;font-weight:700}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;
+  border-top:1px solid rgba(227,188,107,.35);border-bottom:1px solid rgba(227,188,107,.35);
+}
+.hero-stat{padding:20px 8px 18px;text-align:center}
+.hero-stat+.hero-stat{border-left:1px solid rgba(227,188,107,.22)}
+.hero-stat .big{font-family:var(--num);font-size:44px;font-weight:600;line-height:1.05;color:var(--gold-2)}
+.hero-stat .big small{font-family:var(--serif);font-size:15px;font-weight:700;color:#f2ead6;margin-left:2px}
+.hero-stat .lbl{font-size:12.5px;color:rgba(242,234,214,.72);margin-top:6px;line-height:1.65;letter-spacing:.04em}
+@media(max-width:460px){.hero-stat .big{font-size:36px}}
+.identity{
+  display:flex;gap:18px;align-items:flex-start;margin-top:28px;padding:22px 24px;border-radius:22px;
+  background:linear-gradient(155deg,rgba(250,245,234,.10),rgba(250,245,234,.04));
+  border:1px solid rgba(227,188,107,.30);backdrop-filter:blur(6px);
+  box-shadow:inset 0 1px 0 rgba(250,245,234,.16);
+}
+.avatar{
+  flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;text-align:center;
+  border:1.5px dashed rgba(227,188,107,.8);background:rgba(227,188,107,.12);
+  color:var(--gold-2);font-size:11px;font-weight:700;line-height:1.4;padding:5px;letter-spacing:.08em;
+}
+.identity p{margin:0;font-size:14.5px;line-height:1.9;color:rgba(242,234,214,.88)}
+.identity .who{font-family:var(--serif);font-weight:700;color:#fdf8ec;font-size:16.5px}
+.hero .todo{background:rgba(227,188,107,.10);border-color:rgba(227,188,107,.45);color:#ecd9ab}
+.hero .todo b{color:var(--gold-2)}
+
+/* 首屏入场 */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero .hero-eyebrow,.hero h1,.hero-sub,.hero-stats,.identity{animation:rise .9s cubic-bezier(.22,1,.36,1) both}
+.hero h1{animation-delay:.08s}.hero-sub{animation-delay:.18s}
+.hero-stats{animation-delay:.3s}.identity{animation-delay:.42s}
+
+/* ---------- 适合 / 不适合 ---------- */
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:560px){.fit-grid{grid-template-columns:1fr}}
+.fit{border-radius:20px;padding:22px 22px 18px}
+.fit-yes{background:linear-gradient(155deg,#edf3ea,#f6efdb);border:1px solid #dfe4cf}
+.fit-no{background:#f6f1e7;border:1px solid var(--line-soft)}
+.fit h3{font-size:16.5px;margin-bottom:10px;letter-spacing:.03em}
+.fit-yes h3{color:var(--green-3)} .fit-no h3{color:#9a8a6d}
+.fit ul{margin:0;padding:0;list-style:none}
+.fit li{position:relative;margin:8px 0;padding-left:24px;font-size:14.5px;line-height:1.7}
+.fit-yes li::before{content:"✓";position:absolute;left:0;color:var(--gold-deep);font-weight:800}
+.fit-no li{color:var(--muted)}
+.fit-no li::before{content:"✕";position:absolute;left:1px;color:#b7a888;font-size:12px;top:2px}
+.five-q{font-size:15.5px}
+.five-q b{color:var(--green)}
+
+/* ---------- 五条总览 ---------- */
+.section-title{font-size:27px;color:var(--green);margin:44px 4px 6px;letter-spacing:.01em}
+.section-title::before{content:"✦";color:var(--gold);font-size:17px;margin-right:12px;vertical-align:3px}
+.section-sub{color:var(--muted);margin:0 4px;font-size:15px}
+.overview{padding:10px 28px}
+@media(max-width:520px){.overview{padding:6px 22px}}
+.ov-row{display:flex;gap:18px;align-items:center;padding:20px 2px;border-bottom:1px solid var(--line-soft);text-decoration:none;transition:padding .35s cubic-bezier(.22,1,.36,1)}
+.ov-row:last-child{border-bottom:none}
+.ov-row:hover{padding-left:8px}
+.ov-num{
+  flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--num);font-style:italic;font-size:23px;font-weight:600;color:var(--gold-deep);
+  border:1px solid var(--gold);background:radial-gradient(circle at 32% 28%,#fff8e8,var(--cream-2));
+}
+.ov-row .ov-t{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.5;color:var(--green)}
+.ov-row .ov-d{font-size:13.5px;color:var(--muted);line-height:1.6}
+.ov-arrow{margin-left:auto;color:var(--gold);flex:none;font-size:22px;font-family:var(--num)}
+
+/* ---------- 对比卡：冷暖两栏 ---------- */
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0;position:relative}
+@media(max-width:560px){.vs-grid{grid-template-columns:1fr;gap:26px}}
+.vs-col{border-radius:20px;padding:24px 22px;font-size:14.5px;line-height:1.75}
+.vs-bad{background:linear-gradient(160deg,#eef1f1,#e6ebec);border:1px solid #dbe2e3;color:#5d6b6e}
+.vs-good{
+  color:#f0e8d2;background:linear-gradient(160deg,var(--green-3),var(--green) 65%);
+  box-shadow:0 20px 40px -18px rgba(12,43,38,.65),inset 0 1px 0 rgba(250,245,234,.2);
+}
+.vs-col h3{font-size:16.5px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(120,130,130,.25)}
+.vs-bad h3{color:#71808a}
+.vs-good h3{color:var(--gold-2);border-bottom-color:rgba(227,188,107,.35)}
+.vs-col ul{margin:0;padding:0;list-style:none}
+.vs-col li{position:relative;margin:9px 0;padding-left:22px}
+.vs-bad li::before{content:"—";position:absolute;left:0;color:#a7b4b8}
+.vs-good li::before{content:"✦";position:absolute;left:0;color:var(--gold-2);font-size:11px;top:4px}
+.vs-badge{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--num);font-style:italic;font-weight:700;font-size:17px;color:var(--green);
+  background:linear-gradient(145deg,#f0d08a,var(--gold));
+  border:4px solid var(--paper);box-shadow:0 12px 26px -10px rgba(150,112,42,.8);
+}
+.three-steps{margin:18px 0}
+.step{display:flex;gap:18px;padding:18px 2px;border-bottom:1px solid var(--line-soft)}
+.step:last-child{border-bottom:none}
+.step .s-num{
+  flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;margin-top:2px;
+  font-family:var(--num);font-style:italic;font-size:20px;font-weight:600;color:var(--gold-deep);
+  border:1px solid var(--gold);background:radial-gradient(circle at 32% 28%,#fff8e8,var(--cream-2));
+}
+.step p{margin:0;font-size:15px}
+.step b{color:var(--green);font-family:var(--serif)}
+
+/* ---------- 数据卡 / 两条路 ---------- */
+.data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:460px){.data-grid{gap:8px}}
+.data-cell{
+  position:relative;border-radius:20px;padding:26px 8px 20px;text-align:center;overflow:hidden;
+  background:linear-gradient(165deg,#fffdf7,#f8f0dc);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.data-cell::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:44px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-2))}
+.data-cell .d-big{font-family:var(--num);font-size:clamp(30px,8vw,44px);font-weight:600;color:var(--gold-deep);line-height:1.1}
+.data-cell .d-lbl{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.6;letter-spacing:.03em}
+.two-roads{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+@media(max-width:560px){.two-roads{grid-template-columns:1fr}}
+.road{border:1px solid var(--line-soft);border-radius:20px;padding:24px 22px;background:linear-gradient(165deg,#fffdf7,#faf3e2)}
+.road:nth-child(2){background:linear-gradient(165deg,#eef3ea,#f6efdb);border-color:#dfe4cf}
+.road .road-tag{font-size:11.5px;font-weight:700;color:var(--gold-deep);letter-spacing:.3em}
+.road h3{font-size:17.5px;color:var(--green);margin-top:7px}
+.road ul{margin:12px 0 0;padding:0;list-style:none;font-size:14.5px}
+.road li{position:relative;margin:9px 0;padding-left:22px;line-height:1.75}
+.road li::before{content:"";position:absolute;left:3px;top:12px;width:6px;height:6px;transform:rotate(45deg);background:var(--gold)}
+.road b{color:var(--green)}
+
+/* ---------- 7 天时间线 ---------- */
+.timeline{margin:24px 0 6px;padding:0;list-style:none;position:relative}
+.timeline::before{
+  content:"";position:absolute;left:27px;top:16px;bottom:16px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold) 55%,rgba(201,151,63,.25));
+}
+.timeline li{position:relative;display:flex;gap:20px;padding:13px 0}
+.day-badge{
+  flex:none;width:56px;height:56px;border-radius:50%;z-index:1;display:grid;place-items:center;text-align:center;
+  font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.3;color:var(--gold-deep);
+  background:radial-gradient(circle at 32% 28%,#fffaf0,var(--cream-2));
+  border:1px solid var(--gold);box-shadow:0 0 0 5px var(--paper),0 10px 20px -10px rgba(150,112,42,.65);
+}
+.timeline li:last-child .day-badge{background:linear-gradient(145deg,#f0d08a,var(--gold));color:var(--green)}
+.timeline .t-body{padding-top:5px}
+.timeline .t-body b{font-family:var(--serif);font-size:16.5px;color:var(--green)}
+.timeline .t-body p{margin:3px 0 0;font-size:14.5px;color:var(--muted);line-height:1.75}
+
+/* ---------- FAQ ---------- */
+details.faq{
+  border:1px solid var(--line-soft);border-radius:20px;margin:12px 0;background:var(--paper);
+  box-shadow:var(--shadow-sm);overflow:hidden;transition:box-shadow .4s,border-color .4s;
+}
+details.faq[open]{border-color:var(--line);box-shadow:var(--shadow-md)}
+details.faq summary{
+  cursor:pointer;padding:19px 22px;font-family:var(--serif);font-weight:700;font-size:16px;color:var(--green);
+  list-style:none;display:flex;align-items:center;gap:14px;line-height:1.6;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{
+  content:"+";margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--num);font-size:21px;font-weight:600;color:var(--gold-deep);
+  border:1px solid var(--gold);background:radial-gradient(circle at 32% 28%,#fff8e8,var(--cream-2));
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
+details.faq[open] summary::after{transform:rotate(45deg)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+details.faq[open] .faq-body{animation:faqIn .45s cubic-bezier(.22,1,.36,1) both}
+details.faq .faq-body{padding:0 22px 20px;color:var(--muted);font-size:15px;line-height:1.85}
+details.faq .faq-body p{margin:6px 0}
+
+/* ---------- 算账器：深色面板 + 金色数字 ---------- */
+.calc{
+  position:relative;overflow:hidden;border-radius:28px;margin:30px 0;padding:36px 30px;color:#f0e8d2;
+  background:
+    radial-gradient(520px 300px at 90% -80px,rgba(227,188,107,.30),transparent 62%),
+    radial-gradient(rgba(250,245,234,.10) 1px,transparent 1.4px),
+    linear-gradient(160deg,#17463a,var(--green) 55%,#07211c);
+  background-size:auto,22px 22px,auto;
+  box-shadow:var(--shadow-lg),inset 0 1px 0 rgba(250,245,234,.18);
+}
+@media(max-width:520px){.calc{padding:30px 22px;border-radius:24px}}
+.calc h2{font-size:24px;color:#fdf8ec}
+.calc h2::before{content:"✦";color:var(--gold-2);font-size:16px;margin-right:11px;vertical-align:3px}
+.calc .calc-sub{color:rgba(240,232,210,.75);font-size:14px;margin:10px 0 8px;line-height:1.85}
+.calc-field{margin:22px 0}
+.calc-field label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 12px;font-weight:600;font-size:15px;color:#fdf8ec;margin-bottom:10px;letter-spacing:.03em}
+.calc-field .val{
+  display:flex;align-items:center;gap:5px;margin-left:auto;flex:none;padding:4px 16px;border-radius:999px;
+  background:rgba(227,188,107,.12);border:1px solid rgba(227,188,107,.5);
+}
+.calc-field .val input{
+  width:78px;background:none;border:none;color:var(--gold-2);font-family:var(--num);
+  font-size:26px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;min-height:36px;padding:0;
+}
+.calc-field .val input:focus{outline:none}
+.calc-field .val:focus-within{box-shadow:0 0 0 3px rgba(227,188,107,.28)}
+.calc-field .val .unit{font-size:13px;color:rgba(240,232,210,.7)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(90deg,rgba(227,188,107,.85),rgba(250,245,234,.22))}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;
+  background:linear-gradient(145deg,#f0d08a,var(--gold));border:2px solid #fdf8ec;
+  box-shadow:0 8px 18px -6px rgba(201,151,63,.9);
+}
+input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:rgba(250,245,234,.25)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:99px;background:var(--gold-2)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:linear-gradient(145deg,#f0d08a,var(--gold));border:2px solid #fdf8ec}
+.calc-results{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.calc-cell{
+  border-radius:18px;padding:20px 12px 16px;text-align:center;
+  background:rgba(250,245,234,.06);border:1px solid rgba(227,188,107,.28);
+  box-shadow:inset 0 1px 0 rgba(250,245,234,.10);
+}
+.calc-cell .c-big{font-family:var(--num);font-size:clamp(30px,8vw,40px);font-weight:600;color:var(--gold-2);line-height:1.15;font-variant-numeric:tabular-nums}
+.calc-cell .c-big small{font-family:var(--serif);font-size:14px;color:#f0e8d2}
+.calc-cell .c-lbl{font-size:12.5px;color:rgba(240,232,210,.68);margin-top:6px;line-height:1.6}
+.calc-verdict{
+  margin-top:16px;border-radius:16px;padding:17px 20px;text-align:center;
+  font-family:var(--serif);font-weight:700;font-size:16px;line-height:1.75;transition:all .4s;
+}
+.verdict-good{background:linear-gradient(120deg,#e9c87e,var(--gold));color:#2c2007;box-shadow:0 16px 32px -14px rgba(201,151,63,.85)}
+.verdict-bad{background:linear-gradient(120deg,#c96a45,var(--terra));color:#fff4ec;box-shadow:0 16px 32px -14px rgba(180,80,46,.8)}
+.calc-note{font-size:12.5px;color:rgba(240,232,210,.55);margin-top:16px;line-height:1.8}
+
+/* ---------- 交付与保障：深色仪式感区块 ---------- */
+#offer .card{
+  color:#f0e8d2;border-color:rgba(227,188,107,.30);
+  background:
+    radial-gradient(560px 320px at 92% -90px,rgba(227,188,107,.26),transparent 62%),
+    linear-gradient(162deg,#17463a,var(--green) 55%,#07211c);
+  box-shadow:var(--shadow-lg),inset 0 1px 0 rgba(250,245,234,.16);
+}
+#offer .chapter-num{background:radial-gradient(circle at 32% 28%,rgba(227,188,107,.30),rgba(227,188,107,.08));color:var(--gold-2);box-shadow:inset 0 0 0 4px rgba(12,43,38,.55)}
+#offer .kicker{color:var(--gold-2)}
+#offer .chapter-head h2{color:#fdf8ec}
+#offer .conclusion{color:#fdf8ec}
+#offer strong.hl{color:var(--gold-2)}
+#offer .todo{background:rgba(227,188,107,.10);border-color:rgba(227,188,107,.45);color:#ecd9ab}
+#offer .todo b{color:var(--gold-2)}
+.offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+@media(max-width:560px){.offer-grid{grid-template-columns:1fr}}
+.offer-item{
+  border-radius:18px;padding:22px;background:rgba(250,245,234,.055);
+  border:1px solid rgba(227,188,107,.26);box-shadow:inset 0 1px 0 rgba(250,245,234,.08);
+  transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .4s;
+}
+.offer-item:hover{transform:translateY(-3px);border-color:rgba(227,188,107,.55)}
+.offer-item .o-num{font-family:var(--num);font-style:italic;font-size:15px;font-weight:600;color:var(--gold-2);letter-spacing:.22em}
+.offer-item h3{font-size:17px;color:#fdf8ec;margin:7px 0 8px}
+.offer-item p{margin:0;font-size:14px;color:rgba(240,232,210,.78);line-height:1.8}
+.plan-grid{display:grid;gap:12px;margin:20px 0}
+.plan{
+  border-radius:18px;padding:22px 24px;background:rgba(250,245,234,.055);
+  border:1px solid rgba(227,188,107,.26);box-shadow:inset 0 1px 0 rgba(250,245,234,.08);
+}
+.plan h3{font-size:17px;color:#fdf8ec;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.plan .plan-badge{
+  font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.14em;
+  color:#2c2007;background:linear-gradient(120deg,#e9c87e,var(--gold));border-radius:999px;padding:3px 12px;
+}
+.plan p{margin:9px 0 0;font-size:14.5px;line-height:1.85;color:rgba(240,232,210,.85)}
+
+/* ---------- 表单 ---------- */
+#apply .card{background:linear-gradient(170deg,#fffdf7,#fbf4e3)}
+#apply h2{color:var(--green);font-size:25px}
+.form-field{margin:20px 0}
+.form-field label{display:block;font-family:var(--serif);font-weight:700;font-size:15.5px;color:var(--green);margin-bottom:9px}
+.form-field label .req{color:var(--gold-deep)}
+.form-field input,.form-field select{
+  width:100%;padding:15px 18px;border:1px solid var(--line);border-radius:16px;
+  background:rgba(255,255,255,.75);color:var(--ink);font-size:16px;font-family:var(--sans);min-height:54px;
+  box-shadow:inset 0 2px 6px rgba(12,43,38,.04);transition:border-color .3s,box-shadow .3s,background .3s;
+}
+.form-field input::placeholder{color:#b3ab97}
+.form-field input:focus,.form-field select:focus{
+  outline:none;border-color:var(--gold);background:#fff;
+  box-shadow:0 0 0 4px rgba(201,151,63,.18),0 10px 24px -14px rgba(150,112,42,.55);
+}
+.form-field .hint{font-size:13px;color:var(--muted);margin-top:6px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;
+  border:none;border-radius:999px;padding:13px 26px;cursor:pointer;text-decoration:none;
+  font-family:var(--serif);font-size:16.5px;font-weight:700;letter-spacing:.05em;line-height:1.4;
+  color:#2c2007;background:linear-gradient(120deg,#eecf8d,var(--gold) 58%,#b0822f);
+  box-shadow:0 18px 36px -14px rgba(168,124,46,.85),inset 0 1px 0 rgba(255,255,255,.65);
+  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 24px 42px -16px rgba(168,124,46,.9),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn-secondary{
+  background:transparent;color:var(--green);border:1.5px solid var(--green-3);
+  box-shadow:none;font-size:15.5px;
+}
+.btn-secondary:hover{background:rgba(18,58,50,.05);box-shadow:none}
+.output-box{display:none;margin-top:22px}
+.output-box.show{display:block;animation:faqIn .5s cubic-bezier(.22,1,.36,1) both}
+.output-box textarea{
+  width:100%;min-height:156px;padding:18px;border:1px solid #cfd8c6;border-radius:18px;
+  background:linear-gradient(160deg,#f2f5ec,#faf3e0);color:var(--ink);
+  font-size:15px;line-height:1.85;font-family:var(--sans);resize:vertical;
+}
+.output-box textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,151,63,.18)}
+.copy-status{text-align:center;font-size:14px;color:var(--green-3);font-weight:700;min-height:24px;margin-top:10px}
+.form-error{display:none;background:var(--terra-bg);color:var(--terra);border:1px solid #ecc9b8;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;margin-top:14px}
+.form-error.show{display:block}
+
+/* ---------- 底部悬浮胶囊 CTA ---------- */
+.bottom-cta{
+  position:fixed;left:16px;right:16px;z-index:70;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  pointer-events:none;
+}
+.bottom-cta-inner{
+  pointer-events:auto;max-width:680px;margin:0 auto;display:flex;gap:16px;align-items:center;
+  padding:10px 10px 10px 26px;border-radius:999px;color:#f0e8d2;
+  background:linear-gradient(120deg,rgba(23,70,58,.96),rgba(7,33,28,.97));
+  border:1px solid rgba(227,188,107,.42);
+  box-shadow:0 28px 56px -18px rgba(7,33,28,.75),inset 0 1px 0 rgba(250,245,234,.18);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.bottom-cta .cta-text{flex:1;min-width:0}
+.bottom-cta .cta-text b{display:block;font-family:var(--serif);font-size:15px;line-height:1.45;color:#fdf8ec;letter-spacing:.03em}
+.bottom-cta .cta-text span{font-size:12.5px;color:rgba(240,232,210,.7);line-height:1.5;display:block}
+.bottom-cta .btn{width:auto;flex:none;padding:13px 28px;min-height:52px}
+@media(max-width:440px){
+  .bottom-cta .cta-text{display:none}
+  .bottom-cta-inner{padding:8px}
+  .bottom-cta .btn{flex:1}
+}
+
+.footer-note{color:var(--muted);font-size:13px;line-height:1.9;text-align:center;padding:14px 20px 4px;letter-spacing:.05em}
+.checklist{margin:12px 0;padding:0;list-style:none;font-size:14.5px}
+.checklist li{position:relative;margin:9px 0;padding-left:26px;line-height:1.75}
+.checklist li::before{content:"";position:absolute;left:4px;top:12px;width:7px;height:7px;transform:rotate(45deg);border:1.5px solid var(--gold)}
+
+/* ---------- 滚动渐入 ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* 防横向溢出 */
+.todo>span,.ov-row>span,.identity p,.chapter-head>div,.step p,.timeline .t-body{min-width:0}
+.vs-col,.data-cell,.road,.offer-item,.calc-cell,.hero-stat,.fit{min-width:0;overflow-wrap:break-word}
+input,textarea,select{max-width:100%}
+img{max-width:100%}
+
+
+/* ---------- 三层混合：阅读方式 + 完整讲解层 ---------- */
+.read-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+@media(max-width:520px){.read-modes{grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.read-mode{padding:14px 15px;border-radius:16px}.read-mode .rm-time{font-size:23px}.read-mode b{font-size:15px;margin:5px 0 2px}.read-mode span:not(.rm-time):not(.rm-go){display:none}.read-mode .rm-go{margin-top:7px;font-size:11.5px}.hero{padding-top:40px}}
+.read-mode{text-align:left;cursor:pointer;border-radius:20px;padding:20px 22px;color:#f2ead6;background:linear-gradient(155deg,rgba(250,245,234,.11),rgba(250,245,234,.035));border:1px solid rgba(227,188,107,.34);font-family:var(--sans);transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s,background .35s}
+.read-mode:hover{transform:translateY(-2px);border-color:rgba(227,188,107,.7)}
+.read-mode .rm-time{font-family:var(--num);font-style:italic;font-size:30px;font-weight:600;color:var(--gold-2);line-height:1}
+.read-mode .rm-time small{font-family:var(--serif);font-style:normal;font-size:14px;margin-left:3px}
+.read-mode b{display:block;font-family:var(--serif);font-size:17px;color:#fdf8ec;margin:8px 0 4px}
+.read-mode span{display:block;font-size:13px;line-height:1.7;color:rgba(242,234,214,.74)}
+.read-mode .rm-go{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--gold-2)}
+
+.deep-toggle{width:100%;display:flex;align-items:center;gap:16px;margin-top:24px;padding:18px 20px;cursor:pointer;text-align:left;border-radius:20px;border:1px solid rgba(201,151,63,.55);background:linear-gradient(145deg,#fffaf0,#f7ecd2);color:var(--green);font-family:var(--sans);box-shadow:0 14px 30px -18px rgba(150,112,42,.65),inset 0 1px 0 #fff;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s,box-shadow .35s}
+.deep-toggle:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 20px 36px -18px rgba(150,112,42,.7),inset 0 1px 0 #fff}
+.deep-toggle .dt-main{flex:1;min-width:0}
+.deep-toggle .dt-kicker{display:block;font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--gold-deep);margin-bottom:4px}
+.deep-toggle .dt-title{display:block;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.45}
+.deep-toggle .dt-sub{display:block;font-size:13px;line-height:1.65;color:var(--muted);margin-top:3px}
+.deep-toggle .dt-icon{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--num);font-size:26px;line-height:1;color:var(--green);background:linear-gradient(145deg,#f0d08a,var(--gold));box-shadow:0 10px 22px -10px rgba(150,112,42,.9);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.deep-toggle[aria-expanded="true"] .dt-icon{transform:rotate(45deg)}
+.deep-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.22,1,.36,1)}
+.deep-wrap.open{grid-template-rows:1fr}
+.deep-clip{overflow:hidden;min-height:0}
+.deep{margin-top:22px;padding:28px 26px 24px;border-radius:24px;background:linear-gradient(170deg,#fffef9,#fbf4e2);border:1px solid var(--line);box-shadow:inset 0 1px 0 #fff}
+@media(max-width:520px){.deep{padding:24px 19px 20px;border-radius:20px}.deep-toggle{padding:16px 17px}.deep-toggle .dt-title{font-size:16.5px}}
+.deep-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;color:var(--gold-deep);font-size:11.5px;font-weight:700;letter-spacing:.3em}
+.deep-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.deep p{font-size:15.5px;line-height:1.98;margin:13px 0;color:#35423b}
+.deep p.lead{font-family:var(--serif);font-size:17.5px;font-weight:600;line-height:1.85;color:var(--green)}
+.deep h3{font-size:18px;color:var(--green);margin:28px 0 8px;line-height:1.55}
+.deep h3:first-of-type{margin-top:16px}
+.deep h3::before{content:"◆";color:var(--gold);font-size:10px;margin-right:10px;vertical-align:3px}
+.deep strong{color:var(--green)}
+.deep .gold{color:var(--gold-deep);font-weight:700}
+.deep-quote{margin:22px 0;padding:24px 24px;border-radius:20px;color:#f2ead6;background:radial-gradient(380px 180px at 90% -50px,rgba(227,188,107,.32),transparent 65%),linear-gradient(155deg,var(--green-3),var(--green) 65%,#081f1b);box-shadow:0 20px 38px -20px rgba(12,43,38,.7)}
+.deep-quote p{margin:0;font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.9;color:#f7efda}
+.deep-quote p b{color:var(--gold-2)}
+.deep-pull{margin:20px 0;padding:4px 0 4px 20px;border-left:3px solid var(--gold);font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.9;color:var(--green)}
+.deep-pull p{margin:0;font:inherit;color:inherit}
+.mini-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+@media(max-width:560px){.mini-compare{grid-template-columns:1fr}}
+.mini-col{border-radius:18px;padding:20px;font-size:14.5px;line-height:1.8}
+.mini-col.bad{background:#eef1f1;border:1px solid #dbe2e3;color:#5d6b6e}
+.mini-col.good{background:linear-gradient(160deg,#edf3ea,#f6efdb);border:1px solid #dfe4cf;color:#35423b}
+.mini-col h4{font-family:var(--serif);font-size:15.5px;margin:0 0 10px;color:var(--green)}
+.mini-col.bad h4{color:#71808a}
+.mini-col ul{margin:0;padding:0;list-style:none}
+.mini-col li{position:relative;margin:7px 0;padding-left:20px}
+.mini-col.bad li::before{content:"—";position:absolute;left:0;color:#a7b4b8}
+.mini-col.good li::before{content:"✦";position:absolute;left:0;color:var(--gold-deep);font-size:11px;top:3px}
+.num-steps{margin:16px 0;padding:0;list-style:none;counter-reset:ds}
+.num-steps li{position:relative;padding:15px 0 15px 58px;border-bottom:1px solid var(--line-soft);font-size:15px;line-height:1.9}
+.num-steps li:last-child{border-bottom:none}
+.num-steps li::before{counter-increment:ds;content:counter(ds);position:absolute;left:0;top:13px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--num);font-style:italic;font-size:20px;font-weight:600;color:var(--gold-deep);border:1px solid var(--gold);background:radial-gradient(circle at 32% 28%,#fff8e8,var(--cream-2))}
+.num-steps b{color:var(--green);font-family:var(--serif)}
+.kw-cloud{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.kw-cloud span{padding:7px 14px;border-radius:999px;background:rgba(201,151,63,.12);border:1px solid rgba(201,151,63,.42);color:#7c5c1c;font-size:13.5px;font-weight:600;line-height:1.5}
+.deep-nav{display:flex;gap:10px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.deep-nav button{flex:1;min-height:52px;padding:12px 14px;border-radius:999px;cursor:pointer;font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.45;transition:transform .3s,background .3s,border-color .3s}
+.deep-nav button:hover{transform:translateY(-2px)}
+.deep-nav .collapse-btn{background:transparent;border:1.5px solid var(--green-3);color:var(--green)}
+.deep-nav .next-btn{border:none;color:#2c2007;background:linear-gradient(120deg,#eecf8d,var(--gold) 58%,#b0822f);box-shadow:0 16px 30px -16px rgba(168,124,46,.85)}
+@media(max-width:420px){.deep-nav{flex-direction:column}}
+/* 深色 offer 卡内的完整讲解 */
+#offer .deep{background:linear-gradient(170deg,rgba(250,245,234,.075),rgba(250,245,234,.035));border-color:rgba(227,188,107,.32);box-shadow:inset 0 1px 0 rgba(250,245,234,.12)}
+#offer .deep p{color:rgba(240,232,210,.88)}
+#offer .deep p.lead,#offer .deep h3,#offer .deep strong{color:#fdf8ec}
+#offer .deep .gold{color:var(--gold-2)}
+#offer .deep-pull{color:#f7efda}
+#offer .deep-nav{border-top-color:rgba(227,188,107,.3)}
+#offer .deep-nav .collapse-btn{border-color:rgba(227,188,107,.65);color:#f2ead6}
+#offer .num-steps li{border-bottom-color:rgba(227,188,107,.2)}
+#offer .num-steps b{color:#fdf8ec}
+#offer .mini-col.good{background:rgba(250,245,234,.07);border-color:rgba(227,188,107,.3);color:rgba(240,232,210,.88)}
+#offer .mini-col.good h4{color:var(--gold-2)}
+.chip-nav a.expanded{border-color:var(--gold);color:var(--gold-deep)}
+.chip-nav a.expanded::after{content:"●";font-size:7px;margin-left:6px;color:var(--gold);vertical-align:2px}
+.chip-nav a.active.expanded{color:var(--cream)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+@media print{
+  .topbar,.bottom-cta{display:none}
+  body{padding-bottom:0;background:#fff}
+  .card,.calc{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部：阅读进度 + 章节目录 -->
+<header class="topbar">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <span class="topbar-title">教培独立老师获客私教</span>
+      <span class="read-pct" id="readPct">已读 0%</span>
+    </div>
+    <nav class="chip-nav" id="chipNav" aria-label="章节目录">
+      <a href="#top" data-sec="top">开头</a>
+      <a href="#ch1" data-sec="ch1">① 不用出镜</a>
+      <a href="#ch2" data-sec="ch2">② 家长咨询</a>
+      <a href="#ch3" data-sec="ch3">③ 获客稳定</a>
+      <a href="#ch4" data-sec="ch4">④ 成功率高</a>
+      <a href="#ch5" data-sec="ch5">⑤ 5–7天见效</a>
+      <a href="#faq" data-sec="faq">常见问题</a>
+      <a href="#offer" data-sec="offer">交付与保障</a>
+      <a href="#apply" data-sec="apply">一对一聊</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 首屏 -->
+<div class="hero" id="top">
+  <div class="hero-orn" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="dots"></span><span class="vtext">招生主动权 · 拿回自己手里</span></div>
+  <div class="wrap">
+    <span class="hero-eyebrow">给教培独立老师的一封信</span>
+    <h1>不用拍视频、<br class="m-br">不用出镜直播，<br>让家长<span class="accent">主动来咨询</span>报课</h1>
+    <p class="hero-sub">这套干法的核心就一句话：<strong>直接用 AI 做招生内容，只做搜索流量和付费投流，彻底放弃免费推荐流量。</strong>跑通以后每天稳定有家长主动咨询；咨询量能放大到多少，取决于你的城市、学科、客单价和投放预算——后面我会把账算给你看，不喊空口号。</p>
+    <div class="read-modes" aria-label="两种读法">
+      <button type="button" class="read-mode" data-read-mode="conclusion">
+        <span class="rm-time">3<small>分钟</small></span><b>先看结论</b>
+        <span>五条优点、演示位、算账器和交付清单，一屏一条，先判断值不值得细看。</span>
+        <span class="rm-go">从五条优点开始 ↓</span>
+      </button>
+      <button type="button" class="read-mode" data-read-mode="full">
+        <span class="rm-time">15<small>分钟</small></span><b>读完整讲解</b>
+        <span>每章下方展开完整讲法：为什么有效、怎么保障你做得出来、细节怎么落地。</span>
+        <span class="rm-go">展开全部章节 ↓</span>
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="big">0<small> 次出镜</small></div><div class="lbl">不拍视频、不直播<br>AI 批量生成</div></div>
+      <div class="hero-stat"><div class="big">5<small> 分钟</small></div><div class="lbl">AI 生成一条<br>招生视频</div></div>
+      <div class="hero-stat"><div class="big">5–7<small> 天</small></div><div class="lbl">跑出第一批<br>家长主动咨询</div></div>
+    </div>
+    <div class="identity">
+      <div class="avatar">待填<br>头像</div>
+      <p><span class="who">先自我介绍，免得你看半天不知道我是谁。</span><br>
+      我做营销快 10 年，2019 年开始做知识付费，前面靠自然流量做到每年 300 万左右利润，2023 年全面转向付费投流。获客和销售是我最擅长的事，这套干法是我自己真金白银跑通、又带老师在用的打法。</p>
+    </div>
+    <div class="todo" style="margin-top:14px"><span class="todo-ic">!</span><span><b>待填：</b>姓名/称呼 + 一句可验证的身份（所在城市、带过多少老师），头像换成真人照片。收入经历等数字发送前确认有真实记录支撑，没有就删。</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 适合 / 不适合 -->
+  <section aria-label="适合谁">
+    <div class="card">
+      <h2 style="font-size:20px">先说清适合谁，省得浪费彼此时间</h2>
+      <p class="five-q">我知道你心里真正想问的是五件事：<b>有没有说的那么有效？靠不靠谱？能不能帮我拿到结果？报了私教你怎么保障？它到底好在哪里？</b>下面五条逐条回答，每条先看演示，再讲为什么，最后说清报私教我怎么确保你做得出来。</p>
+      <div class="fit-grid">
+        <div class="fit fit-yes">
+          <h3>✓ 适合这样的老师</h3>
+          <ul>
+            <li>有自己的学科和课程，能独立带学生</li>
+            <li>想把招生主动权拿回自己手里</li>
+            <li>不想出镜、不想直播</li>
+            <li>愿意照着做、拿小额预算做测试</li>
+          </ul>
+        </div>
+        <div class="fit fit-no">
+          <h3>✕ 不适合的，直接划走</h3>
+          <ul>
+            <li>只想听听概念，不打算发内容</li>
+            <li>不愿意拿小额预算做投流测试</li>
+            <li>指望交了钱什么都不用做就招满</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-bottom:0">招生主动权在自己手里是什么感觉：不用等转介绍、不用看机构脸色分生源，寒暑假前不焦虑，学生多了敢涨价、敢拒绝不合适的学生，把精力放回教学本身。下面五条，就是冲着这个结果去的。</p>
+      <button type="button" class="deep-toggle" data-deep-toggle="intro" aria-expanded="false" aria-controls="deep-intro">
+        <span class="dt-main"><span class="dt-kicker">完整讲解 · FULL STORY</span><span class="dt-title">展开完整讲解：这封信为什么这样写</span><span class="dt-sub">五问、两种读法，以及招生主动权到底意味着什么</span></span>
+        <span class="dt-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="deep-wrap" id="deep-intro"><div class="deep-clip"><div class="deep">
+        <div class="deep-head">完整讲解</div>
+
+        <p class="lead">老师，你能看到这封信，应该是刷到了我的广告，加进来想看看：我说的这套教培获客干法，到底靠不靠谱，能不能帮你招到学生。</p>
+        <p>我知道你心里真正想问的是五件事。这封信就按这五问往下写：</p>
+        <ol class="num-steps">
+          <li><b>这套干法有没有说的那么有效？</b></li>
+          <li><b>靠不靠谱？</b></li>
+          <li><b>能不能帮我拿到结果？</b></li>
+          <li><b>报了私教，你怎么保障我拿到结果？</b></li>
+          <li><b>它到底好在哪里？</b></li>
+        </ol>
+        <p>每一条，我都先给你看演示，再讲清为什么，最后告诉你报了私教我怎么确保你做得出来。你看完，再决定要不要跟我一对一聊。</p>
+        <div class="deep-quote"><p>跑通以后，每天稳定有家长主动咨询；咨询量能放大到多少，取决于你的<b>城市、学科、客单价和投放预算</b>。后面我会把账算给你看，不跟你喊空口号。</p></div>
+        <p>你想想招生主动权在自己手里是什么感觉：不用等转介绍、不用看机构脸色分生源，寒暑假前不焦虑；学生多了，你敢涨价、敢拒绝不合适的学生，把精力放回教学本身。</p>
+        <div class="deep-pull"><p>下面五条，就是冲着这个结果去的。</p></div>
+        <div class="deep-nav">
+          <button type="button" class="collapse-btn" data-deep-collapse="intro">收起本章 ↑</button>
+          <button type="button" class="next-btn" data-next="ch1" data-next-expand="ch1">下一条：不用出镜 →</button>
+        </div>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- 五条总览 -->
+  <section aria-label="五条优点总览">
+    <h2 class="section-title">这套干法的五条优点</h2>
+    <p class="section-sub">点任意一条，直接跳到那一章看演示和讲法。</p>
+    <div class="card overview">
+      <a class="ov-row" href="#ch1"><span class="ov-num">1</span><span><span class="ov-t">不用拍视频、不用真人出镜、不用直播</span><br><span class="ov-d">手机打字，AI 批量生成招生视频</span></span><span class="ov-arrow">›</span></a>
+      <a class="ov-row" href="#ch2"><span class="ov-num">2</span><span><span class="ov-t">家长看完就想主动咨询报课</span><br><span class="ov-d">不是点个赞划走，是私信问“怎么报名”</span></span><span class="ov-arrow">›</span></a>
+      <a class="ov-row" href="#ch3"><span class="ov-num">3</span><span><span class="ov-t">获客非常稳定，每天有家长主动咨询</span><br><span class="ov-d">搜索流量 + 付费投流，两条可控管道</span></span><span class="ov-arrow">›</span></a>
+      <a class="ov-row" href="#ch4"><span class="ov-num">4</span><span><span class="ov-t">成功率很高，多数老师学完能拿到结果</span><br><span class="ov-d">不做免费流量，不靠天赋和运气</span></span><span class="ov-arrow">›</span></a>
+      <a class="ov-row" href="#ch5"><span class="ov-num">5</span><span><span class="ov-t">见效很快，5–7 天看到效果</span><br><span class="ov-d">不用熬起号期，第一批咨询一周内来</span></span><span class="ov-arrow">›</span></a>
+    </div>
+  </section>
+
+  <!-- 第一条 -->
+  <section id="ch1">
+    <div class="card">
+      <div class="chapter-head"><div class="chapter-num">1</div><div>
+        <div class="kicker">第一条</div>
+        <h2>为什么不用拍视频、不用出镜、不用直播？</h2>
+      </div></div>
+      <p class="conclusion">现在的 AI 已经强大到：给它一段文案和一条你的声音，它就能模仿你的语气直接生成视频。以前拍摄剪辑要花好几个小时，它 <strong class="hl">5 分钟</strong>就搞定。</p>
+
+      <div class="demo">
+        <span class="tag">演示位 1 · 待替换真实录屏</span>
+        <div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f04e23"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div class="demo-title">AI 生成视频全过程录屏</div>
+        <div class="demo-desc">输入需求 → 生成 → 播放成品，保留时间显示，证明确实几分钟完成。控制在 90 秒内。</div>
+      </div>
+
+      <ul class="why-list">
+        <li><b>全程不用动手，甚至不用打开电脑。</b>手机上打字告诉它你的需求，剩下的它全部自动完成。</li>
+        <li><b>文案也不用你写。</b>AI 直接生成专门用于教培获客的招生文案，几分钟一条。</li>
+        <li><b>批量出片。</b>以前大半天不一定做出一条，现在 <b>1 小时批量做出十几条</b>，一个人干完以前一个团队的活。</li>
+      </ul>
+
+      <div class="demo">
+        <span class="tag">演示位 2 · 待替换真实录屏</span>
+        <div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f04e23"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div class="demo-title">AI 生成教培招生文案全过程</div>
+        <div class="demo-desc">从输入学科年级，到生成可直接用的招生文案，完整录屏不剪辑关键步骤。</div>
+      </div>
+
+      <p>这条好在哪里？我直说：大多数老师不是不想招生，是死在执行上——不敢出镜、没时间拍剪、憋不出文案，拍几条没咨询就放弃了。这套干法把三个门槛全拆了，<b>你不需要先变成一个会拍视频的人，才能开始招生。</b></p>
+
+      <div class="guarantee-box">
+        <h3>报了私教，这一步我怎么保障</h3>
+        <p>你不用学复杂的 AI 操作。<b>我把 AI 全程给你调教好</b>，按你喜欢的风格生成视频，你拿到手就能直接用。哪一步卡住了，我直接打语音一对一给你解决。</p>
+      </div>
+      <div class="summary-line"><span>小结：</span>做视频的门槛被 AI 拆掉了，你不需要先学会拍视频，才能开始招生。</div>
+      <button type="button" class="deep-toggle" data-deep-toggle="ch1" aria-expanded="false" aria-controls="deep-ch1">
+        <span class="dt-main"><span class="dt-kicker">完整讲解 · FULL STORY</span><span class="dt-title">展开完整讲解：门槛是怎么被拆掉的</span><span class="dt-sub">文案谁写、批量怎么做、报私教后我如何确保你出得了片</span></span>
+        <span class="dt-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="deep-wrap" id="deep-ch1"><div class="deep-clip"><div class="deep">
+        <div class="deep-head">完整讲解</div>
+
+        <p class="lead">你可能会问：AI 能生成视频，但文案不还是得我自己写吗？</p>
+        <p>写文案这件事，依然不用你操心。我已经做到让 AI 直接生成专门用于教培获客的文案，几分钟就能生成写得非常好的营销文案。上面第二个演示，就是把这个过程完整录给你看。</p>
+        <h3>这条优点，到底好在哪里？</h3>
+        <p>我直说：大多数老师不是不想招生，是<strong>死在执行上</strong>。</p>
+        <div class="mini-compare">
+          <div class="mini-col bad"><h4>以往卡住老师的三件事</h4><ul><li>不敢真人出镜</li><li>没时间拍摄、剪辑</li><li>憋不出能招生的文案</li><li>拍几条没咨询，就放弃了</li></ul></div>
+          <div class="mini-col good"><h4>这套干法拆掉的门槛</h4><ul><li>手机打字说清需求</li><li>AI 写招生文案</li><li>用你的声音生成视频</li><li>1 小时批量做出十几条</li></ul></div>
+        </div>
+        <p>以前你花大半天，都不一定做得出来一条视频；现在花 <span class="gold">1 个小时，就能批量做出十几条</span>，一个人干完以前一个团队的活。全程不用你动手干活，甚至不用打开电脑。</p>
+        <div class="deep-quote"><p>你不需要先变成一个会拍视频的人，<b>才能开始招生。</b></p></div>
+        <h3>报了私教，这一步我怎么保障？</h3>
+        <p>你不用学复杂的 AI 操作。<strong>我把 AI 全程给你调教好</strong>，让它按你喜欢的风格生成视频，你拿到手就能直接用。</p>
+        <p>哪一步卡住了，我直接打语音一对一给你解决。不是给你一堆工具教程，让你回去自己研究。</p>
+        <div class="deep-nav">
+          <button type="button" class="collapse-btn" data-deep-collapse="ch1">收起本章 ↑</button>
+          <button type="button" class="next-btn" data-next="ch2" data-next-expand="ch2">下一条：家长主动咨询 →</button>
+        </div>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- 第二条 -->
+  <section id="ch2">
+    <div class="card">
+      <div class="chapter-head"><div class="chapter-num">2</div><div>
+        <div class="kicker">第二条 · 整套干法的核心</div>
+        <h2>为什么家长看完这种视频，就想主动咨询报课？</h2>
+      </div></div>
+      <p class="conclusion">说白了你要看清一件事：<strong class="hl">我教你做的内容，比你以往自己做的内容，到底好在哪里。</strong></p>
+
+      <div class="vs-grid">
+        <div class="vs-badge">VS</div>
+        <div class="vs-col vs-bad">
+          <h3>你以往发的干货视频</h3>
+          <ul>
+            <li>讲一道题怎么解、讲一个知识点</li>
+            <li>评论区：“讲得好”“收藏了”</li>
+            <li>家长点个赞、点个关注就划走</li>
+            <li>私信里几乎没人问课</li>
+            <li>播放几十万，也没几个咨询</li>
+          </ul>
+        </div>
+        <div class="vs-col vs-good">
+          <h3>我教的招生视频</h3>
+          <ul>
+            <li>约 2 分钟，冲着招生设计</li>
+            <li>私信里家长直接问：“怎么报名”</li>
+            <li>“一节课多少钱？”</li>
+            <li>“我家孩子这情况能跟上吗？”</li>
+            <li>播放就几百，照样有家长来问</li>
+          </ul>
+        </div>
+      </div>
+      <div class="todo"><span class="todo-ic">!</span><span><b>演示位 3 · 待替换：</b>左右对比真实截图——干货视频的点赞与私信情况 vs 招生视频的家长咨询私信，两条都标注播放量。家长信息打码。</span></div>
+
+      <p>获客的逻辑非常简单：你发的短视频就像一张传单。传单设计得吸引人，家长看完才会咨询；设计得普通，就像马路上的垃圾传单，看一眼就扔了。内容发再多、播放再高，也没有用。</p>
+      <p>记住：<b>你做短视频是为了招生，不是来做网红的。</b>做不到让家长看完就来咨询，每天做再多内容都是在给平台打工。</p>
+
+      <h3 style="font-size:17px;margin-top:18px">我教你做的内容，只干 3 件事</h3>
+      <div class="three-steps">
+        <div class="step"><span class="s-num">1</span><p><b>开头喊出卡点。</b>不讲知识点，直接说出某个年级的孩子正卡在哪、家长正急什么。第一句话，就把真正会花钱的家长筛出来了。</p></div>
+        <div class="step"><span class="s-num">2</span><p><b>中间建立信任。</b>不炫技讲课，而是点破“为什么报了班、刷了题还是没用”，再给一条靠谱的解决路径。家长心里会冒出一句：“这个老师懂我家孩子。”</p></div>
+        <div class="step"><span class="s-num">3</span><p><b>结尾给咨询理由。</b>不求点赞关注，直接告诉他什么情况的孩子适合找你、私信你能得到什么。想解决问题的家长自然就来了。</p></div>
+      </div>
+
+      <div class="demo">
+        <span class="tag">演示位 4 · 待替换真实拆解图</span>
+        <div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f04e23"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div class="demo-title">一条招生视频的逐句拆解</div>
+        <div class="demo-desc">按“喊出卡点 / 建立信任 / 给咨询理由”三段用不同颜色标出，旁边配它带来的咨询截图。</div>
+      </div>
+
+      <p>为什么我能设计出这种内容？我做营销快 10 年，从来不研究怎么让内容跑出更多流量，我只研究消费心理学：家长看到什么会停下来、看到什么觉得你靠谱、看到什么觉得不能再拖现在就要问。<b>招生内容不是把知识点讲得多全，而是按家长愿意花钱的心理顺序去设计。</b></p>
+
+      <div class="guarantee-box">
+        <h3>报了私教，我怎么确保你做出这种内容</h3>
+        <p>一对一私聊里我直接帮你设计。比如你是教语文的，我给你 <b>10 条语文老师获客的招生内容模板</b>，套用你的年级、城市和课程就能发。不会套用也没关系，我手把手教，卡在哪一步直接语音，我现场告诉你怎么改。不是把你变成营销高手，而是把复杂的事情简单化，简单到你只需要照做。</p>
+      </div>
+      <div class="summary-line"><span>小结：</span>内容不是发给所有人看的，是冲着正在找老师的家长设计的，所以播放不高也能来咨询。</div>
+      <button type="button" class="deep-toggle" data-deep-toggle="ch2" aria-expanded="false" aria-controls="deep-ch2">
+        <span class="dt-main"><span class="dt-kicker">完整讲解 · FULL STORY</span><span class="dt-title">展开完整讲解：家长为什么看完就来问</span><span class="dt-sub">传单逻辑、招生内容三段结构，以及我如何确保你做得出来</span></span>
+        <span class="dt-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="deep-wrap" id="deep-ch2"><div class="deep-clip"><div class="deep">
+        <div class="deep-head">完整讲解</div>
+
+        <p class="lead">先看演示：同一个学科，两种视频，两种结果。</p>
+        <div class="mini-compare">
+          <div class="mini-col bad"><h4>老师最常发的干货视频</h4><ul><li>讲一道题怎么解、讲一个知识点</li><li>评论区：「讲得好」「收藏了」</li><li>私信里几乎没人问课</li><li>播放几十万，也没几个家长咨询</li></ul></div>
+          <div class="mini-col good"><h4>我教的招生视频</h4><ul><li>也就约 2 分钟</li><li>家长私信：「怎么报名？」</li><li>「一节课多少钱？」</li><li>「我家孩子这个情况能跟上吗？」</li><li>播放就几百，照样有人来问</li></ul></div>
+        </div>
+        <h3>你以往做的内容，问题出在哪？</h3>
+        <p>获客的逻辑非常简单：你发出去的短视频，就像一张发出去的传单。</p>
+        <p>传单设计得吸引人，家长看完才会咨询；传单设计得普通，就像马路上的垃圾传单，别人看一眼就扔了。<strong>内容发得再多、播放量再高，也没有用。</strong></p>
+        <p>大多数老师的问题恰恰在这里。你发的都是教学过程、干货知识、观点认知，家长看完觉得「讲得不错」，给你点个赞、点个关注，然后就划走了，根本不会找你咨询课程。</p>
+        <p>我看过无数老师的账号：有的做了好几年，每天最多 3 到 5 个家长咨询，多数时候一个都没有；还有的老师一顿乱发，发的视频比朋友圈都混乱，那能有客户才见鬼了。</p>
+        <div class="deep-quote"><p>你做短视频是为了招生，<b>不是来做网红的。</b>做不到让家长看完就来咨询，你每天做再多内容，都是在给平台打工。</p></div>
+        <h3>我教你做的内容，为什么家长看完就来问？</h3>
+        <p>我带出来的老师做的内容，完全是冲着招生去设计的。拆开看，其实就干了 3 件事：</p>
+        <ol class="num-steps">
+          <li><b>开头，不讲知识点，直接喊出家长此刻最急的那个卡点。</b>不是「今天教大家一个解题技巧」，而是直接说出某个年级的孩子正卡在哪、家长正急什么。孩子正好有这个问题的家长会停下来，没这个需求的人直接划走。第一句话，就把真正会花钱的家长筛出来了。</li>
+          <li><b>中间，不炫技讲课，而是点破为什么之前的办法没用，再给一条靠谱的解决路径。</b>家长最怕又花冤枉钱。你把「为什么报了班、刷了题还是没用」说透，再讲清楚这个问题该怎么解，家长心里会冒出一句：「这个老师懂我家孩子。」信任在视频里就建好了，不用他关注你半年。</li>
+          <li><b>结尾，不求点赞关注，直接给他一个现在就来问的理由。</b>告诉他什么情况的孩子适合找你、私信你能得到什么。想解决问题的家长自然就来了；只想看热闹的人，本来也不是你的客户。</li>
+        </ol>
+        <h3>为什么我能设计出这种内容？</h3>
+        <p>我做营销快 10 年，获客和销售是我最擅长的事。我从来不研究怎么让内容跑出更多流量，那没用；我只研究消费心理学，说白了就是研究人性：</p>
+        <div class="kw-cloud"><span>看到什么会好奇停下来？</span><span>看到什么会觉得你靠谱？</span><span>看到什么会觉得不能再拖？</span><span>听到什么介绍会马上掏钱？</span></div>
+        <p>带过学生的老师都懂：你懂学生的心理，就知道怎么说话他愿意听、怎么表达他能从不开窍变成爱上这门课、怎么相处他会反复续课。这靠的不是讲课能力，而是对心理和人性的理解。</p>
+        <div class="deep-pull"><p>招生内容不是把知识点讲得多全，而是按家长愿意花钱的心理顺序去设计——先让他觉得「这说的就是我家孩子」，再让他相信「这个老师懂问题出在哪」，最后给他一个现在就咨询的理由和极低门槛的行动入口。</p></div>
+        <h3>报了私教，我怎么确保你做出这种内容？</h3>
+        <p>这种内容具体怎么做，在一对一私聊里我会直接帮你设计。比如你是教语文的，我会给你 <span class="gold">10 条语文老师获客的招生内容模板</span>，你套用自己的年级、城市和课程就能发。</p>
+        <p>你不会套用也没关系，我一对一手把手教你。卡在哪一步，我们直接语音，我现场告诉你怎么改。</p>
+        <p>所以我的一对一私教，不是把你变成营销高手，而是把复杂的事情简单化，简单到你只需要照做就行。这样才能保障你快速拿到结果，而不是花了钱，最后有可能做不起来。</p>
+        <div class="deep-quote"><p>这个世界最聪明的人，都擅长借用别人的智慧，<b>站在巨人的肩膀上做成自己的事。</b></p></div>
+        <div class="deep-nav">
+          <button type="button" class="collapse-btn" data-deep-collapse="ch2">收起本章 ↑</button>
+          <button type="button" class="next-btn" data-next="ch3" data-next-expand="ch3">下一条：获客稳定 →</button>
+        </div>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- 第三条 -->
+  <section id="ch3">
+    <div class="card">
+      <div class="chapter-head"><div class="chapter-num">3</div><div>
+        <div class="kicker">第三条</div>
+        <h2>为什么获客非常稳定，每天都有家长主动咨询？</h2>
+      </div></div>
+      <p class="conclusion">上一条解决“家长看完咨不咨询”，这一条解决“家长能不能持续看到你”。我的主张跟外面 99% 教短视频的人完全反着来：<strong class="hl">彻底放弃推荐流量，只做搜索流量 + 付费投流。</strong></p>
+
+      <div class="demo">
+        <span class="tag">演示位 5 · 待替换真实录屏</span>
+        <div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f04e23"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div class="demo-title">搜索霸屏录屏：家长搜什么，都能搜到你</div>
+        <div class="demo-desc">不切账号、不提前准备，依次搜 3 个以上“城市 + 学科”关键词（如“杭州 + 学科 + 怎么选”），结果页不剪辑，红框圈出我们的招生内容；再附 1–2 条几个月前发布、至今仍在带咨询的视频数据页。</div>
+      </div>
+
+      <h3 style="font-size:17px;margin-top:18px">投流后台长这样（真实数据待填）</h3>
+      <div class="data-grid">
+        <div class="data-cell"><div class="d-big">¥ —</div><div class="d-lbl">投流花费<br>待填真实截图</div></div>
+        <div class="data-cell"><div class="d-big">— 个</div><div class="d-lbl">家长咨询数<br>待填真实截图</div></div>
+        <div class="data-cell"><div class="d-big">¥ —</div><div class="d-lbl">单个咨询成本<br>花费 ÷ 咨询数</div></div>
+      </div>
+      <div class="todo"><span class="todo-ic">!</span><span><b>演示位 6 · 待替换：</b>投流后台截图，红框圈出花费、咨询数和日期；定向设置截图圈出地域和人群。真实数据不修改——你自己除一下，就知道一个精准家长大概多少钱，再跟招一个学生能赚的钱比。</span></div>
+
+      <p><b>为什么大多数老师天天拍视频，客户却今天有、明天没？</b>因为他们死磕推荐流量：今天运气好跑一点播放，平台不会一直推，你只能接着发新内容换一点可怜的曝光，一停下来就没客户。平台自己不生产内容，如今完全不缺内容，它会把真正有消费能力的流量卖给付费投流的人——免费推流让你招生赚钱，平台一分钱好处都捞不到，它怎么可能做这种蠢事？</p>
+      <p class="muted" style="font-size:14.5px">同样的周期我经历过好几次：2015 年淘宝免费流量没了得开直通车；2017 年公众号后来要买腾讯广告；2019 年我靠小红书免费流量做到年利润 300 万，2023 年后也得付费投流。所有平台都会走到卖流量这一步，抖音、小红书、视频号现在都已经走到了。</p>
+
+      <div class="two-roads">
+        <div class="road">
+          <span class="road-tag">第一条路</span>
+          <h3>搜索流量：24 小时招生管道</h3>
+          <ul>
+            <li><b>意向极强。</b>主动搜索的家长是孩子正遇到问题、带着需求来的，聊不了几句就可能付款。</li>
+            <li><b>一次弄好，长期带客。</b>把家长高频搜索词植入内容，半年一年后还在被搜到，你睡觉它都在工作。</li>
+            <li><b>数量霸屏。</b>AI 批量生成，把几十上百个关键词全铺出去，家长搜什么都看到你，包围式信任拉满。</li>
+          </ul>
+        </div>
+        <div class="road">
+          <span class="road-tag">第二条路</span>
+          <h3>付费投流：花钱买确定性</h3>
+          <ul>
+            <li><b>不用天天做新内容。</b>跑出 5 条能带咨询的视频，一直投、一直带新客户。</li>
+            <li><b>投入产出比划算就买。</b>花 1 块赚回 2 块、3 块，就没必要苦哈哈自己找客户。</li>
+            <li><b>只投同城。</b>只让你的城市、周边的家长看到，来的都是你接得住的学生。</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>我自己的经历就是证据：2023 年全面转向付费投流后，将近一年我总共只发了 15 条短视频，靠持续投流加热卖出 300 多个 6 万块的高客单课程。我讲这个不是炫耀，是证明投流这条路我自己跑通过；至于用在独立老师招本地学生身上行不行，往下看学员的真实过程，不要只听我的故事。</p>
+      <p><b>“稳定”不是靠某条视频突然爆了，而是两条管道一起工作：搜索每天承接主动找老师的家长，投流按预算和城市持续放大。一条长期积累，一条即时可控。每天有家长主动咨询，是这个结构运转的必然结果，不是运气。</b></p>
+
+      <div class="guarantee-box">
+        <h3>报了私教，这一条我怎么保障</h3>
+        <p>关键词不用你猜，我带你挖你这个学科、这个城市家长真正会搜的词。投流从小额测试开始，我陪你看数据：哪条咨询多、家长对不对、单个成本划不划算，我帮你判断哪条放大、哪条停掉。<b>先用小钱验证，验证划算再放大</b>——这是带你的顺序，也是保护你预算的顺序。</p>
+      </div>
+      <div class="summary-line"><span>小结：</span>稳定来自搜索加投流两条可控管道，不靠平台推荐的运气。</div>
+      <button type="button" class="deep-toggle" data-deep-toggle="ch3" aria-expanded="false" aria-controls="deep-ch3">
+        <span class="dt-main"><span class="dt-kicker">完整讲解 · FULL STORY</span><span class="dt-title">展开完整讲解：稳定到底从哪来</span><span class="dt-sub">平台为什么不再白送流量、搜索与投流两条管道如何分工</span></span>
+        <span class="dt-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="deep-wrap" id="deep-ch3"><div class="deep-clip"><div class="deep">
+        <div class="deep-head">完整讲解</div>
+
+        <p class="lead">先看两样东西，再讲为什么稳定。</p>
+        <h3>第一样：打开搜索框，家长搜什么都能搜到</h3>
+        <p>不切账号、不提前准备，输入「杭州 + 学科 + 怎么选」这种家长真会搜的词，你看排在前面的这几条，都是我们做的招生内容。</p>
+        <div class="kw-cloud"><span>杭州 + 学科 + 怎么选</span><span>某某年级 + 学科 + 跟不上怎么办</span><span>本地 + 学科 + 老师推荐</span></div>
+        <p>换个词，还在；再换一个，还是在。再看发布日期，有的已经是几个月前发的了，到现在还在被搜到、还在带咨询。</p>
+        <h3>第二样：投流后台，账自己算</h3>
+        <p>这一栏是花费金额，这一栏是带来的家长咨询数，你自己除一下，就知道一个精准家长大概多少钱。再看定向设置，地区只选了本地，来的就是你家门口的家长。</p>
+        <p>你拿这个成本，跟你招一个学生能赚的钱比一比，划不划算，自己就算得出来。</p>
+        <h3>为什么大多数老师天天拍视频，客户却今天有、明天没？</h3>
+        <p>因为大多数老师死磕的是推荐流量。推荐流量最大的问题是<strong>不稳定、不可持续</strong>：今天发一条运气好跑了一点播放，平台不会一直给你推，你只能接着发新的，新内容很快又没流量了。</p>
+        <p>你永远在忙着做新内容，换一点可怜的曝光；一停下来就没客户。关键是 90% 的情况下，多数人发的内容根本没人看。</p>
+        <div class="deep-pull"><p>你只站在自己的角度看，你就是局中人，你永远看不透给你做局的那个人。</p></div>
+        <p>抖音、小红书、视频号，平台自己不生产内容，靠创作者贡献内容留住用户。2023 年之前平台缺内容，你随便拍一条它都给你大量推流；如今平台完全不缺内容，连大学毕业生找不到工作都去做自媒体，它凭什么还要白送你流量？</p>
+        <p>到了这个阶段，平台都会想尽办法把流量卖掉，把真正有消费能力、舍得花钱的流量，卖给付费投流的人。给你免费推流，你把客户拿去招生赚钱，平台一分钱好处都捞不到，它怎么可能做这种蠢事？</p>
+        <p>所以 2025 年、2026 年，但凡做过短视频的都能感觉到：推荐流量比前几年难做了很多很多，不是一点。</p>
+        <h3>同样的周期，我经历过好几次</h3>
+        <ol class="num-steps">
+          <li><b>2015 年做淘宝。</b>免费流量没了，就得充钱开直通车。</li>
+          <li><b>2017 年做公众号。</b>后来想要腾讯的流量，得买腾讯广告。</li>
+          <li><b>2019 年靠小红书免费流量。</b>做到年利润 300 万；2023 年后，也得付费投薯条、聚光、千帆。</li>
+        </ol>
+        <p>所有平台都会走到卖流量这一步。抖音、小红书、视频号，现在都已经走到了。</p>
+        <p>所以不要再研究真人出镜做个人 IP、开直播、爆款文案、钩子开头、拍摄剪辑、打光、起号了——<strong>这些努力在趋势面前一文不值。</strong>真正能拿到结果的人，都要顺应趋势。</p>
+        <div class="deep-quote"><p>我的主张跟外面 99% 教短视频的人完全反着来：<b>彻底放弃推荐流量，只做搜索流量 + 付费投流。</b></p></div>
+        <h3>第一条路：搜索流量，24 小时不休息的招生管道</h3>
+        <ol class="num-steps">
+          <li><b>来的客户付费意向极强，成交极其痛快。</b>刷视频的家长是在打发时间；打开搜索框主动搜的家长，是孩子正遇到学习问题、此刻非常着急、带着需求来的。他是主动来找你的，不是你硬推销拉过来的。这种家长加到微信，根本不需要你费尽口舌铺垫，很多聊不了几句就直接付款报课了。</li>
+          <li><b>内容一次弄好，长期带新客户。</b>做招生内容时，把家长报课前高频搜索的关键词植入进去。哪怕平台一丁点推荐流量都不给你，只要家长还在搜，你的视频就会源源不断被搜到、被看到。今天发的内容，未来半年、一年，只要家长还在搜，它就一直在给你带客户。你在上课、在睡觉，它都在工作。</li>
+          <li><b>靠数量实现关键词霸屏，形成包围式信任。</b>AI 5 分钟生成一条内容，意味着你可以把家长会搜的几十个、甚至一百个关键词，全部批量做成招生内容铺出去。家长搜这个看到你，搜那个还是你。翻来翻去全是你的内容，信任和买课欲望基本直接拉满。</li>
+        </ol>
+        <div class="kw-cloud"><span>杭州少儿编程哪里好</span><span>杭州数学提升选哪里</span><span>杭州英语老师推荐</span><span>初二数学跟不上怎么办</span><span>一对一补习怎么选</span><span>本地靠谱数学老师</span></div>
+        <h3>第二条路：付费投流，花钱买确定性的客户</h3>
+        <p>很多老师一听投流就害怕，觉得那是大机构烧钱玩的。其实付费投流反而是最省心、最确定的来客户办法。</p>
+        <p>我自己的经历就是证据：2019 年我开始做知识付费，前几年做自然流量，做到每年 300 万左右利润就上不去了，因为自然流量解决不了稳定、批量、可持续获客。</p>
+        <p>从 2023 年我全面转向付费投流。2023～2024 年将近一年，我总共只发了 15 条短视频，靠持续给这 15 条投流加热，卖出去 300 多个 6 万块的高客单课程，刨去投流成本实打实超过 1000 万，我靠这笔收入在杭州站稳了脚跟，全款买了车子房子。</p>
+        <p>如果继续做自然流量，无论如何不可能卖出 300 个 6 万块的课程。我讲这个不是炫耀，是证明投流这条路我自己跑通过；至于这套打法用在独立老师招本地学生身上行不行，你往下看学员的真实过程，不要只听我的故事。</p>
+        <ol class="num-steps">
+          <li><b>不用天天死磕新内容，5 条好视频就能一直用。</b>跑出 5 条能带来家长咨询的视频，就不用天天做新内容了。把这 5 条拿去投流，它就能源源不断带新客户。你在睡觉、旅游、带孩子的时候，它也在帮你获取客户。免费推荐流量完全做不到这一点。</li>
+          <li><b>只要投入产出比划算，就直接花钱买客户。</b>你做独立老师，就是自己创业当老板。做生意最重要的不是省钱，是投入产出比。花 1 块钱投流，招到学生能赚回 2 块、3 块，就没必要自己苦哈哈找客户。账怎么算？拿单个咨询成本跟你招一个学生赚的钱比，划算就放大，不划算就停，就这么简单。</li>
+          <li><b>只投同城，咨询天然精准。</b>自然流量发出去，平台推给全国的人，绝大多数对你没用。付费投流可以只让你的城市、甚至你周边的家长看到，来的咨询都是你接得住的学生，不浪费一分钱。</li>
+        </ol>
+        <div class="deep-quote"><p>「稳定」不是靠某条视频突然爆了，而是两条管道一起工作：<b>搜索每天承接主动找老师的家长，投流按预算和城市持续放大。</b>一条长期积累，一条即时可控。</p></div>
+        <h3>报了私教，这一条我怎么保障？</h3>
+        <p>关键词不用你猜，我带你挖你这个学科、这个城市家长真正会搜的词，告诉你先铺哪些、文案里怎么植入。</p>
+        <p>投流从小额测试开始，我陪你看数据：哪条视频带来的咨询多、咨询的家长对不对、单个咨询成本划不划算，我帮你判断哪条放大、哪条停掉。</p>
+        <div class="deep-pull"><p>先用小钱验证，验证划算再放大——这是带你的顺序，也是保护你预算的顺序。</p></div>
+        <div class="deep-nav">
+          <button type="button" class="collapse-btn" data-deep-collapse="ch3">收起本章 ↑</button>
+          <button type="button" class="next-btn" data-next="ch4" data-next-expand="ch4">下一条：成功率很高 →</button>
+        </div>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- 第四条 -->
+  <section id="ch4">
+    <div class="card">
+      <div class="chapter-head"><div class="chapter-num">4</div><div>
+        <div class="kicker">第四条</div>
+        <h2>为什么成功率很高，多数老师学完都能拿到结果？</h2>
+      </div></div>
+      <p class="conclusion">四个原因，第一个最核心：<strong class="hl">我只教你做搜索流量和付费投流，从来不教你做免费流量。</strong></p>
+
+      <div class="demo">
+        <span class="tag">演示位 7 · 待替换真实交付素材</span>
+        <div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f04e23"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div class="demo-title">私教实际交付给学员的东西</div>
+        <div class="demo-desc">为学员调教好的 AI 风格样例 2–3 条 · 某学科 10 条招生模板节选 · 与学员的语音/聊天指导记录截图。均须打码并征得学员同意。</div>
+      </div>
+
+      <div class="todo"><span class="todo-ic">!</span><span><b>待填 · 真实学员结果 1–2 个：</b>某老师教什么学科、在哪个城市；启动前靠什么招生、一个月几个咨询；第几天发出第一批内容、第几天收到第一个家长咨询；测试期花了多少投流费、带来多少咨询。附带日期的截图，打码并征得本人同意。<b>没有真实学员结果就删掉这一块并弱化成功率表述，不要编。</b></span></div>
+
+      <p>你看学员案例时重点看三件事：他是不是跟你一样的普通独立老师、启动前是不是跟你现在差不多、拿到咨询用了几天花了多少钱。这三件事对得上，这套干法对你才有参考价值。</p>
+
+      <ul class="why-list">
+        <li><b>原因一：付费投流几乎是 100% 的成功率。</b>不需要起号——新账号今天充钱，今天平台就把招生视频推给精准家长；不需要你个人能力有多强——不用会出镜、不用会写爆款、不用懂算法；只要充钱就能拿到精准客资，还能选城市选人群。以前学的短视频课教的都是推荐流量，每一个环节都是变量，哪一个卡住你就做不起来。投流从根子上，就不存在“学完做不起来”的可能性。</li>
+        <li><b>原因二：搜索流量吃的是刚需，不是赌算法。</b>“某年级数学跟不上怎么办”“本地英语老师推荐”这些需求每天客观存在。AI 把高频词批量铺开，铺一个就多一个被搜到的机会，结果靠数量堆出来，不是靠运气碰出来。</li>
+        <li><b>原因三：最容易劝退老师的门槛，全被 AI 拆掉了。</b>不敢出镜、没时间拍剪、憋不出文案——在这套干法里全不存在。</li>
+        <li><b>原因四：不是丢给你一套录播课自己摸索。</b>大部分人学完做不起来，是听课时热血沸腾，回去一做全是问题、没人管。我的私教是一对一带着你做的：AI 我调教、模板我给、关键词我带你挖、数据我陪你看、卡住直接语音现场解决。</li>
+      </ul>
+
+      <p>把最容易失败的原因一个个拿掉，你自己要做的就剩一件事：照着做，把内容发出去，接住来咨询的家长。这就是为什么我敢说，多数老师学完都能拿到结果。</p>
+
+      <div class="summary-line"><span>小结：</span>不做免费流量、只做搜索和付费，成功不靠你的天赋和运气，所以多数老师能走完。</div>
+      <button type="button" class="deep-toggle" data-deep-toggle="ch4" aria-expanded="false" aria-controls="deep-ch4">
+        <span class="dt-main"><span class="dt-kicker">完整讲解 · FULL STORY</span><span class="dt-title">展开完整讲解：为什么多数老师能走完</span><span class="dt-sub">四个原因逐个讲透，尤其是付费投流为什么不靠天赋和运气</span></span>
+        <span class="dt-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="deep-wrap" id="deep-ch4"><div class="deep-clip"><div class="deep">
+        <div class="deep-head">完整讲解</div>
+
+        <p class="lead">先看我私教里实际交付给学员的东西，再讲为什么成功率高。</p>
+        <ol class="num-steps">
+          <li><b>调教好的 AI。</b>这是我给一位老师调教好的 AI 出的视频，风格、配音都是按他的喜好调的，他拿到手就能直接批量出片。</li>
+          <li><b>招生内容模板。</b>这是某个学科 10 条招生模板里的几条，你看它是怎么一句一句让家长停下来、信任你、来咨询的。</li>
+          <li><b>语音指导记录。</b>这是我和学员的语音指导记录，他卡在哪、我怎么带他过去的，你可以直接看到。</li>
+        </ol>
+        <p>你看学员案例的时候，重点看三件事：他是不是跟你一样的普通独立老师，他启动前是不是跟你现在差不多，他拿到咨询用了几天、花了多少钱。这三件事对得上，这套干法对你才有参考价值。</p>
+        <p>为什么我敢说多数老师学完都能拿到结果？四个原因，第一个最核心。</p>
+        <h3>第一个原因：只做搜索和付费，从不做免费流量</h3>
+        <p>你回想一下，以前学的短视频课为什么学完做不起来？因为它们教的都是推荐流量。</p>
+        <p>推荐流量能不能做起来，要看你会不会出镜、镜头感好不好、文案写得怎么样、能不能熬过几个月的起号期，最后还要看平台给不给你推、哪条能不能爆。<strong>每一个环节都是变量，哪一个卡住你就做不起来。</strong></p>
+        <div class="deep-pull"><p>说白了，推荐流量拼的是老师的个人能力，再加上赌运气。</p></div>
+        <p>我不教这个。我只教你做搜索流量和付费投流。尤其是付费投流，它几乎是 100% 的成功率。为什么？</p>
+        <div class="mini-compare">
+          <div class="mini-col bad"><h4>免费推荐流量要拼的</h4><ul><li>熬几个月起号期</li><li>出镜、镜头感、爆款文案</li><li>跟几百万创作者抢流量</li><li>等平台推、赌哪条能爆</li></ul></div>
+          <div class="mini-col good"><h4>付费投流只需要</h4><ul><li>新账号今天充钱，今天就推</li><li>不用出镜、不用懂算法</li><li>花钱买精准流量</li><li>选城市、选人群，只给本地家长看</li></ul></div>
+        </div>
+        <ol class="num-steps">
+          <li><b>不需要起号。</b>新账号也一样，今天充钱，今天平台就把你的招生视频推给精准的家长，不用熬几个月等账号起来。</li>
+          <li><b>不需要你个人能力有多强。</b>你不用会出镜，不用会写爆款，不用懂算法。你不是在跟几百万创作者抢免费流量，你是在花钱买流量。</li>
+          <li><b>只要充钱，就能拿到精准客资。</b>平台就是靠卖流量赚钱的，你付钱，它就一定给你流量；你还能选城市、选人群，只让本地有孩子上学的家长看到。</li>
+        </ol>
+        <p>你今天花 100 块，能获取一批精准客户；明天还想要，再花 100 块；后天想招更多学生，花 200 块就行。想要多少客户，加预算就行，只要你带得过来。</p>
+        <p>自然流量你想要 50 个客户也没有办法，投流只需要加预算。</p>
+        <div class="deep-quote"><p>所以从根子上，就不存在「学完以后做不起来」的可能性。你要做的，是把钱花在能带来咨询的视频上——<b>这一步我陪你一起做。</b></p></div>
+        <h3>第二个原因：搜索流量吃的是刚需，不是赌算法</h3>
+        <div class="kw-cloud"><span>某某年级数学跟不上怎么办</span><span>本地英语老师推荐</span></div>
+        <p>这些需求每天客观存在。只要有孩子在上学，就有家长在搜，跟平台推不推你没关系。</p>
+        <p>你用 AI 把高频搜索词批量铺开，铺一个就多一个被搜到的机会。<strong>结果是靠数量堆出来的，不是靠运气碰出来的。</strong></p>
+        <h3>第三个原因：最容易劝退老师的门槛，全被 AI 拆掉了</h3>
+        <p>不敢出镜、没时间拍剪、憋不出文案——很多老师死在第一步。</p>
+        <p>在这套干法里，这些门槛全不存在：手机打字告诉 AI 需求，它自动写出教培招生文案，再用你的声音直接生成视频，不露脸、不剪辑，一个小时十几条。</p>
+        <h3>第四个原因：不是丢给你一套录播课自己摸索</h3>
+        <p>大部分人学完做不起来，最大的原因是听课时热血沸腾，回去一做全是问题，没人管，最后不了了之。</p>
+        <p>我的私教是一对一带着你做的：</p>
+        <ol class="num-steps">
+          <li><b>AI 我给你调教好</b>，拿来就能出片。</li>
+          <li><b>招生内容按你的学科给你 10 条模板</b>，套用就能发。</li>
+          <li><b>关键词我带你挖，投流视频我带你挑，数据我陪你看。</b></li>
+          <li><b>卡在哪一步，直接语音</b>，我现场告诉你怎么解决。</li>
+        </ol>
+        <div class="deep-quote"><p>把最容易失败的原因一个个拿掉，你自己要做的就剩一件事：<b>照着做，把内容发出去，接住来咨询的家长。</b></p></div>
+        <p>这就是为什么我敢说，多数老师学完都能拿到结果。</p>
+        <div class="deep-nav">
+          <button type="button" class="collapse-btn" data-deep-collapse="ch4">收起本章 ↑</button>
+          <button type="button" class="next-btn" data-next="ch5" data-next-expand="ch5">下一条：5–7 天见效 →</button>
+        </div>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- 第五条 -->
+  <section id="ch5">
+    <div class="card">
+      <div class="chapter-head"><div class="chapter-num">5</div><div>
+        <div class="kicker">第五条</div>
+        <h2>为什么见效很快，5–7 天就能看到效果？</h2>
+      </div></div>
+      <p class="conclusion">别人做短视频要熬三五个月起号，这套干法<strong class="hl">直接跳过最耗时间的那段路</strong>。从启动到第一批家长咨询，是这样走的：</p>
+
+      <ol class="timeline">
+        <li><span class="day-badge">第 1 天</span><div class="t-body"><b>定方向</b><p>理清学科、年级段、城市，整理第一批家长高频搜索关键词；录一条声音，把 AI 调成你喜欢的风格。</p></div></li>
+        <li><span class="day-badge">第 2 天</span><div class="t-body"><b>出内容</b><p>AI 写好招生文案、批量生成视频，一个小时十几条，第一批关键词的内容就做出来了。</p></div></li>
+        <li><span class="day-badge">第 3 天</span><div class="t-body"><b>铺出去</b><p>第一批招生视频发布上线；同时挑表现好的视频，开小预算只投本地。</p></div></li>
+        <li><span class="day-badge">3–7 天</span><div class="t-body"><b>看咨询</b><p>投流当天就有本地家长看到视频，搜索里也开始能搜到你的内容，私信开始出现主动来问课的家长。</p></div></li>
+      </ol>
+
+      <div class="todo"><span class="todo-ic">!</span><span><b>演示位 8 · 待替换：</b>一位真实学员（或本人）第 1–7 天的按天截图——关键词清单、AI 生成的视频列表、发布页、投流后台、第一条家长咨询私信，每张图标真实日期，学员信息打码并征得同意。</span></div>
+
+      <ul class="why-list">
+        <li><b>付费投流不用经历起号期。</b>做免费流量新账号得熬 3–6 个月，很多人熬不到那天就放弃了；投流今天充钱，今天就推给本地精准家长。</li>
+        <li><b>内容生产几乎不花时间。</b>AI 写文案、5 分钟一条视频，前两天就能把第一批高频关键词内容全部铺出去。</li>
+        <li><b>看到视频的都是急着找老师的家长。</b>投流只投本地有孩子上学的家长，搜索来的更是主动在找老师的家长；视频本身又是直接招生的内容，当天看到，当天就可能来问。</li>
+      </ul>
+
+      <p>说句实在话：5–7 天看到效果，指的是<b>跑出第一批精准家长主动来咨询</b>，不是 7 天把班招满。但这第一批咨询意味着你的视频、关键词和投流都跑通了，接下来铺更多关键词、加大能出咨询的视频投流，咨询会越来越多。</p>
+
+      <div class="guarantee-box">
+        <h3>报了私教，这前 7 天我怎么带你走</h3>
+        <p>前 7 天你不用自己摸顺序。每天干什么，我按清单带着你一步步走：第一天一起定学科、城市和关键词，把 AI 调好；接下来带你出内容、铺内容、开投流。当天卡住，当天打语音解决，不让一个小问题拖掉你一个星期。</p>
+      </div>
+      <div class="todo"><span class="todo-ic">!</span><span><b>待填：</b>启动期的语音指导频次和回复时效（真实承诺，写了就要做到）。</span></div>
+      <div class="summary-line"><span>小结：</span>不用起号、内容靠 AI 批量出、只给急着找老师的家长看，所以一周内能看到第一批咨询。</div>
+      <button type="button" class="deep-toggle" data-deep-toggle="ch5" aria-expanded="false" aria-controls="deep-ch5">
+        <span class="dt-main"><span class="dt-kicker">完整讲解 · FULL STORY</span><span class="dt-title">展开完整讲解：第一周每天具体干什么</span><span class="dt-sub">从定方向到第一批咨询的真实节奏，以及为什么不用熬起号期</span></span>
+        <span class="dt-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="deep-wrap" id="deep-ch5"><div class="deep-clip"><div class="deep">
+        <div class="deep-head">完整讲解</div>
+
+        <p class="lead">先看一位老师从启动到第一批家长咨询的真实记录。</p>
+        <ol class="num-steps">
+          <li><b>第 1 天，定方向。</b>理清学科、年级段、城市，整理第一批家长高频搜索关键词；录一条声音，把 AI 调成喜欢的风格。</li>
+          <li><b>第 2 天，出内容。</b>AI 写好招生文案、批量生成视频，一个小时十几条，第一批关键词的内容就做出来了。</li>
+          <li><b>第 3 天，铺出去。</b>第一批招生视频发布上线；同时挑表现好的视频，开小预算只投本地。</li>
+          <li><b>第 3～7 天，看咨询。</b>投流当天就有本地家长看到视频，搜索里也开始能搜到自己的内容，私信开始出现主动来问课的家长。</li>
+        </ol>
+        <h3>为什么别人要熬三五个月，这套干法 5～7 天就能看到效果？</h3>
+        <ol class="num-steps">
+          <li><b>付费投流根本不用经历起号期。</b>做免费流量，新账号前面发的内容基本没人看，得熬 3～6 个月起号，很多人熬不到那天就放弃了。付费投流不用起号，今天充钱，今天平台就把视频推给本地精准家长。最耗时间的那段路，直接跳过了。</li>
+          <li><b>内容生产几乎不花时间。</b>以前一条视频写稿、拍摄、剪辑折腾一两天，一周做出两三条。现在 AI 写文案、5 分钟出一条视频、一个小时十几条，前两天就能把第一批高频搜索关键词的内容全部铺出去。</li>
+          <li><b>看到视频的，都是急着找老师的家长。</b>投流只投本地有孩子上学的家长，搜索来的更是主动在找老师的家长。再加上视频是直接招生的内容——开头喊出卡点、中间建立信任、结尾给咨询理由，不需要先攒粉丝慢慢培养信任，他当天看到，当天就可能来问。</li>
+        </ol>
+        <div class="deep-quote"><p>说句实在话：5～7 天看到效果，指的是<b>跑出第一批精准家长主动来咨询</b>，不是 7 天把班招满。</p></div>
+        <p>但这第一批咨询意味着你的视频、关键词和投流都跑通了。接下来把关键词铺得更多、把能出咨询的视频加大投流，咨询会越来越多。</p>
+        <h3>报了私教，这前 7 天我怎么带你走？</h3>
+        <p>前 7 天你不用自己摸顺序。每天干什么，我按清单带着你一步步走：第一天一起定学科、城市和关键词，把 AI 调好；接下来带你出内容、铺内容、开投流。</p>
+        <div class="deep-pull"><p>当天卡住，当天打语音解决，不让一个小问题拖掉你一个星期。</p></div>
+        <div class="deep-nav">
+          <button type="button" class="collapse-btn" data-deep-collapse="ch5">收起本章 ↑</button>
+          <button type="button" class="next-btn" data-next="faq">下一部分：常见问题 →</button>
+        </div>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- 异议 FAQ -->
+  <section id="faq">
+    <h2 class="section-title">你心里剩下的几个问题，我直接回答</h2>
+    <p class="section-sub">五条优点讲完了。剩下的问题不回答，你不会报名，只会沉默走人。点开你最关心的那个：</p>
+    <div style="margin-top:14px">
+      <details class="faq"><summary>投流到底要准备多少钱？会不会很烧钱？</summary><div class="faq-body"><p>我们从小额测试开始，不是一上来大预算。测试的目的只有一个：算清你这个学科、这个城市，单个家长咨询成本是多少。账算得过来再放大；算不过来，停下来改内容和关键词，不硬烧。你的预算是花在验证上，不是花在猜测上。</p></div></details>
+      <details class="faq"><summary>我的客单价不高，账算得过来吗？</summary><div class="faq-body"><p>不用猜，下面有算账器，你自己套。举个示例：一个学生一期课收 3000 元，单个咨询成本 50 元，10 个咨询成交 1 个，你花 500 元招到一个 3000 元的学生，这账就划算。反过来客单价很低、咨询成本又高，账算不过来，我会在一对一里直接告诉你不适合投流放大，先靠搜索流量做。</p><div class="todo"><span class="todo-ic">!</span><span><b>待填：</b>用真实的咨询成本区间替换示例数字，并注明学科和城市。</span></div></div></details>
+      <details class="faq"><summary>小城市、冷门学科也行吗？</summary><div class="faq-body"><p>搜索流量看家长有没有在搜，投流看本地家长人群够不够。这两个一对一时我会陪你核：先看你这个学科在你城市的搜索词有没有量，再决定打法。量太小的，我会直说，不会为了收你学费硬说行。</p></div></details>
+      <details class="faq"><summary>AI 视频家长会不会反感？会不会同质化？</summary><div class="faq-body"><p>家长反感的不是 AI，是内容跟他没关系、像广告硬推。我们的内容开头喊的是他孩子正卡住的问题，声音用的是你自己的声音，风格按你调。家长停下来是因为说中了他，不是因为制作方式。同质化靠模板套你的学科、年级、城市和真实经验来解决——模板是骨架，血肉是你的。</p></div></details>
+      <details class="faq"><summary>平台会不会限流封号？教培投放要不要资质？</summary><div class="faq-body"><p>先说清：我们不做保证提分、保证升学这类违规承诺，文案发布和投放前按平台规则审。不同平台、不同学科的投放要求不一样，一对一时我会陪你核对你这个情况能投哪个平台、需要什么材料。规则内的事我们做，规则外的不碰，这是长期招生管道的前提。</p></div></details>
+      <details class="faq"><summary>咨询进来了，我不会聊、成交不了怎么办？</summary><div class="faq-body"><p>问得好，咨询不等于招生。家长进来先问什么、怎么判断他家孩子适不适合、怎么约试听、价格怎么报，这一步接不住，前面的咨询就浪费了。</p><div class="todo"><span class="todo-ic">!</span><span><b>待确认：</b>私教是否包含家长承接话术指导。包含就写清交付形式；不包含就删掉相关承诺，不要承诺没交付的东西。</span></div></div></details>
+      <details class="faq"><summary>我上课已经很忙了，要投入多少时间？</summary><div class="faq-body"><p>第一周最忙，因为要定方向、出第一批内容、开测试，但每一步我按清单带你走。跑通以后，内容靠 AI 批量出，投流靠已经验证的视频持续跑，你日常主要就是接咨询。忙的是一周，换的是后面招生不用天天发愁。</p></div></details>
+      <details class="faq"><summary>我怎么知道你不是割韭菜的？</summary><div class="faq-body"><p>你不用先信我。你看演示、看学员过程、看投流后台，自己判断。报名前一对一，我会先判断你适不适合，不适合直接告诉你。保障条款写在下一章，白纸黑字，不靠嘴说。</p></div></details>
+    </div>
+  </section>
+
+  <!-- 算账器 -->
+  <section id="calc" aria-label="投流算账器">
+    <div class="calc">
+      <h2>自己算一笔账：投流到底划不划算</h2>
+      <p class="calc-sub">拖动或输入你自己的数字。默认值是文中的示例（客单价 3000 元、单个咨询成本 50 元、10 个咨询成交 1 个），不是对你城市学科的承诺——真实咨询成本要小额测试后才知道。</p>
+
+      <div class="calc-field">
+        <label for="priceRange">一个学生一期课收多少
+          <span class="val"><input type="number" id="priceInput" aria-label="客单价金额（元）" value="3000" min="100" max="100000" step="100" inputmode="numeric"><span class="unit">元</span></span>
+        </label>
+        <input type="range" id="priceRange" min="500" max="20000" step="100" value="3000" aria-label="客单价">
+      </div>
+      <div class="calc-field">
+        <label for="costRange">单个家长咨询成本（预估）
+          <span class="val"><input type="number" id="costInput" aria-label="单个咨询成本金额（元）" value="50" min="1" max="5000" step="5" inputmode="numeric"><span class="unit">元</span></span>
+        </label>
+        <input type="range" id="costRange" min="10" max="500" step="5" value="50" aria-label="单个咨询成本">
+      </div>
+      <div class="calc-field">
+        <label for="rateRange">咨询成交率（几个咨询成交 1 个）
+          <span class="val"><input type="number" id="rateInput" aria-label="咨询成交率百分比" value="10" min="1" max="100" step="1" inputmode="numeric"><span class="unit">%</span></span>
+        </label>
+        <input type="range" id="rateRange" min="2" max="50" step="1" value="10" aria-label="咨询成交率">
+      </div>
+
+      <div class="calc-results">
+        <div class="calc-cell"><div class="c-big" id="needConsults">10<small> 个</small></div><div class="c-lbl">平均需要多少个咨询<br>成交 1 个学生</div></div>
+        <div class="calc-cell"><div class="c-big" id="cacOut">¥500</div><div class="c-lbl">招 1 个学生的<br>投流获客成本</div></div>
+        <div class="calc-cell"><div class="c-big" id="profitOut">¥2,500</div><div class="c-lbl">每招 1 个学生<br>扣除投流费后还剩</div></div>
+        <div class="calc-cell"><div class="c-big" id="roiOut">1 : 6</div><div class="c-lbl">投入产出比<br>投 1 元换回的学费</div></div>
+      </div>
+      <div class="calc-verdict verdict-good" id="verdict">这笔账划算：花 ¥500 招到一个 ¥3,000 的学生，值得小额测试验证。</div>
+      <p class="calc-note">说明：只算投流费对学费，未扣你的教学与时间成本。咨询成本和成交率因城市、学科、客单价差异很大，所以私教里先小额测试算清真实数字，划算再放大，不划算就停下来改内容或只做搜索流量。</p>
+    </div>
+  </section>
+
+  <!-- Offer + 保障 -->
+  <section id="offer">
+    <div class="card">
+      <div class="chapter-head"><div class="chapter-num">6</div><div>
+        <div class="kicker">交付清单</div>
+        <h2>报了私教，你到底得到什么？</h2>
+      </div></div>
+      <p class="conclusion">前面五条讲的是干法，这一条讲交付。你交了钱买到什么，汇总成一张清单，看清楚再决定：</p>
+      <div class="offer-grid">
+        <div class="offer-item"><span class="o-num">交付 01</span><h3>AI 调教</h3><p>按你的风格和声音调教好，拿到手就能批量生成招生视频，不用学复杂操作。</p></div>
+        <div class="offer-item"><span class="o-num">交付 02</span><h3>招生内容模板</h3><p>按你的学科给你 10 条招生内容模板，套用年级、城市、课程就能发；第一批文案陪你改到能发为止。</p></div>
+        <div class="offer-item"><span class="o-num">交付 03</span><h3>搜索关键词布局</h3><p>带你挖家长高频搜索词，定先铺哪些、文案里怎么植入。</p></div>
+        <div class="offer-item"><span class="o-num">交付 04</span><h3>投流陪跑</h3><p>从小额测试开始陪你看数据，哪条放大、哪条停掉、咨询成本划不划算，我帮你判断。</p></div>
+        <div class="offer-item"><span class="o-num">交付 05</span><h3>一对一语音纠偏</h3><p>卡在哪一步，直接语音，我现场告诉你怎么解决，不让你回去自己摸索。</p></div>
+        <div class="offer-item"><span class="o-num">交付 06</span><h3>启动期 7 天清单</h3><p>前 7 天每天干什么，我排好带着你走，当天卡住当天解决。</p></div>
+      </div>
+      <div class="todo"><span class="todo-ic">!</span><span><b>待填（真实信息）：</b>私教周期、语音指导频次与回复时效、价格、名额、截止时间。价格要写出来让老师心里有数，不要编倒计时。</span></div>
+      <button type="button" class="deep-toggle" data-deep-toggle="offer" aria-expanded="false" aria-controls="deep-offer">
+        <span class="dt-main"><span class="dt-kicker">完整讲解 · FULL STORY</span><span class="dt-title">展开完整讲解：六项交付逐项说明</span><span class="dt-sub">每一项具体交付什么、你拿到手怎么用</span></span>
+        <span class="dt-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="deep-wrap" id="deep-offer"><div class="deep-clip"><div class="deep">
+        <div class="deep-head">完整讲解</div>
+
+        <p class="lead">前面五条讲的是干法，这一条讲的是交付。你交了钱，到底买到什么，我汇总成一张清单，你看清楚再决定。</p>
+        <ol class="num-steps">
+          <li><b>AI 调教。</b>按你的风格和声音调教好，拿到手就能批量生成招生视频，不用学复杂操作。</li>
+          <li><b>招生内容模板。</b>按你的学科给你 10 条招生内容模板，套用年级、城市、课程就能发；第一批文案我陪你改到能发为止。</li>
+          <li><b>搜索关键词布局。</b>带你挖家长高频搜索词，定先铺哪些、文案里怎么植入。</li>
+          <li><b>投流陪跑。</b>从小额测试开始陪你看数据，哪条放大、哪条停掉、咨询成本划不划算，我帮你判断。</li>
+          <li><b>一对一语音纠偏。</b>卡在哪一步，直接语音，我现场告诉你怎么解决，不让你回去自己摸索。</li>
+          <li><b>启动期 7 天清单。</b>前 7 天每天干什么，我排好带着你走，当天卡住当天解决。</li>
+        </ol>
+        <div class="deep-pull"><p>私教周期、语音频次、回复时效、价格、名额和截止时间，都用真实信息填在上方待填处——价格要写出来让你心里有数，不编倒计时。</p></div>
+        <div class="deep-nav">
+          <button type="button" class="collapse-btn" data-deep-collapse="offer">收起本章 ↑</button>
+          <button type="button" class="next-btn" data-next="offer" data-next-expand="guarantee">下一章：保障条款 →</button>
+        </div>
+      </div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="chapter-head"><div class="chapter-num">7</div><div>
+        <div class="kicker">保障</div>
+        <h2>我怎么保障你拿到结果？</h2>
+      </div></div>
+      <p class="conclusion">我的保障不是一句“包你招到学生”，而是一套过程加一条明确条款：内容我设计、文案我陪你改、关键词我带你定、投流我陪你看数据、你卡在哪我语音当场解决。</p>
+      <div class="todo"><span class="todo-ic">!</span><span><b>待选定：</b>结果保障条款三选一，选定前下面三版都不是已定政策，不能当成承诺发给老师。</span></div>
+      <div class="plan-grid">
+        <div class="plan"><h3>A · 免费延长陪跑 <span class="plan-badge">待选定</span></h3><p>按步骤执行满 X 天仍无第一个家长咨询，免费延长陪跑至拿到咨询，最长延长至 Y 天。（待填：X、Y 的真实天数）</p></div>
+        <div class="plan"><h3>B · 条件退款 <span class="plan-badge">待选定</span></h3><p>执行满 X 天仍无咨询，按约定比例退款；执行标准写成可核查清单。（待填：天数与退款比例）</p></div>
+        <div class="plan"><h3>C · 只讲过程保障 <span class="plan-badge">待选定</span></h3><p>不承诺结果，只承诺过程交付：内容设计、文案审改、关键词、投流陪看数据、语音纠偏，全部做到位。</p></div>
+      </div>
+      <p style="margin-bottom:0"><b>三版共同前提：</b>老师须按审定文案发布、完成小额投流测试、配合看数据调整；不执行，不触发保障。</p>
+      <button type="button" class="deep-toggle" data-deep-toggle="guarantee" aria-expanded="false" aria-controls="deep-guarantee">
+        <span class="dt-main"><span class="dt-kicker">完整讲解 · FULL STORY</span><span class="dt-title">展开完整讲解：保障到底保什么</span><span class="dt-sub">过程保障的五件事、A/B/C 三版条款与共同前提</span></span>
+        <span class="dt-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="deep-wrap" id="deep-guarantee"><div class="deep-clip"><div class="deep">
+        <div class="deep-head">完整讲解</div>
+
+        <p class="lead">最后把保障说到最实在的地方。</p>
+        <p>我的保障不是一句「包你招到学生」，而是一套过程加一条明确条款：</p>
+        <div class="kw-cloud"><span>内容我设计</span><span>文案我陪你改</span><span>关键词我带你定</span><span>投流我陪你看数据</span><span>卡在哪我语音当场解决</span></div>
+        <h3>结果保障条款：三版待选定</h3>
+        <div class="mini-compare">
+          <div class="mini-col good"><h4>A · 免费延长陪跑</h4><ul><li>按步骤执行满 X 天仍无第一个家长咨询</li><li>免费延长至拿到咨询</li><li>最长延长至 Y 天</li></ul></div>
+          <div class="mini-col good"><h4>B · 条件退款</h4><ul><li>执行满 X 天仍无咨询</li><li>按约定比例退款</li><li>执行标准写成可核查清单</li></ul></div>
+        </div>
+        <p><strong>C · 只讲过程保障、不承诺结果：</strong>内容设计、文案审改、关键词、投流陪看数据、语音纠偏，全部做到位。</p>
+        <div class="deep-quote"><p>三版共同前提：老师须<b>按审定文案发布、完成小额投流测试、配合看数据调整</b>；不执行，不触发保障。</p></div>
+        <p>选定前，任何一版都不是已定政策，不能当成承诺发给老师。选定后把原文、天数、延长上限或退款比例填进来，白纸黑字，不靠嘴说。</p>
+        <div class="deep-nav">
+          <button type="button" class="collapse-btn" data-deep-collapse="guarantee">收起本章 ↑</button>
+          <button type="button" class="next-btn" data-next="apply">下一步：一对一聊聊 →</button>
+        </div>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- 表单 -->
+  <section id="apply">
+    <div class="card">
+      <h2 style="font-size:23px">下一步：一对一聊聊你的情况</h2>
+      <p>看到这里，你只需要判断一件事：<b>你愿不愿意用这套已经被验证过的方法，换掉现在靠运气招生的状态，把招生主动权拿回自己手里？</b></p>
+      <p>想进一步了解，不要只问一句“多少钱”就结束。先把下面四项填好，我帮你判断这套方法适不适合你的学科和城市——适合再谈细节，不适合我直接告诉你。我看完会一对一回复你三件事：招生内容怎么做、关键词怎么铺、第一周怎么测试，账算不算得过来。</p>
+
+      <form id="applyForm" novalidate>
+        <div class="form-field">
+          <label for="fSubject">1. 你教的学科和年级 <span class="req">*</span></label>
+          <input id="fSubject" type="text" placeholder="例如：初二数学 / 小学英语" autocomplete="off">
+        </div>
+        <div class="form-field">
+          <label for="fCity">2. 你所在的城市 <span class="req">*</span></label>
+          <input id="fCity" type="text" placeholder="例如：杭州（同城招生）/ 线上招生" autocomplete="off">
+          <div class="hint">注明是同城招生还是线上招生。</div>
+        </div>
+        <div class="form-field">
+          <label for="fSource">3. 你现在的生源情况 <span class="req">*</span></label>
+          <input id="fSource" type="text" placeholder="例如：靠转介绍，一个月大概 3 个咨询" autocomplete="off">
+        </div>
+        <div class="form-field">
+          <label for="fPrice">4. 你的课程客单价大概多少 <span class="req">*</span></label>
+          <input id="fPrice" type="text" placeholder="例如：一期 3000 元" autocomplete="off">
+        </div>
+        <div class="form-error" id="formError">四项都填一下，我才能判断适不适合你。还没想好也可以先只填学科和城市，点下面的“先看搜索量”。</div>
+        <button type="submit" class="btn">生成私聊文本，发给我一对一判断</button>
+        <button type="button" class="btn btn-secondary" id="quickBtn" style="margin-top:10px">还没想好，先发学科和城市看搜索量</button>
+      </form>
+
+      <div class="output-box" id="outputBox">
+        <label for="outputText" style="font-weight:700;display:block;margin-bottom:8px">复制这段，粘贴到私聊发给我：</label>
+        <textarea id="outputText" readonly></textarea>
+        <button type="button" class="btn" id="copyBtn" style="margin-top:10px">一键复制</button>
+        <div class="copy-status" id="copyStatus" role="status"></div>
+      </div>
+
+      <div class="todo"><span class="todo-ic">!</span><span><b>待填：</b>回复入口（微信号/二维码）和名额说明。一对一交付能同时带的人数有限，名额和截止时间写真实信息。</span></div>
+      <p style="margin-bottom:0">独立老师最怕的不是课教得不好，而是课教得再好，没人知道、没人咨询。<b>不要再用爱发电了。让家长主动来找你。</b></p>
+    </div>
+  </section>
+
+  <!-- 上线前待填清单（原型用） -->
+  <section aria-label="上线前待填清单">
+    <div class="card" style="border:1px solid var(--line)">
+      <h2 style="font-size:19px">原型说明 · 上线前待填清单</h2>
+      <p class="muted" style="font-size:14px;margin:6px 0 0">这一块是给你的检查清单，正式发布时删掉。本版为完整讲解版：结论层默认清爽展示，每章下方可展开 V4 完整讲解（编辑排版），首屏标明 3 分钟 / 15 分钟两种读法。原 H5 原型未被覆盖。页面里所有深色演示播放器和金色「待填」标注都是待替换/待填位置，没有编造任何学员结果、价格、名额和保障政策。</p>
+      <ul class="checklist">
+        <li>姓名、头像、一句可验证身份；收入经历数字核实</li>
+        <li>演示位 1–8 的真实录屏/截图（打码、征得同意、标日期）</li>
+        <li>投流后台真实花费、咨询数、单个咨询成本</li>
+        <li>真实学员结果 1–2 个；没有就删块并弱化成功率表述</li>
+        <li>真实咨询成本区间替换算账器示例默认值</li>
+        <li>私教周期、价格、名额、截止时间、语音频次与回复时效</li>
+        <li>保障条款 A/B/C 选定一版，填天数/上限/退款比例</li>
+        <li>是否包含家长承接话术指导；回复入口（微信/二维码）</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="footer-note">教培独立老师获客私教 · H5 销售页完整讲解版<br>文案依据《教培独立老师获客销售信 V4》</p>
+</main>
+
+<!-- 底部固定 CTA -->
+<div class="bottom-cta">
+  <div class="bottom-cta-inner">
+    <div class="cta-text"><b>先判断适不适合，再谈细节</b><span>填四项信息，一对一回复你怎么做</span></div>
+    <a class="btn" href="#apply">一对一聊聊</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 阅读进度 */
+  var fill = document.getElementById("progressFill");
+  var pct = document.getElementById("readPct");
+  function onScroll(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(100, Math.max(0, Math.round(window.scrollY / max * 100))) : 0;
+    fill.style.width = p + "%";
+    pct.textContent = "已读 " + p + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  /* 章节目录高亮 */
+  var chips = {};
+  document.querySelectorAll("#chipNav a").forEach(function(a){ chips[a.getAttribute("data-sec")] = a; });
+  var sections = ["top","ch1","ch2","ch3","ch4","ch5","faq","offer","apply"]
+    .map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          Object.keys(chips).forEach(function(k){ chips[k].classList.toggle("active", k === e.target.id); });
+        }
+      });
+    }, {rootMargin:"-25% 0px -65% 0px"});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* 算账器 */
+  function fmt(n){ return "¥" + Math.round(n).toLocaleString("zh-CN"); }
+  var fields = [
+    {range:"priceRange", input:"priceInput"},
+    {range:"costRange", input:"costInput"},
+    {range:"rateRange", input:"rateInput"}
+  ].map(function(f){
+    return {range:document.getElementById(f.range), input:document.getElementById(f.input)};
+  });
+  function calc(){
+    var price = parseFloat(fields[0].input.value) || 0;
+    var cost  = parseFloat(fields[1].input.value) || 0;
+    var rate  = parseFloat(fields[2].input.value) || 0;
+    var need = rate > 0 ? 100 / rate : 0;
+    var cac = need * cost;
+    var profit = price - cac;
+    var roi = cac > 0 ? price / cac : 0;
+    document.getElementById("needConsults").innerHTML =
+      (need ? (Math.round(need*10)/10) : "—") + "<small> 个</small>";
+    document.getElementById("cacOut").textContent = cac ? fmt(cac) : "—";
+    document.getElementById("profitOut").textContent = price ? fmt(profit) : "—";
+    document.getElementById("roiOut").textContent = roi ? "1 : " + (Math.round(roi*10)/10) : "—";
+    var v = document.getElementById("verdict");
+    if (price > 0 && cac > 0 && profit > 0){
+      v.className = "calc-verdict verdict-good";
+      v.textContent = "这笔账划算：花 " + fmt(cac) + " 招到一个 " + fmt(price) + " 的学生，值得小额测试验证。";
+    } else if (price > 0 && cac > 0){
+      v.className = "calc-verdict verdict-bad";
+      v.textContent = "这笔账暂时算不过来：获客成本 " + fmt(cac) + " 已超过客单价 " + fmt(price) + "。先靠搜索流量，或一对一聊聊怎么降咨询成本、提成交率。";
+    } else {
+      v.className = "calc-verdict verdict-good";
+      v.textContent = "输入你的客单价、咨询成本和成交率，看这笔账划不划算。";
+    }
+  }
+  fields.forEach(function(f){
+    f.range.addEventListener("input", function(){ f.input.value = f.range.value; calc(); });
+    f.input.addEventListener("input", function(){
+      var v = parseFloat(f.input.value);
+      if (!isNaN(v)) f.range.value = Math.min(parseFloat(f.range.max), Math.max(parseFloat(f.range.min), v));
+      calc();
+    });
+  });
+  calc();
+
+  /* 表单 -> 私聊文本（原型不保存数据） */
+  var form = document.getElementById("applyForm");
+  var err = document.getElementById("formError");
+  var outBox = document.getElementById("outputBox");
+  var outText = document.getElementById("outputText");
+  var copyStatus = document.getElementById("copyStatus");
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function showOutput(text){
+    outText.value = text;
+    outBox.classList.add("show");
+    copyStatus.textContent = "";
+    outBox.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var s = val("fSubject"), c = val("fCity"), src = val("fSource"), p = val("fPrice");
+    if (!s || !c || !src || !p){ err.classList.add("show"); return; }
+    err.classList.remove("show");
+    showOutput(
+      "老师你好，我看完销售信了，想一对一聊聊适不适合。\n" +
+      "1. 学科和年级：" + s + "\n" +
+      "2. 所在城市：" + c + "\n" +
+      "3. 现在的生源情况：" + src + "\n" +
+      "4. 课程客单价：" + p + "\n" +
+      "麻烦你帮我判断：招生内容怎么做、关键词怎么铺、第一周怎么测试，账算不算得过来。"
+    );
+  });
+  document.getElementById("quickBtn").addEventListener("click", function(){
+    var s = val("fSubject"), c = val("fCity");
+    if (!s || !c){
+      err.textContent = "先填学科年级和城市这两项，我先帮你看搜索量够不够。";
+      err.classList.add("show");
+      document.getElementById(!s ? "fSubject" : "fCity").focus();
+      return;
+    }
+    err.classList.remove("show");
+    showOutput(
+      "老师你好，我还没完全想好，先发学科和城市给你看看。\n" +
+      "学科和年级：" + s + "\n" +
+      "所在城市：" + c + "\n" +
+      "麻烦先帮我看一下搜索量够不够，我再决定要不要一对一细聊。"
+    );
+  });
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    function done(){ copyStatus.textContent = "已复制，去私聊里粘贴发送就行。"; }
+    function fallback(){
+      outText.focus(); outText.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ copyStatus.textContent = "自动复制失败，长按文本手动复制。"; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(outText.value).then(done, fallback);
+    } else { fallback(); }
+  });
+
+
+  /* 三层混合：完整讲解展开 / 收起 / 章末导航 / 阅读方式 */
+  var deepToggles = {};
+  document.querySelectorAll("[data-deep-toggle]").forEach(function(btn){
+    deepToggles[btn.getAttribute("data-deep-toggle")] = btn;
+  });
+  function refreshProgressSoon(){
+    var start = null;
+    function step(ts){
+      if (!start) start = ts;
+      onScroll();
+      if (ts - start < 750) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function setDeep(id, open){
+    var btn = deepToggles[id];
+    var wrap = document.getElementById("deep-" + id);
+    if (!btn || !wrap) return;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    wrap.classList.toggle("open", open);
+    var title = btn.querySelector(".dt-title");
+    if (title){
+      if (!title.getAttribute("data-open-label")){
+        title.setAttribute("data-open-label", title.textContent.replace(/^展开/, "收起"));
+      }
+      title.textContent = open ? title.getAttribute("data-open-label") : title.getAttribute("data-open-label").replace(/^收起/, "展开");
+    }
+    var chipId = (id === "intro") ? "top" : (id === "guarantee" ? "offer" : id);
+    if (chips[chipId]) chips[chipId].classList.toggle("expanded", open || (chipId === "offer" && document.getElementById("deep-offer").classList.contains("open")));
+    if (open && chips[chipId]){
+      Object.keys(chips).forEach(function(k){ chips[k].classList.toggle("active", k === chipId); });
+    }
+    refreshProgressSoon();
+  }
+  Object.keys(deepToggles).forEach(function(id){
+    deepToggles[id].addEventListener("click", function(){
+      var isOpen = deepToggles[id].getAttribute("aria-expanded") === "true";
+      setDeep(id, !isOpen);
+    });
+  });
+  document.querySelectorAll("[data-deep-collapse]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-deep-collapse");
+      setDeep(id, false);
+      var secId = (id === "intro") ? "top" : (id === "guarantee" || id === "offer") ? "offer" : id;
+      var sec = document.getElementById(secId);
+      if (sec) setTimeout(function(){ sec.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
+    });
+  });
+  document.querySelectorAll("[data-next]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var target = btn.getAttribute("data-next");
+      var expandId = btn.getAttribute("data-next-expand");
+      if (expandId) setDeep(expandId, true);
+      var sec = document.getElementById(target);
+      if (sec) setTimeout(function(){ sec.scrollIntoView({behavior:"smooth", block:"start"}); }, expandId ? 120 : 0);
+    });
+  });
+  document.querySelectorAll("[data-read-mode]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var mode = btn.getAttribute("data-read-mode");
+      if (mode === "full"){
+        Object.keys(deepToggles).forEach(function(id){ setDeep(id, true); });
+        var ch1 = document.getElementById("ch1");
+        if (ch1) setTimeout(function(){ ch1.scrollIntoView({behavior:"smooth", block:"start"}); }, 760);
+      } else {
+        Object.keys(deepToggles).forEach(function(id){ setDeep(id, false); });
+        var ch1b = document.getElementById("ch1");
+        if (ch1b) setTimeout(function(){ ch1b.scrollIntoView({behavior:"smooth", block:"start"}); }, 760);
+      }
+    });
+  });
+
+  /* 滚动渐入（克制版，尊重减少动态偏好） */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && "IntersectionObserver" in window){
+    var revealEls = document.querySelectorAll(".card, .calc, details.faq, .section-title, .section-sub");
+    var rio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); rio.unobserve(e.target); }
+      });
+    }, {threshold:0.06, rootMargin:"0px 0px -4% 0px"});
+    revealEls.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.92){ el.classList.add("reveal"); rio.observe(el); }
+    });
+  }
+})();
+</script>
+</body>
+</html>

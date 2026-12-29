@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>不用出镜，每天有家长主动咨询 · 教培独立老师 AI 获客私教</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf5ea;--ink:#1d2b25;--muted:#5c6a61;--faint:#8a958c;
+  --green:#0e2a22;--green-2:#14382c;--gold:#b98a35;--gold-2:#e3bc6b;
+  --line:rgba(29,43,37,.14);
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16.5px;line-height:1.82;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+::selection{background:rgba(227,188,107,.45)}
+button,input,summary{min-height:44px;font-family:inherit}
+.wrap{max-width:740px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+
+/* 顶部：一行标题 + 已阅读百分比 */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(250,245,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.topbar-in{max-width:740px;margin:0 auto;padding:0 20px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(min-width:768px){.topbar-in{padding:0 32px}}
+.topbar .t{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .pct{font-size:13px;color:var(--gold);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.progress{height:2px;background:rgba(29,43,37,.08)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-2));transition:width .15s linear}
+
+/* 首屏 */
+.hero{background:var(--green);color:#f5eedd;margin-top:54px}
+.hero-in{max-width:740px;margin:0 auto;padding:60px 20px 52px}
+@media(min-width:768px){.hero-in{padding:84px 32px 68px}}
+.hero .kicker{font-size:13px;letter-spacing:.32em;color:var(--gold-2);font-weight:700}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(29px,7.6vw,52px);line-height:1.4;margin:26px 0 24px}
+.hero h1 em{font-style:normal;color:var(--gold-2)}
+.hero .sub{font-size:16.5px;line-height:1.85;color:rgba(245,238,221,.84);max-width:34em}
+.hero .who{margin-top:32px;font-size:14.5px;color:rgba(245,238,221,.68);line-height:1.85}
+.hero .who b{color:#f5eedd}
+.hero-nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:42px;border-top:1px solid rgba(245,238,221,.18)}
+.hero-nums>div{padding:22px 12px 2px 0;min-width:0}
+.hero-nums>div+div{padding-left:18px;border-left:1px solid rgba(245,238,221,.18)}
+.hero-nums .n{font-family:var(--serif);font-weight:900;font-size:clamp(25px,6.2vw,37px);color:var(--gold-2);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero-nums .l{font-size:13.5px;color:rgba(245,238,221,.78);margin-top:7px;line-height:1.65}
+.scroll-hint{margin-top:46px;font-size:13px;letter-spacing:.2em;color:rgba(245,238,221,.5)}
+.scroll-hint span{display:inline-block;animation:nudge 2.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.scroll-hint span{animation:none}html{scroll-behavior:auto}}
+
+/* 章节宏观节奏 */
+section.chapter{padding-top:88px}
+@media(max-width:640px){section.chapter{padding-top:72px}}
+.ch-label{font-size:13px;font-weight:700;letter-spacing:.3em;color:var(--gold)}
+.ch-label .no{font-family:var(--serif);font-size:15px;letter-spacing:.08em}
+h2.ch-title{font-family:var(--serif);font-weight:900;font-size:clamp(27px,6.4vw,38px);line-height:1.44;margin:18px 0 30px}
+h3{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.55;margin:52px 0 16px}
+p{margin:0 0 20px;color:#2c3a33}
+p.lead{font-size:18.5px;line-height:1.85;color:var(--ink)}
+strong{font-weight:700;color:var(--ink)}
+ul.plain{list-style:none;margin:0 0 24px}
+ul.plain li{position:relative;padding-left:22px;margin-bottom:14px;color:#2c3a33}
+ul.plain li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--gold-2)}
+ol.num{list-style:none;counter-reset:item;margin:8px 0 28px}
+ol.num li{counter-increment:item;position:relative;padding-left:52px;margin-bottom:32px;color:#2c3a33}
+ol.num li::before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--serif);font-weight:900;font-size:19px;color:var(--gold)}
+ol.num li b.t{display:block;font-family:var(--serif);font-size:18px;color:var(--ink);margin-bottom:6px;line-height:1.6}
+
+/* 无框关键句 */
+.keyline{margin:56px 0 0;padding-top:30px;border-top:2px solid var(--gold-2);font-family:var(--serif);font-weight:700;font-size:clamp(19px,4.8vw,23px);line-height:1.78;color:var(--green)}
+
+/* 演示位：大而安静的全宽面 */
+.demo{margin:40px 0 12px}
+.demo-face{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:radial-gradient(120% 140% at 18% 0%,#1d4a3a 0%,var(--green-2) 46%,var(--green) 100%);color:#f5eedd;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+.demo-face .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:64px;height:64px;border-radius:50%;border:1.5px solid rgba(227,188,107,.75);display:flex;align-items:center;justify-content:center}
+.demo-face .play::after{content:"";margin-left:5px;border-left:15px solid var(--gold-2);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.demo-face .d-tag{position:absolute;top:20px;left:26px;font-size:12px;letter-spacing:.24em;color:rgba(227,188,107,.92);font-weight:700}
+.demo-face .d-title{font-family:var(--serif);font-weight:700;font-size:clamp(18px,4.6vw,22px);line-height:1.55;max-width:26em}
+.demo figcaption{font-size:13.5px;color:var(--faint);line-height:1.75;margin-top:12px}
+
+/* 待填标注 */
+.todo{margin:28px 0;padding:16px 0 2px;border-top:1px dashed rgba(185,138,53,.55);font-size:14px;line-height:1.85;color:var(--muted)}
+.todo b{color:var(--gold);letter-spacing:.06em}
+.hero .todo{border-top-color:rgba(227,188,107,.45);color:rgba(245,238,221,.72)}
+
+/* 真正二选一的对比：无框双栏 */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:40px 0 8px}
+@media(max-width:560px){.vs{grid-template-columns:1fr;gap:30px}}
+.vs h4{font-family:var(--serif);font-size:18px;margin-bottom:12px;line-height:1.55}
+.vs .no h4{color:var(--faint)}
+.vs .yes h4{color:var(--green)}
+.vs p{font-size:15.5px;margin-bottom:10px}
+.vs .quote{font-family:var(--serif);font-size:17px;line-height:1.72}
+.vs .no .quote{color:var(--faint)}
+.vs .yes .quote{color:var(--gold);font-weight:700}
+
+/* 时间线 */
+.timeline{margin:36px 0 8px}
+.timeline .row{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:26px 0;border-top:1px solid var(--line)}
+.timeline .row:last-child{border-bottom:1px solid var(--line)}
+.timeline .day{font-family:var(--serif);font-weight:900;font-size:20px;color:var(--gold);line-height:1.4}
+.timeline h4{font-family:var(--serif);font-size:18px;margin-bottom:6px}
+.timeline p{font-size:15.5px;margin:0}
+@media(max-width:480px){.timeline .row{grid-template-columns:76px 1fr;gap:14px}}
+
+/* FAQ */
+details.faq{border-top:1px solid var(--line)}
+details.faq:last-of-type{border-bottom:1px solid var(--line)}
+details.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6;padding:26px 2px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-family:var(--sans);font-weight:400;font-size:26px;color:var(--gold);flex:none;transition:transform .3s ease}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq .faq-body{padding:0 2px 30px}
+details.faq .faq-body p{font-size:16px}
+
+/* 算账器 */
+.calc{background:var(--green);color:#f5eedd;border-radius:22px;padding:44px 30px 38px;margin-top:64px}
+@media(max-width:560px){.calc{padding:36px 22px 30px;border-radius:18px}}
+.calc h3{color:#fdf8ec;margin:0 0 12px;font-size:24px}
+.calc .calc-sub{color:rgba(245,238,221,.76);font-size:14.5px;line-height:1.85;margin-bottom:8px}
+.calc-field{margin-top:30px}
+.calc-field label{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:700;font-size:15px;margin-bottom:4px}
+.calc-field .val{display:flex;align-items:center;gap:6px;background:rgba(245,238,221,.08);border:1px solid rgba(227,188,107,.4);border-radius:10px;padding:0 12px}
+.calc-field .val input{width:84px;background:none;border:none;color:var(--gold-2);font-size:17px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.calc-field .val input:focus{outline:none}
+.calc-field .val .unit{font-size:13px;color:rgba(245,238,221,.65)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:rgba(245,238,221,.22)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--gold-2);border:2px solid #fdf8ec}
+input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:rgba(245,238,221,.22)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:99px;background:var(--gold-2)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--gold-2);border:2px solid #fdf8ec}
+.calc-results{display:grid;grid-template-columns:1fr 1fr;margin-top:38px;border-top:1px solid rgba(245,238,221,.18)}
+.calc-results>div{padding:24px 16px 6px 0;min-width:0}
+.calc-results>div:nth-child(even){padding-left:20px;border-left:1px solid rgba(245,238,221,.18)}
+.calc-results .big{font-family:var(--serif);font-weight:900;font-size:clamp(27px,7vw,38px);color:var(--gold-2);line-height:1.2;font-variant-numeric:tabular-nums}
+.calc-results .big small{font-size:14px;color:rgba(245,238,221,.82);font-weight:700}
+.calc-results .lbl{font-size:13px;color:rgba(245,238,221,.68);margin-top:6px;line-height:1.65}
+.calc-verdict{margin-top:30px;font-family:var(--serif);font-weight:700;font-size:17.5px;line-height:1.78;color:#fdf8ec}
+.calc-note{font-size:13px;color:rgba(245,238,221,.56);line-height:1.85;margin:14px 0 0}
+
+/* 保障三版平铺 */
+.plan{padding:28px 0;border-top:1px solid var(--line)}
+.plan:last-of-type{border-bottom:1px solid var(--line)}
+.plan h4{font-family:var(--serif);font-size:18.5px;margin-bottom:8px}
+.plan h4 .pending{font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--gold);margin-left:10px;vertical-align:2px}
+.plan p{font-size:15.5px;margin:0}
+
+/* 表单 */
+.form{margin-top:44px}
+.form-field{margin-bottom:30px}
+.form-field label{display:block;font-family:var(--serif);font-weight:700;font-size:17px;margin-bottom:6px}
+.form-field label .no{color:var(--gold);margin-right:10px}
+.form-field input{width:100%;background:transparent;border:none;border-bottom:1.5px solid rgba(29,43,37,.28);font-size:17px;color:var(--ink);padding:10px 2px;border-radius:0}
+.form-field input::placeholder{color:#b3ab97;font-size:15.5px}
+.form-field input:focus{outline:none;border-bottom-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#f5eedd;border:none;border-radius:99px;font-size:16.5px;font-weight:700;letter-spacing:.04em;padding:15px 36px;cursor:pointer;text-decoration:none;transition:background .2s ease,transform .2s ease}
+.btn:hover{background:var(--green-2)}
+.btn:active{transform:scale(.98)}
+.btn.gold-btn{background:linear-gradient(135deg,#d9ab52,var(--gold));color:#241a05}
+.output{display:none;margin-top:36px}
+.output.show{display:block}
+.output label{font-weight:700;display:block;margin-bottom:12px}
+.output textarea{width:100%;min-height:156px;background:#fffdf6;border:1px solid var(--line);border-radius:14px;font-family:var(--sans);font-size:15.5px;line-height:1.85;color:var(--ink);padding:18px;resize:vertical}
+.copy-msg{font-size:14px;color:var(--gold);font-weight:700;margin-left:14px}
+
+/* 结尾 */
+.finale{margin-top:88px}
+.finale .big{font-family:var(--serif);font-weight:900;font-size:clamp(26px,6.6vw,36px);line-height:1.58;color:var(--green)}
+.finale .big em{font-style:normal;color:var(--gold)}
+.checklist{margin-top:96px;padding:36px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.9}
+.checklist h3{font-size:17px;color:var(--ink);margin:0 0 12px}
+.checklist ul{list-style:none}
+.checklist li{padding-left:20px;position:relative;margin-bottom:6px}
+.checklist li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+
+/* 底部 CTA：只在结尾表单区浮现 */
+.bottom-cta{position:fixed;left:0;right:0;z-index:50;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;justify-content:center;padding:0 20px;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+.bottom-cta.show{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .45s ease,transform .45s ease}
+.bottom-cta .btn{box-shadow:0 14px 34px rgba(14,42,34,.32);padding:16px 44px;font-size:17px}
+@media(prefers-reduced-motion:reduce){.bottom-cta{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="t">教培独立老师 · AI 获客私教</span>
+    <span class="pct" id="readPct">已阅读 0%</span>
+  </div>
+  <div class="progress"><i id="progressBar"></i></div>
+</header>
+
+<div class="hero">
+  <div class="hero-in">
+    <p class="kicker">教培独立老师专属 · 一对一私教</p>
+    <h1>不用拍视频，不用出镜，<br>每天有家长<em>主动咨询</em></h1>
+    <p class="sub">不是一夜爆单，是够你一个人挑着招、把班带满；想扩大，再加投流放大。</p>
+    <p class="who"><b>先自我介绍一句。</b>我做营销快 10 年，2019 年开始做知识付费，前面靠自然流量做到每年 300 万左右利润，2023 年全面转向付费投流。获客和销售是我最擅长的事，这套干法就是我自己真金白银跑通、又带老师在用的打法。</p>
+    <div class="todo"><b>待填：</b>姓名/称呼 + 一句可验证的身份（所在城市、带过多少老师）。收入经历等数字发送前确认有真实记录支撑，没有就删。</div>
+    <div class="hero-nums">
+      <div><div class="n">0</div><div class="l">出镜<br>不拍不剪不直播</div></div>
+      <div><div class="n">1 小时</div><div class="l">十几条<br>AI 批量出片</div></div>
+      <div><div class="n">5～7 天</div><div class="l">见效<br>跑出首批咨询</div></div>
+    </div>
+    <p class="scroll-hint">继续往下看 <span>↓</span></p>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section class="chapter" style="padding-top:76px">
+  <p class="ch-label">写在前面</p>
+  <h2 class="ch-title">你想问的五件事，<br>这封信一条一条回答</h2>
+  <p class="lead">老师，你能看到这封信，应该是刷到了我的广告，加进来想看看：我说的这套教培获客干法，到底靠不靠谱，能不能帮你招到学生。</p>
+  <p>我知道你心里真正想问的是五件事：这套干法有没有说的那么有效？靠不靠谱？能不能帮我拿到结果？报了私教你怎么保障我拿到结果？它到底好在哪里？这封信就按这五问往下写，每一条都先给你看演示，再讲清为什么，最后告诉你报了私教我怎么确保你做得出来。你看完再决定要不要跟我一对一聊。</p>
+  <p>先说清适合谁，省得浪费彼此时间。</p>
+  <div class="vs">
+    <div class="yes">
+      <h4>适合你，如果——</h4>
+      <p>你有自己的学科和课程、能独立带学生，想把招生主动权拿回自己手里，又不想出镜直播。</p>
+    </div>
+    <div class="no">
+      <h4>不适合你，如果——</h4>
+      <p>你只想听听概念、不打算发内容、也不愿意拿小额预算做测试。这种我劝你直接划走。</p>
+    </div>
+  </div>
+  <p style="margin-top:44px">这套干法的核心就一句话：<strong>直接用 AI 做招生内容，只做搜索流量和付费投流，彻底放弃免费推荐流量。</strong>跑通以后，每天稳定有家长主动咨询；咨询量能放大到多少，取决于你的城市、学科、客单价和投放预算，后面我会把账算给你看，不跟你喊空口号。</p>
+  <p>你想想招生主动权在自己手里是什么感觉：不用等转介绍、不用看机构脸色分生源，寒暑假前不焦虑，学生多了你敢涨价、敢拒绝不合适的学生，把精力放回教学本身。下面这五条，就是冲着这个结果去的。</p>
+</section>
+
+<section class="chapter">
+  <p class="ch-label"><span class="no">01</span>　不用出镜</p>
+  <h2 class="ch-title">不用拍视频、不用真人出镜、不用直播</h2>
+  <p class="lead">现在的 AI 已经强大到：给它一段文案和一条你的声音，它就能模仿你的语气，直接生成视频。</p>
+  <p>以前拍摄、剪辑要花好几个小时搞定的工作，它 5 分钟就给你搞定了，根本不需要你真人出镜。而且全程不用你动手干活，甚至不用打开电脑，手机上打字告诉它你的需求，剩下的工作它全部自动完成。</p>
+  <p>以前你花大半天都不一定做得出来一条视频，现在你花 <strong>1 个小时就能批量做出十几条视频</strong>，一个人干完以前一个团队的活。我给你演示一下这个过程有多么简单：</p>
+  <figure class="demo">
+    <div class="demo-face">
+      <span class="d-tag">演示 1 · 待替换真实录屏</span>
+      <span class="play" aria-hidden="true"></span>
+      <p class="d-title">AI 生成视频全过程：输入需求、生成、播放成品</p>
+    </div>
+    <figcaption>录屏保留时间显示，证明确实几分钟完成。素材待替换。</figcaption>
+  </figure>
+  <p style="margin-top:36px">你可能会问：AI 能生成视频，但文案不还是得我自己写吗？</p>
+  <p>写文案这件事依然不用你操心。我已经做到让 AI 直接生成专门用于教培获客的文案，几分钟就能生成写得非常好的营销文案。我再给你演示一下：</p>
+  <figure class="demo">
+    <div class="demo-face">
+      <span class="d-tag">演示 2 · 待替换真实录屏</span>
+      <span class="play" aria-hidden="true"></span>
+      <p class="d-title">AI 生成教培招生文案全过程</p>
+    </div>
+    <figcaption>从输入学科与城市，到一整批可直接发布的招生文案。素材待替换。</figcaption>
+  </figure>
+  <p style="margin-top:36px">这条优点好在哪里？我直说：大多数老师不是不想招生，是死在执行上。不敢出镜、没时间拍剪、憋不出文案，拍几条没咨询就放弃了。这套干法把这三个门槛全拆了，你不需要先变成一个会拍视频的人，才能开始招生。</p>
+  <h3>报了私教，这一步我怎么保障</h3>
+  <p>你不用学复杂的 AI 操作。<strong>我把 AI 全程给你调教好</strong>，让它按你喜欢的风格生成视频，你拿到手就能直接用。哪一步卡住了，我直接打语音一对一给你解决。</p>
+  <p class="keyline">做视频的门槛被 AI 拆掉了，你不需要先学会拍视频，才能开始招生。</p>
+</section>
+
+<section class="chapter">
+  <p class="ch-label"><span class="no">02</span>　家长主动咨询</p>
+  <h2 class="ch-title">家长看完就想主动咨询报课，而不是点个赞划走</h2>
+  <p class="lead">这一条是整套干法的核心。说白了，你要看清一件事：<strong>我教你做的内容，比你以往自己做的内容，到底好在哪里。</strong></p>
+  <h3>先看演示：同一个学科，两种视频，两种结果</h3>
+  <p>左边这条，是老师们最常发的：讲一道题怎么解、讲一个知识点。你看评论区，「讲得好」「收藏了」，私信里几乎没人问课。</p>
+  <p>右边这条，是我教的招生视频，也就 2 分钟。你看它的私信，家长上来问的是：「怎么报名」「一节课多少钱」「我家孩子这个情况能跟上吗」。</p>
+  <p>再看播放量。我这类视频播放就几百个，照样有家长来问。而很多老师一条视频跑出几十万个赞，零零散散来几个家长，有啥用？</p>
+  <figure class="demo">
+    <div class="demo-face">
+      <span class="d-tag">演示 3 · 待替换真实截图</span>
+      <span class="play" aria-hidden="true"></span>
+      <p class="d-title">干货视频的点赞与私信，对比招生视频的家长咨询私信</p>
+    </div>
+    <figcaption>左右对比截图，标注两条视频的播放量。素材待替换。</figcaption>
+  </figure>
+  <div class="vs">
+    <div class="no">
+      <h4>传统干货视频</h4>
+      <p>讲题、讲知识点、讲观点认知。家长看完觉得讲得不错，点个赞、点个关注，然后划走。</p>
+      <p class="quote">「讲得好」「收藏了」</p>
+      <p>私信里，几乎没人问课。</p>
+    </div>
+    <div class="yes">
+      <h4>招生型内容</h4>
+      <p>冲着招生去设计：筛家长、建信任、给一个现在就来问的理由。</p>
+      <p class="quote">「怎么报名」「一节课多少钱」</p>
+      <p>播放就几百个，照样有人来问。</p>
+    </div>
+  </div>
+  <h3>你以往做的内容，问题出在哪？</h3>
+  <p>获客的逻辑非常简单：你发出去的短视频，就像一张发出去的传单。传单设计得吸引人，家长看完才会咨询你；传单设计得普通，就像马路上的垃圾传单，别人看一眼就扔了。内容发得再多、播放量再高，也没有用。</p>
+  <p>大多数老师的问题恰恰在这里。你发的都是教学过程、干货知识、观点认知，家长看完觉得「讲得不错」，给你点个赞、点个关注，然后就划走了，根本不会找你咨询课程。</p>
+  <p>我看过无数老师的账号，有的做了好几年，每天最多 3 到 5 个家长咨询，多数时候一个都没有；还有的老师一顿乱发，发的视频比朋友圈都混乱，那能有客户才见鬼了。</p>
+  <p>记住：<strong>你做短视频是为了招生，不是来做网红的。</strong>做不到让家长看完就来咨询，你每天做再多内容，都是在给平台打工，属于用爱发电，没有任何意义。</p>
+  <h3>我教你做的内容，为什么家长看完就来问？</h3>
+  <p>我带出来的老师做的内容，完全是冲着招生去设计的。拆开看，其实就干了 3 件事：</p>
+  <ol class="num">
+    <li><b class="t">开头，不讲知识点，直接喊出家长此刻最急的那个卡点</b>不是「今天教大家一个解题技巧」，而是直接说出某个年级的孩子正卡在哪、家长正急什么。孩子正好有这个问题的家长会停下来，没这个需求的人直接划走。第一句话，就把真正会花钱的家长筛出来了。</li>
+    <li><b class="t">中间，不炫技讲课，而是点破为什么之前的办法没用，再给一条靠谱的解决路径</b>家长最怕又花冤枉钱。你把「为什么报了班、刷了题还是没用」说透，再讲清楚这个问题该怎么解，家长心里会冒出一句：「这个老师懂我家孩子。」信任在视频里就建好了，不用他关注你半年。</li>
+    <li><b class="t">结尾，不求点赞关注，直接给他一个现在就来问的理由</b>告诉他什么情况的孩子适合找你、私信你能得到什么。想解决问题的家长自然就来了，只想看热闹的人，本来也不是你的客户。</li>
+  </ol>
+  <figure class="demo">
+    <div class="demo-face">
+      <span class="d-tag">演示 4 · 待替换真实拆解图</span>
+      <span class="play" aria-hidden="true"></span>
+      <p class="d-title">一条招生视频的逐句拆解：喊出卡点 / 建立信任 / 给咨询理由</p>
+    </div>
+    <figcaption>三段标注，旁边配它带来的咨询截图。素材待替换。</figcaption>
+  </figure>
+  <p style="margin-top:36px">为什么我能设计出这种内容？我做营销快 10 年，获客和销售是我最擅长的事。我从来不研究怎么让内容跑出更多流量，那没用，我只研究消费心理学，说白了就是研究人性：家长看到什么会好奇停下来？看到什么会觉得你靠谱？看到什么会觉得不能再拖、现在就要问清楚？听到什么介绍会马上掏钱？</p>
+  <p>带过学生的老师都懂：你懂学生的心理，就知道怎么说话他愿意听、怎么表达他能从不开窍变成爱上这门课、怎么相处他会反复续课。这靠的不是讲课能力，而是对心理和人性的理解。招生内容一个道理：<strong>不是把知识点讲得多全，而是按家长愿意花钱的心理顺序去设计</strong>——先让他觉得「这说的就是我家孩子」，再让他相信「这个老师懂问题出在哪」，最后给他一个现在就咨询的理由和极低门槛的行动入口。</p>
+  <h3>报了私教，我怎么确保你做出这种内容？</h3>
+  <p>这种内容具体怎么做，在一对一私聊里我会直接帮你设计。比如你是教语文的，我会给你 10 条语文老师获客的招生内容模板，你套用自己的年级、城市和课程就能发。你不会套用也没关系，我一对一手把手教你，卡在哪一步，我们直接语音，我现场告诉你怎么改。</p>
+  <p>所以我的一对一私教，不是把你变成营销高手，而是把复杂的事情简单化，简单到你只需要照做就行。这样才能保障你快速拿到结果，而不是花了钱，最后有可能做不起来。</p>
+  <p>这个世界最聪明的人，都擅长借用别人的智慧，站在巨人的肩膀上做成自己的事。</p>
+  <p class="keyline">内容不是发给所有人看的，是冲着正在找老师的家长设计的，所以播放不高也能来咨询。</p>
+</section>
+
+<section class="chapter">
+  <p class="ch-label"><span class="no">03</span>　获客稳定</p>
+  <h2 class="ch-title">获客非常稳定，每天都有家长主动咨询</h2>
+  <p class="lead">上一条解决的是「家长看完咨不咨询」。这一条解决的是「家长能不能持续看到你」。</p>
+  <p>好传单做出来了，你还得把它发出去，而且要源源不断地带客户进来。先看两样东西。</p>
+  <p>第一样，我直接打开平台搜索框：不切账号、不提前准备，输入「杭州 + 学科 + 怎么选」这种家长真会搜的词，你看排在前面的这几条，都是我们做的招生内容。换个词，「某某年级 + 学科 + 跟不上怎么办」，还在；再换「本地 + 学科 + 老师推荐」，还是在。再看发布日期，有的已经是几个月前发的了，到现在还在被搜到、还在带咨询。</p>
+  <figure class="demo">
+    <div class="demo-face">
+      <span class="d-tag">演示 5 · 待替换真实录屏</span>
+      <span class="play" aria-hidden="true"></span>
+      <p class="d-title">现场搜索「城市 + 学科」，排在前面的都是我们的招生内容</p>
+    </div>
+    <figcaption>依次搜索 3 个以上关键词，结果页不剪辑；再附发布较早、至今仍有咨询的视频数据页。素材待替换。</figcaption>
+  </figure>
+  <p style="margin-top:36px">第二样，投流后台：这一栏是花费金额，这一栏是带来的家长咨询数，你自己除一下，就知道一个精准家长大概多少钱。再看定向设置，地区只选了本地，来的就是你家门口的家长。你拿这个成本跟你招一个学生能赚的钱比一比，划不划算，自己就算得出来。</p>
+  <figure class="demo">
+    <div class="demo-face">
+      <span class="d-tag">演示 6 · 待替换真实截图</span>
+      <span class="play" aria-hidden="true"></span>
+      <p class="d-title">投流后台：花费 ¥—，带来家长咨询 — 个</p>
+    </div>
+    <figcaption>圈出花费、咨询数和日期，以及只投本地的定向设置。真实数据不修改，素材待替换。</figcaption>
+  </figure>
+  <h3>为什么大多数老师天天拍视频，客户却今天有、明天没？</h3>
+  <p>因为大多数老师死磕的是推荐流量。推荐流量最大的问题是不稳定、不可持续：今天发一条运气好跑了一点播放，平台不会一直给你推，你只能接着发新的，新内容很快又没流量了。你永远在忙着做新内容换一点可怜的曝光，一停下来就没客户，关键是 90% 的情况下，多数人发的内容根本没人看。</p>
+  <p>背后的内幕超乎你的预料。抖音、小红书、视频号，平台自己不生产内容，靠创作者贡献内容留住用户。2023 年之前平台缺内容，你随便拍一条它都给你大量推流；如今平台完全不缺内容，连大学毕业生找不到工作都去做自媒体，它凭什么还要白送你流量？到了这个阶段，平台都会想尽办法把流量卖掉，把真正有消费能力、舍得花钱的流量卖给付费投流的人。给你免费推流，你把客户拿去招生赚钱，平台一分钱好处都捞不到，它怎么可能做这种蠢事？</p>
+  <p>你只站在自己的角度看，你就是局中人，你永远看不透给你做局的那个人。所以 2025 年、2026 年但凡做过短视频的都能感觉到，推荐流量比前几年难做了很多很多，不是一点。</p>
+  <p>我能看透这些，是因为同样的周期我经历过好几次：2015 年做淘宝，免费流量没了就得充钱开直通车；2017 年做公众号，后来想要腾讯的流量得买腾讯广告；2019 年我靠小红书免费流量做到年利润 300 万，2023 年后也得付费投薯条、聚光、千帆。所有平台都会走到卖流量这一步，抖音、小红书、视频号现在都已经走到了。</p>
+  <p>所以不要再研究真人出镜做个人 IP、开直播、爆款文案、钩子开头、拍摄剪辑、打光、起号了，这些努力在趋势面前一文不值。真正能拿到结果的人，都要顺应趋势。</p>
+  <p><strong>我的主张跟外面 99% 教短视频的人完全反着来：彻底放弃推荐流量，只做搜索流量 + 付费投流。</strong></p>
+  <h3>第一条路：搜索流量，24 小时不休息的招生管道</h3>
+  <p>这条路对独立老师有三个巨大的好处：</p>
+  <ol class="num">
+    <li><b class="t">来的客户付费意向极强，成交极其痛快</b>刷视频的家长是在打发时间；打开搜索框主动搜的家长，是孩子正遇到学习问题、此刻非常着急、带着需求来的。他是主动来找你的，不是你硬推销拉过来的。这种家长加到微信，根本不需要你费尽口舌铺垫，很多聊不了几句就直接付款报课了。</li>
+    <li><b class="t">内容一次弄好，长期带新客户</b>方法很简单：做招生内容时，把家长报课前高频搜索的关键词植入进去，比如「杭州少儿编程哪里好」「杭州数学提升选哪里」「杭州英语老师推荐」。这些词每天都有大量本地家长在搜。哪怕平台一丁点推荐流量都不给你，只要家长还在搜，你的视频就会源源不断被搜到、被看到。今天发的内容，未来半年、一年，只要家长还在搜，它就一直在给你带客户。你在上课、在睡觉，它都在工作。</li>
+    <li><b class="t">靠数量实现关键词霸屏，形成包围式信任</b>你不是只能做一个关键词。AI 5 分钟生成一条内容，意味着你可以把家长会搜的几十个、甚至一百个关键词，全部批量做成招生内容铺出去。家长搜「初二数学跟不上怎么办」看到你，搜「一对一补习怎么选」看到你，搜「本地靠谱数学老师」还是看到你。翻来翻去全是你的内容，这种包围式触达，家长对你的信任和买课欲望基本直接拉满。</li>
+  </ol>
+  <h3>第二条路：付费投流，花钱买确定性的客户</h3>
+  <p>很多老师一听投流就害怕，觉得那是大机构烧钱玩的。其实付费投流反而是最省心、最确定的来客户办法。</p>
+  <p>我自己的经历就是证据：2019 年我开始做知识付费，前几年做自然流量，做到每年 300 万左右利润就上不去了，因为自然流量解决不了稳定、批量、可持续获客。从 2023 年我全面转向付费投流，2023～2024 年将近一年，我总共只发了 15 条短视频，靠持续给这 15 条投流加热，卖出去 300 多个 6 万块的高客单课程，刨去投流成本实打实超过 1000 万，我靠这笔收入在杭州站稳了脚跟，全款买了车子房子。如果继续做自然流量，无论如何不可能卖出 300 个 6 万块的课程。我讲这个不是炫耀，是证明投流这条路我自己跑通过；至于这套打法用在独立老师招本地学生身上行不行，你往下看学员的真实过程，不要只听我的故事。</p>
+  <p>投流对你有三个好处：</p>
+  <ol class="num">
+    <li><b class="t">不用天天死磕新内容，5 条好视频就能一直用</b>跑出 5 条能带来家长咨询的视频，就不用天天做新内容了，把这 5 条拿去投流，它就能源源不断带新客户。你在睡觉、旅游、带孩子的时候，它也在帮你获取客户。免费推荐流量完全做不到这一点。</li>
+    <li><b class="t">只要投入产出比划算，就直接花钱买客户</b>你做独立老师，就是自己创业当老板。做生意最重要的不是省钱，是投入产出比。花 1 块钱投流，招到学生能赚回 2 块、3 块，就没必要自己苦哈哈找客户，直接花钱买精准流量。账怎么算？拿单个咨询成本跟你招一个学生赚的钱比，划算就放大，不划算就停，就这么简单。</li>
+    <li><b class="t">只投同城，咨询天然精准</b>自然流量发出去平台推给全国的人，绝大多数对你没用。付费投流可以只让你的城市、甚至你周边的家长看到，来的咨询都是你接得住的学生，不浪费一分钱。</li>
+  </ol>
+  <p>所以「稳定」不是靠某条视频突然爆了，而是两条管道一起工作：<strong>搜索流量每天承接主动找老师的家长，付费投流按你的预算和城市持续放大。一条长期积累，一条即时可控。每天有家长主动咨询，是这个结构运转的必然结果，不是运气。</strong></p>
+  <h3>报了私教，这一条我怎么保障</h3>
+  <p>关键词不用你猜，我带你挖你这个学科、这个城市家长真正会搜的词，告诉你先铺哪些、文案里怎么植入。投流从小额测试开始，我陪你看数据：哪条视频带来的咨询多、咨询的家长对不对、单个咨询成本划不划算，我帮你判断哪条放大、哪条停掉。先用小钱验证，验证划算再放大，这是带你的顺序，也是保护你预算的顺序。</p>
+  <p class="keyline">稳定来自搜索加投流两条可控管道，不靠平台推荐的运气。</p>
+</section>
+
+<section class="chapter">
+  <p class="ch-label"><span class="no">04</span>　成功率很高</p>
+  <h2 class="ch-title">找我学私教，多数老师学完都能拿到结果</h2>
+  <p class="lead">先看我私教里实际交付给学员的东西。</p>
+  <p>第一个，这是我给一位老师调教好的 AI 出的视频，风格、配音都是按他的喜好调的，他拿到手就能直接批量出片。第二个，这是某个学科 10 条招生模板里的几条，你看它是怎么一句一句让家长停下来、信任你、来咨询的。第三个，这是我和学员的语音指导记录，他卡在哪、我怎么带他过去的，你可以直接看到。</p>
+  <figure class="demo">
+    <div class="demo-face">
+      <span class="d-tag">演示 7 · 待替换真实交付素材</span>
+      <span class="play" aria-hidden="true"></span>
+      <p class="d-title">学员调教好的 AI 样片、学科招生模板节选、语音指导记录</p>
+    </div>
+    <figcaption>均须打码并征得学员同意。素材待替换。</figcaption>
+  </figure>
+  <div class="todo"><b>待填：真实学员结果 1～2 个</b>（不要只晒收入）：某老师教什么学科、在哪个城市；启动前靠什么招生、一个月几个咨询；第几天发出第一批内容、第几天收到第一个家长咨询；测试期花了多少投流费、带来多少咨询。附带日期的截图，打码并征得本人同意。没有真实学员结果，就删掉这一段并弱化成功率表述，不要编。</div>
+  <p>你看学员案例的时候，重点看三件事：他是不是跟你一样的普通独立老师，他启动前是不是跟你现在差不多，他拿到咨询用了几天、花了多少钱。这三件事对得上，这套干法对你才有参考价值。</p>
+  <p>为什么我敢说多数老师学完都能拿到结果？四个原因，第一个最核心。</p>
+  <h3>第一个原因：只做搜索流量和付费投流，从来不做免费流量</h3>
+  <p>你回想一下，以前学的短视频课为什么学完做不起来？因为它们教的都是推荐流量。推荐流量能不能做起来，要看你会不会出镜、镜头感好不好、文案写得怎么样、能不能熬过几个月的起号期，最后还要看平台给不给你推、哪条能不能爆。每一个环节都是变量，哪一个卡住你就做不起来。说白了，推荐流量拼的是老师的个人能力，再加上赌运气。</p>
+  <p><strong>我不教这个。我只教你做搜索流量和付费投流。尤其是付费投流，它几乎是 100% 的成功率。为什么？</strong></p>
+  <ul class="plain">
+    <li><strong>不需要起号。</strong>新账号也一样，今天充钱，今天平台就把你的招生视频推给精准的家长，不用熬几个月等账号起来。</li>
+    <li><strong>不需要你个人能力有多强。</strong>你不用会出镜，不用会写爆款，不用懂算法。你不是在跟几百万创作者抢免费流量，你是在花钱买流量。</li>
+    <li><strong>只要充钱，就能拿到精准客资。</strong>平台就是靠卖流量赚钱的，你付钱，它就一定给你流量；你还能选城市、选人群，只让本地有孩子上学的家长看到。</li>
+  </ul>
+  <p>你今天花 100 块，能获取一批精准客户；明天还想要，再花 100 块；后天想招更多学生，花 200 块就行。想要多少客户，加预算就行，只要你带得过来。自然流量你想要 50 个客户也没有办法，投流只需要加预算。</p>
+  <p>所以从根子上，就不存在「学完以后做不起来」的可能性，对不对？你要做的，是把钱花在能带来咨询的视频上，这一步我陪你一起做。</p>
+  <h3>第二个原因：搜索流量吃的是刚需，不是赌算法</h3>
+  <p>家长搜「某某年级数学跟不上怎么办」「本地英语老师推荐」，这些需求每天客观存在，只要有孩子在上学，就有家长在搜，跟平台推不推你没关系。你用 AI 把高频搜索词批量铺开，铺一个就多一个被搜到的机会。结果是靠数量堆出来的，不是靠运气碰出来的。</p>
+  <h3>第三个原因：最容易劝退老师的门槛，全被 AI 拆掉了</h3>
+  <p>不敢出镜、没时间拍剪、憋不出文案——很多老师死在第一步。在这套干法里，这些门槛全不存在：手机打字告诉 AI 需求，它自动写出教培招生文案，再用你的声音直接生成视频，不露脸、不剪辑，一个小时十几条。</p>
+  <h3>第四个原因：不是丢给你一套录播课，让你回去自己摸索</h3>
+  <p>大部分人学完做不起来，最大的原因是听课时热血沸腾，回去一做全是问题，没人管，最后不了了之。我的私教是一对一带着你做的：AI 我给你调教好，拿来就能出片；招生内容按你的学科给你 10 条模板，套用就能发；关键词我带你挖，投流视频我带你挑，数据我陪你看；卡在哪一步，直接语音，我现场告诉你怎么解决。</p>
+  <p>把最容易失败的原因一个个拿掉，你自己要做的就剩一件事：照着做，把内容发出去，接住来咨询的家长。这就是为什么我敢说，多数老师学完都能拿到结果。</p>
+  <p class="keyline">不做免费流量、只做搜索和付费，成功不靠你的天赋和运气，所以多数老师能走完。</p>
+</section>
+
+<section class="chapter">
+  <p class="ch-label"><span class="no">05</span>　见效很快</p>
+  <h2 class="ch-title">见效很快，5～7 天就能看到效果</h2>
+  <p class="lead">先看一位老师从启动到第一批家长咨询的真实记录：</p>
+  <div class="timeline">
+    <div class="row"><div class="day">第 1 天</div><div><h4>定方向</h4><p>理清学科、年级段、城市，整理第一批家长高频搜索关键词；录一条声音，把 AI 调成喜欢的风格。</p></div></div>
+    <div class="row"><div class="day">第 2 天</div><div><h4>出内容</h4><p>AI 写好招生文案、批量生成视频，一个小时十几条，第一批关键词的内容就做出来了。</p></div></div>
+    <div class="row"><div class="day">第 3 天</div><div><h4>铺出去</h4><p>第一批招生视频发布上线；同时挑表现好的视频，开小预算只投本地。</p></div></div>
+    <div class="row"><div class="day">第 3～7 天</div><div><h4>看咨询</h4><p>投流当天就有本地家长看到视频，搜索里也开始能搜到自己的内容，私信开始出现主动来问课的家长。</p></div></div>
+  </div>
+  <figure class="demo">
+    <div class="demo-face">
+      <span class="d-tag">演示 8 · 待替换真实记录</span>
+      <span class="play" aria-hidden="true"></span>
+      <p class="d-title">第 1～7 天按天记录：关键词清单、视频列表、发布页、投流后台、第一条咨询</p>
+    </div>
+    <figcaption>每张图标真实日期，学员信息打码并征得同意。素材待替换。</figcaption>
+  </figure>
+  <p style="margin-top:36px">为什么别人做短视频要熬三五个月，这套干法 5～7 天就能看到效果？三个原因：</p>
+  <ol class="num">
+    <li><b class="t">付费投流根本不用经历起号期</b>做免费流量，新账号前面发的内容基本没人看，得熬 3～6 个月起号，很多人熬不到那天就放弃了。付费投流不用起号，今天充钱，今天平台就把视频推给本地精准家长。最耗时间的那段路，直接跳过了。</li>
+    <li><b class="t">内容生产几乎不花时间</b>以前一条视频写稿、拍摄、剪辑折腾一两天，一周做出两三条。现在 AI 写文案、5 分钟出一条视频、一个小时十几条，前两天就能把第一批高频搜索关键词的内容全部铺出去。</li>
+    <li><b class="t">看到视频的，都是急着找老师的家长</b>投流只投本地有孩子上学的家长，搜索来的更是主动在找老师的家长。再加上视频是直接招生的内容——开头喊出卡点、中间建立信任、结尾给咨询理由，不需要先攒粉丝慢慢培养信任，他当天看到，当天就可能来问。</li>
+  </ol>
+  <p>说句实在话：5～7 天看到效果，指的是<strong>跑出第一批精准家长主动来咨询</strong>，不是 7 天把班招满。但这第一批咨询意味着你的视频、关键词和投流都跑通了。接下来把关键词铺得更多、把能出咨询的视频加大投流，咨询会越来越多。</p>
+  <h3>报了私教，这前 7 天我怎么带你走</h3>
+  <p>前 7 天你不用自己摸顺序。每天干什么，我按清单带着你一步步走：第一天一起定学科、城市和关键词，把 AI 调好；接下来带你出内容、铺内容、开投流。当天卡住，当天打语音解决，不让一个小问题拖掉你一个星期。</p>
+  <div class="todo"><b>待填：</b>启动期的语音指导频次和回复时效。</div>
+</section>
+
+<section class="chapter">
+  <p class="ch-label"><span class="no">06</span>　直接回答</p>
+  <h2 class="ch-title">你心里剩下的几个问题，我直接回答</h2>
+  <p class="lead">五条优点讲完了。我知道你心里还剩下几个问题，不回答，你不会报名，只会沉默走人。我一个一个说。</p>
+  <div style="margin-top:44px">
+    <details class="faq"><summary>投流到底要准备多少钱？会不会很烧钱？</summary><div class="faq-body"><p>我们从小额测试开始，不是一上来大预算。测试的目的只有一个：算清你这个学科、这个城市，单个家长咨询成本是多少。账算得过来，再放大；算不过来，停下来改内容和关键词，不硬烧。你的预算是花在验证上，不是花在猜测上。</p></div></details>
+    <details class="faq"><summary>我的客单价不高，账算得过来吗？</summary><div class="faq-body"><p>我给你一个算账方法，你自己套。假设你一个学生一期课收 3000 元，单个咨询成本 50 元，10 个咨询成交 1 个，你花 500 元招到一个 3000 元的学生，这账就划算。反过来，如果你的客单价很低、咨询成本又高，账算不过来，我会在一对一里直接告诉你不适合投流放大，先靠搜索流量做。适不适合，不用猜，算完就知道。下面这个算账器，你把自己的数字套进去算。</p><div class="todo"><b>待填：</b>用真实的咨询成本区间替换上面的算例数字，并注明学科和城市。</div></div></details>
+    <details class="faq"><summary>小城市、冷门学科也行吗？</summary><div class="faq-body"><p>搜索流量看的是家长有没有在搜，投流看的是本地家长人群够不够。这两个一对一时我会陪你核：先看你这个学科在你城市的搜索词有没有量，再决定打法。量太小的，我会直说，不会为了收你学费硬说行。</p></div></details>
+    <details class="faq"><summary>AI 视频家长会不会反感？会不会同质化？</summary><div class="faq-body"><p>家长反感的不是 AI，是内容跟他没关系、像广告硬推。我们的内容开头喊的是他孩子正卡住的问题，声音用的是你自己的声音，风格按你调。家长停下来是因为说中了他，不是因为制作方式。同质化的问题靠模板套你的学科、年级、城市和真实经验来解决，模板是骨架，血肉是你的。</p></div></details>
+    <details class="faq"><summary>平台会不会限流封号？教培投放要不要资质？</summary><div class="faq-body"><p>先说清：我们不做保证提分、保证升学这类违规承诺，文案发布和投放前按平台规则审。不同平台、不同学科的投放要求不一样，一对一时我会陪你核对你这个情况能投哪个平台、需要什么材料。规则内的事我们做，规则外的不碰，这是长期招生管道的前提。</p></div></details>
+    <details class="faq"><summary>咨询进来了，我不会聊、成交不了怎么办？</summary><div class="faq-body"><p>问得好，咨询不等于招生。家长进来先问什么、怎么判断他家孩子适不适合、怎么约试听、价格怎么报，这一步接不住，前面的咨询就浪费了。一对一里我们会把你的承接过程一起看，卡在哪改哪。</p><div class="todo"><b>待确认：</b>私教是否包含家长承接话术指导。包含就写清交付形式；不包含就删掉上一句，不要承诺没交付的东西。</div></div></details>
+    <details class="faq"><summary>我上课已经很忙了，要投入多少时间？</summary><div class="faq-body"><p>第一周最忙，因为要定方向、出第一批内容、开测试，但每一步我按清单带你走。跑通以后，内容靠 AI 批量出，投流靠已经验证的视频持续跑，你日常要做的主要是接咨询。忙的是一周，换的是后面招生不用天天发愁。</p></div></details>
+    <details class="faq"><summary>我怎么知道你不是割韭菜的？</summary><div class="faq-body"><p>你不用先信我。你看演示、看学员过程、看投流后台，自己判断。报名前一对一，我会先判断你适不适合，不适合直接告诉你。保障条款我写在下一章，白纸黑字，不靠嘴说。</p></div></details>
+  </div>
+
+  <div class="calc" aria-label="投流算账器">
+    <h3>把你自己的账算一遍</h3>
+    <p class="calc-sub">拖动或输入你自己的数字。默认值是文中的示例（客单价 3000 元、单个咨询成本 50 元、10 个咨询成交 1 个），不是对你城市学科的承诺——真实咨询成本要小额测试后才知道。</p>
+    <div class="calc-field">
+      <label for="priceRange">一个学生一期课收多少
+        <span class="val"><input type="number" id="priceInput" aria-label="客单价金额（元）" value="3000" min="100" max="100000" step="100" inputmode="numeric"><span class="unit">元</span></span>
+      </label>
+      <input type="range" id="priceRange" min="500" max="20000" step="100" value="3000" aria-label="客单价">
+    </div>
+    <div class="calc-field">
+      <label for="costRange">单个家长咨询成本
+        <span class="val"><input type="number" id="costInput" aria-label="单个咨询成本金额（元）" value="50" min="1" max="5000" step="5" inputmode="numeric"><span class="unit">元</span></span>
+      </label>
+      <input type="range" id="costRange" min="10" max="500" step="5" value="50" aria-label="单个咨询成本">
+    </div>
+    <div class="calc-field">
+      <label for="rateRange">咨询到报课成交率
+        <span class="val"><input type="number" id="rateInput" aria-label="咨询成交率百分比" value="10" min="1" max="100" step="1" inputmode="numeric"><span class="unit">%</span></span>
+      </label>
+      <input type="range" id="rateRange" min="2" max="50" step="1" value="10" aria-label="咨询成交率">
+    </div>
+    <div class="calc-results">
+      <div><div class="big" id="needConsults">10<small> 个</small></div><div class="lbl">平均需要多少个咨询<br>成交 1 个学生</div></div>
+      <div><div class="big" id="cacOut">¥500</div><div class="lbl">招 1 个学生的<br>投流获客成本</div></div>
+      <div><div class="big" id="profitOut">¥2,500</div><div class="lbl">每招 1 个学生<br>扣除投流费后还剩</div></div>
+      <div><div class="big" id="roiOut">1 : 6</div><div class="lbl">投入产出比<br>投 1 元换回的学费</div></div>
+    </div>
+    <p class="calc-verdict" id="verdict">这笔账划算：花 ¥500 招到一个 ¥3,000 的学生，值得小额测试验证。</p>
+    <p class="calc-note">说明：只算投流费对学费，未扣你的教学与时间成本。咨询成本和成交率因城市、学科、客单价差异很大，所以私教里先小额测试算清真实数字，划算再放大，不划算就停下来改内容或只做搜索流量。</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <p class="ch-label"><span class="no">07</span>　交付与保障</p>
+  <h2 class="ch-title">报了私教，你到底得到什么？我怎么保障你拿到结果？</h2>
+  <p class="lead">前面五条讲的是干法，这一条讲的是交付。你交了钱，到底买到什么，我汇总成一张清单，你看清楚再决定：</p>
+  <ol class="num" style="margin-top:36px">
+    <li><b class="t">AI 调教</b>按你的风格和声音调教好，拿到手就能批量生成招生视频，不用学复杂操作。</li>
+    <li><b class="t">招生内容模板</b>按你的学科给你 10 条招生内容模板，套用年级、城市、课程就能发；第一批文案我陪你改到能发为止。</li>
+    <li><b class="t">搜索关键词布局</b>带你挖家长高频搜索词，定先铺哪些、文案里怎么植入。</li>
+    <li><b class="t">投流陪跑</b>从小额测试开始陪你看数据，哪条放大、哪条停掉、咨询成本划不划算，我帮你判断。</li>
+    <li><b class="t">一对一语音纠偏</b>卡在哪一步，直接语音，我现场告诉你怎么解决，不让你回去自己摸索。</li>
+    <li><b class="t">启动期 7 天清单</b>前 7 天每天干什么，我排好带着你走，当天卡住当天解决。</li>
+  </ol>
+  <div class="todo"><b>待填（真实信息）：</b>私教周期、语音指导频次与回复时效、价格、名额、截止时间。全部用真实信息，价格要写出来让老师心里有数，不要编倒计时。</div>
+  <p>最后把保障说到最实在的地方。我的保障不是一句「包你招到学生」，而是一套过程加一条明确条款：内容我设计、文案我陪你改、关键词我带你定、投流我陪你看数据、你卡在哪我语音当场解决。</p>
+  <div style="margin-top:40px">
+    <div class="plan"><h4>A · 免费延长陪跑<span class="pending">待选定</span></h4><p>按步骤执行满 X 天仍无第一个家长咨询，免费延长陪跑至拿到咨询，最长延长至 Y 天。（待填：X、Y 的真实天数）</p></div>
+    <div class="plan"><h4>B · 条件退款<span class="pending">待选定</span></h4><p>执行满 X 天仍无咨询，按约定比例退款；执行标准写成可核查清单。（待填：天数与退款比例）</p></div>
+    <div class="plan"><h4>C · 只讲过程保障<span class="pending">待选定</span></h4><p>不承诺结果，只把过程交付写清：内容设计、文案陪改、关键词布局、投流陪看数据、语音纠偏。</p></div>
+  </div>
+  <div class="todo"><b>待确认：</b>结果保障条款三选一后填原文。三版共同前提都要写明：老师须按审定文案发布、完成小额投流测试、配合看数据调整，不执行不触发保障。选定前不要把任何一版当成已定政策发出去。</div>
+</section>
+
+<section class="chapter" id="apply">
+  <p class="ch-label">最后</p>
+  <h2 class="ch-title">下一步怎么做？</h2>
+  <p class="lead">看到这里，你只需要判断一件事：<strong>你愿不愿意用这套已经被验证过的方法，换掉现在靠运气招生的状态，把招生主动权拿回自己手里？</strong></p>
+  <p>想进一步了解，不要只问一句「多少钱」就结束。先把你的情况发给我，我帮你判断这套方法适不适合你的学科和城市，适合再谈细节，不适合我直接告诉你。回复我这四项：</p>
+  <form class="form" id="applyForm" novalidate>
+    <div class="form-field">
+      <label for="fSubject"><span class="no">01</span>你教的学科和年级</label>
+      <input id="fSubject" type="text" placeholder="例如：初二数学 / 小学英语" autocomplete="off">
+    </div>
+    <div class="form-field">
+      <label for="fCity"><span class="no">02</span>你所在的城市（线上招生还是同城招生）</label>
+      <input id="fCity" type="text" placeholder="例如：杭州（同城招生）/ 线上招生" autocomplete="off">
+    </div>
+    <div class="form-field">
+      <label for="fSource"><span class="no">03</span>你现在的生源情况（靠什么招生、一个月大概几个咨询）</label>
+      <input id="fSource" type="text" placeholder="例如：靠转介绍，一个月大概 3 个咨询" autocomplete="off">
+    </div>
+    <div class="form-field">
+      <label for="fPrice"><span class="no">04</span>你的课程客单价大概多少</label>
+      <input id="fPrice" type="text" placeholder="例如：一期 3000 元" autocomplete="off">
+    </div>
+    <button type="submit" class="btn gold-btn">生成私聊文本</button>
+    <div class="output" id="outputBox">
+      <label for="outputText">复制这段，粘贴到私聊发给我：</label>
+      <textarea id="outputText" readonly></textarea>
+      <div style="margin-top:16px">
+        <button type="button" class="btn" id="copyBtn">一键复制</button>
+        <span class="copy-msg" id="copyMsg" role="status"></span>
+      </div>
+    </div>
+  </form>
+  <p style="margin-top:44px">我看完会一对一回复你三件事：你的招生内容应该怎么做、关键词怎么铺、第一周怎么测试，账算不算得过来。还没想好也没关系，先把学科和城市发我，我先帮你看搜索量够不够，你再决定。</p>
+  <div class="todo"><b>待填：</b>回复入口（微信号/二维码）和名额说明。私教一对一交付，能同时带的人数有限，名额和截止时间写真实信息。</div>
+  <p>独立老师最怕的不是课教得不好，而是课教得再好，没人知道、没人咨询。招生一旦变成一条稳定的管道，你才能把精力放回教学本身，学生才会越带越多、越带越稳，你这个独立老师才算真正站住了。</p>
+  <div class="finale">
+    <p class="big">不要再用爱发电了。<br><em>让家长主动来找你。</em></p>
+    <p style="margin-top:22px">回复上面四项，我们一对一聊。</p>
+  </div>
+</section>
+
+<section class="checklist" aria-label="上线前待填清单">
+  <h3>原型说明 · 上线前待填清单</h3>
+  <p>这一块是给你的检查清单，正式发布时删掉。本版借鉴参考页的宏观排版——以章节为单位、组内紧组间松、少微观组件——视觉仍是深墨绿、奶油、琥珀金编辑杂志风；完整内容按文章顺序直接呈现，不重复讲。顶部只留标题与已阅读百分比，底部「一对一聊一聊」只在滑到结尾表单区才浮现。旧版均未被覆盖。页面里所有深色演示面和「待填」标注都是待替换位置，没有编造学员结果、价格、名额和保障政策。</p>
+  <ul>
+    <li>演示 1–8 的真实录屏/截图（打码、征得同意、标日期）</li>
+    <li>姓名/称呼与一句可验证的身份；收入经历等数字确认有真实记录</li>
+    <li>真实学员结果 1～2 个；没有就删段并弱化成功率表述</li>
+    <li>真实咨询成本区间（注明学科和城市），替换算例数字</li>
+    <li>私教周期、价格、名额、截止时间、语音频次与回复时效</li>
+    <li>结果保障条款选定 A / B / C 并填真实天数或比例</li>
+    <li>是否包含家长承接话术指导；回复入口（微信号/二维码）</li>
+    <li>招生内容避免保证提分、保证升学等违规承诺，投流前按平台规则核一遍</li>
+  </ul>
+</section>
+
+</main>
+
+<div class="bottom-cta" id="bottomCta">
+  <a class="btn gold-btn" href="#apply">一对一聊一聊</a>
+</div>
+
+<script>
+(function(){
+  /* 已阅读百分比 */
+  var pct=document.getElementById('readPct'),bar=document.getElementById('progressBar');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(100,Math.max(0,Math.round(window.scrollY/max*100))):0;
+    pct.textContent='已阅读 '+p+'%';
+    bar.style.width=p+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+
+  /* 底部 CTA：滑到结尾表单区才浮现，滑回去隐藏 */
+  var cta=document.getElementById('bottomCta'),apply=document.getElementById('apply');
+  function ctaToggle(){
+    var top=apply.getBoundingClientRect().top;
+    cta.classList.toggle('show',top<window.innerHeight*0.85);
+  }
+  window.addEventListener('scroll',ctaToggle,{passive:true});
+  window.addEventListener('resize',ctaToggle);
+  ctaToggle();
+
+  /* 算账器 */
+  var fields=[
+    {range:'priceRange',input:'priceInput'},
+    {range:'costRange',input:'costInput'},
+    {range:'rateRange',input:'rateInput'}
+  ].map(function(f){return{range:document.getElementById(f.range),input:document.getElementById(f.input)};});
+  function fmt(n){return '¥'+Math.round(n).toLocaleString('zh-CN');}
+  function calc(){
+    var price=parseFloat(fields[0].input.value)||0;
+    var cost=parseFloat(fields[1].input.value)||0;
+    var rate=parseFloat(fields[2].input.value)||0;
+    if(rate<=0){rate=1;}
+    var need=100/rate,cac=cost*need,profit=price-cac,roi=cac>0?price/cac:0;
+    document.getElementById('needConsults').innerHTML=(Math.round(need*10)/10)+'<small> 个</small>';
+    document.getElementById('cacOut').textContent=fmt(cac);
+    document.getElementById('profitOut').textContent=(profit<0?'−':'')+fmt(Math.abs(profit));
+    document.getElementById('roiOut').textContent='1 : '+(Math.round(roi*10)/10);
+    var v=document.getElementById('verdict');
+    if(profit>0){
+      v.textContent='这笔账划算：花 '+fmt(cac)+' 招到一个 '+fmt(price)+' 的学生，值得小额测试验证。';
+    }else{
+      v.textContent='这笔账暂时算不过来：获客成本 '+fmt(cac)+' 已不低于客单价 '+fmt(price)+'。先靠搜索流量，或一对一里核对咨询成本与成交率再决定。';
+    }
+  }
+  fields.forEach(function(f){
+    f.range.addEventListener('input',function(){f.input.value=f.range.value;calc();});
+    f.input.addEventListener('input',function(){
+      var v=parseFloat(f.input.value);
+      if(!isNaN(v)){f.range.value=Math.min(parseFloat(f.range.max),Math.max(parseFloat(f.range.min),v));}
+      calc();
+    });
+  });
+  calc();
+
+  /* 四项表单 → 可复制私聊文本 */
+  var form=document.getElementById('applyForm');
+  var outBox=document.getElementById('outputBox'),outText=document.getElementById('outputText');
+  function val(id,fallback){
+    var v=document.getElementById(id).value.trim();
+    return v||fallback;
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    outText.value=
+      '老师你好，我想一对一聊聊这套获客干法适不适合我。\n'+
+      '1. 学科和年级：'+val('fSubject','（待填写）')+'\n'+
+      '2. 所在城市 / 招生方式：'+val('fCity','（待填写）')+'\n'+
+      '3. 现在的生源情况：'+val('fSource','（待填写）')+'\n'+
+      '4. 课程客单价：'+val('fPrice','（待填写）')+'\n'+
+      '麻烦帮我判断一下：招生内容怎么做、关键词怎么铺、第一周怎么测试，账算不算得过来。';
+    outBox.classList.add('show');
+    document.getElementById('copyMsg').textContent='';
+    outText.focus();outText.select();
+  });
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var msg=document.getElementById('copyMsg');
+    function done(){msg.textContent='已复制，去私聊粘贴发送吧。';}
+    function fallback(){outText.focus();outText.select();msg.textContent='已选中文本，长按或按 Ctrl+C 复制。';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(outText.value).then(done,fallback);
+    }else{fallback();}
+  });
+})();
+</script>
+</body>
+</html>
