@@ -1,4 +1,0 @@
-H5 销售页 Grok框架优化版 V6（空壳，无建成页面）
-创建时间：2026-12-13 15:42:53（北京时间）
-slug：h5-xiao-shou-ye-grokkuang-jia-you-hua-ban-v6
-说明：这个空间只剩空壳，没有建成页面，无法导出 HTML。实稿是下一条 13 号（slug 带 v6-2）。
