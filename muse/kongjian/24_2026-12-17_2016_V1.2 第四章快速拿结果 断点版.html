@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>V1.2 第四章快速拿结果 断点版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+/* 设计语言严格套第一章定稿 V18.19：深墨绿 + 奶油底 + 琥珀金，编辑杂志风，简洁平面无阴影 */
+:root{
+  color-scheme:light dark;
+  --paper:#f2e8d5;
+  --paper-2:#eadfc8;
+  --card:#fffaf0;
+  --card-2:#f8efdc;
+  --ink:#15362d;
+  --ink-deep:#0b2820;
+  --ink-soft:#245044;
+  --text:#22352e;
+  --muted:#68766d;
+  --gold:#bd8427;
+  --gold-bright:#dda23e;
+  --gold-soft:#f0d9a8;
+  --line:rgba(21,54,45,.16);
+  --line-strong:rgba(21,54,45,.34);
+  --danger:#9b3d32;
+  --danger-bg:#f7e3dc;
+  --good-bg:#e7ecd7;
+  --radius:18px;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0c211b;
+    --paper-2:#102a22;
+    --card:#17362d;
+    --card-2:#1c4034;
+    --ink:#f0e4cb;
+    --ink-deep:#071813;
+    --ink-soft:#c9d4c5;
+    --text:#f2ead8;
+    --muted:#b7c1b2;
+    --gold:#e0aa45;
+    --gold-bright:#efbc58;
+    --gold-soft:#5a4520;
+    --line:rgba(240,228,203,.17);
+    --line-strong:rgba(240,228,203,.36);
+    --danger:#f0a08f;
+    --danger-bg:#3b2721;
+    --good-bg:#24483a;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 8% 0%,rgba(221,162,62,.18),transparent 28rem),
+    linear-gradient(180deg,var(--paper),var(--paper-2));
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.65;
+  overflow-x:clip;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+a{color:inherit}
+
+/* 顶部只留一行标题 + 已阅读百分比 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:52px;padding:10px max(18px,calc((100vw - 760px)/2));
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar strong{font-family:var(--serif);font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reading{flex:0 0 auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.reading b{color:var(--gold);font-size:15px}
+
+.page{width:min(760px,100%);margin:0 auto;padding:34px 18px 72px}
+
+/* 章节大标题：第一章定版样式（幽灵数字 + 圆形徽章 + 金色标签 + 衬线大标题） */
+.gate-head{position:relative}
+.chapter-ghost{position:absolute;right:-4px;top:-30px;font-family:var(--serif);font-size:124px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(21,54,45,.10);pointer-events:none}
+@media (prefers-color-scheme:dark){.chapter-ghost{-webkit-text-stroke-color:rgba(240,228,203,.12)}}
+.chapter-row{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.chapter-badge{display:grid;place-items:center;width:54px;height:54px;flex:0 0 auto;border:1px solid var(--gold-soft);border-radius:50%;background:linear-gradient(155deg,var(--card),var(--card-2));color:var(--gold);font-family:var(--serif);font-size:22px;font-weight:900;font-style:italic}
+.chapter-label{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font-size:14px;font-weight:900;letter-spacing:.18em;white-space:nowrap}
+.chapter-label:after{content:"";width:34px;height:1px;background:var(--gold)}
+.gate h2{
+  margin:22px 0 20px;color:var(--ink);
+  font-family:var(--serif);font-size:clamp(30px,7.6vw,44px);font-weight:900;
+  line-height:1.22;letter-spacing:-.025em;text-wrap:balance;position:relative;z-index:1;
+}
+.lead{margin:0;max-width:36em;color:var(--text);font-size:16.5px;line-height:1.85;position:relative;z-index:1}
+.lead strong{color:var(--ink);font-weight:900}
+
+/* 手帐式标记：荧光笔划重点（克制、平面） */
+.mk-hl{
+  padding:0 .14em;margin:0 -.02em;border-radius:2px;
+  background:linear-gradient(178deg,transparent 56%,rgba(232,178,72,.42) 58%,rgba(232,178,72,.42) 93%,transparent 95%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+@media (prefers-color-scheme:dark){
+  .mk-hl{background:linear-gradient(178deg,transparent 56%,rgba(232,178,72,.34) 58%,rgba(232,178,72,.34) 93%,transparent 95%)}
+}
+
+/* 链条图示：圆圈 + 线串联，上排自己干虚线断开，下排私教金线接通 */
+.chain{
+  margin-top:30px;padding:26px 22px 24px;
+  border:1px solid var(--line);border-radius:20px;
+  background:linear-gradient(155deg,var(--card),var(--card-2));
+}
+.chain-row + .chain-row{margin-top:30px;padding-top:26px;border-top:1px dashed var(--line-strong)}
+.chain-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:20px}
+.chain-head b{font-family:var(--serif);font-size:19px;font-weight:900;color:var(--danger)}
+.chain-head span{color:var(--muted);font-size:13.5px;font-weight:700;white-space:nowrap}
+.chain-row.good .chain-head b{color:var(--ink);font-size:21px}
+.chain-row.good .chain-head span{color:var(--gold)}
+.chain-flow{display:flex;align-items:center}
+.node{
+  flex:0 0 auto;display:grid;place-items:center;text-align:center;
+  width:74px;height:74px;padding:6px;border-radius:50%;
+  border:1.5px dashed rgba(155,61,50,.55);
+  background:var(--danger-bg);color:var(--danger);
+  font-family:var(--serif);font-size:14.5px;font-weight:900;line-height:1.35;
+}
+.link{flex:1 1 auto;position:relative;height:0;border-top:1.5px dashed rgba(155,61,50,.5);margin:0 3px}
+.link i{
+  position:absolute;left:50%;top:0;transform:translate(-50%,-50%);
+  padding:1px 5px;border-radius:99px;background:var(--card);
+  color:var(--danger);font-style:normal;font-size:11px;font-weight:900;line-height:1.5;
+}
+.chain-row.good .node{
+  border:1.5px solid rgba(189,132,39,.65);
+  background:radial-gradient(circle at 34% 28%,rgba(221,162,62,.22),transparent 70%),var(--card);
+  color:var(--ink);
+}
+.chain-row.good .node.end{
+  border-color:transparent;color:#f7ecd4;
+  background:linear-gradient(155deg,#17463a,#0a2a21 76%);
+}
+.chain-row.good .link{border-top:2px solid var(--gold-bright)}
+.chain-row.good .link i{background:var(--card);color:var(--gold)}
+
+/* 五道断点：左右并排，左粉弱、右绿强，每道左一句右一句 */
+.points-title{
+  margin:52px 0 6px;color:var(--ink);font-family:var(--serif);
+  font-size:clamp(26px,7vw,34px);font-weight:900;line-height:1.35;letter-spacing:-.02em;
+}
+.points-title:before{content:"";display:block;width:38px;height:3px;margin-bottom:16px;background:var(--gold);border-radius:99px}
+.col-head{
+  display:grid;grid-template-columns:1fr 22px 1fr;gap:8px;
+  margin-top:22px;padding:0 2px;
+  color:var(--muted);font-size:13px;font-weight:900;letter-spacing:.08em;
+}
+.col-head span:last-child{color:var(--gold);text-align:right}
+.point{margin-top:18px}
+.point-head{display:flex;align-items:baseline;gap:10px;margin:0 2px 9px}
+.point-head .no{color:var(--gold);font-family:var(--serif);font-size:15px;font-weight:900;letter-spacing:.1em}
+.point-head h3{margin:0;color:var(--ink);font-family:var(--serif);font-size:20px;font-weight:900;line-height:1.35}
+.point-row{display:grid;grid-template-columns:1fr 22px 1fr;gap:8px;align-items:stretch}
+.cell{
+  display:flex;align-items:center;gap:8px;margin:0;
+  padding:15px 16px;border:1px solid var(--line);border-radius:var(--radius);
+  font-size:15px;line-height:1.6;
+}
+.cell i{flex:0 0 auto;font-style:normal;font-weight:900}
+.cell.bad{background:var(--danger-bg);color:var(--muted)}
+.cell.bad i{color:var(--danger)}
+.cell.good{background:linear-gradient(155deg,var(--card),var(--good-bg));color:var(--ink);font-weight:700}
+.cell.good i{color:var(--gold)}
+.point-arrow{display:grid;place-items:center;color:var(--gold);font-size:16px;font-weight:900}
+.audience-note{margin:20px 2px 0;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+.audience-note b{color:var(--ink);font-weight:900}
+
+/* 学员实证位：占位不编 */
+.proof{
+  margin-top:44px;padding:24px;
+  border:1px dashed var(--line-strong);border-radius:20px;
+  background:color-mix(in srgb,var(--card) 62%,transparent);
+}
+.proof-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.proof-head h3{margin:0;color:var(--ink);font-family:var(--serif);font-size:22px;font-weight:900;line-height:1.4}
+.pending{
+  display:inline-block;padding:2px 8px;border-radius:999px;
+  background:var(--gold-soft);color:#6d4b0d;font-size:12px;font-weight:900;
+}
+@media (prefers-color-scheme:dark){.pending{color:#f3d18a}}
+.proof-slot{
+  display:grid;place-items:center;text-align:center;
+  margin-top:18px;padding:34px 20px;
+  border:1px dashed var(--line-strong);border-radius:var(--radius);
+  color:var(--muted);font-size:14px;line-height:1.75;
+}
+.proof-slot b{display:block;color:var(--ink);font-family:var(--serif);font-size:17px;font-weight:900;margin-bottom:4px}
+
+/* 深绿收尾 */
+.closing{
+  margin-top:44px;padding:32px 28px;border-radius:20px;color:#f4ead4;
+  background:
+    radial-gradient(circle at 92% 0%,rgba(221,162,62,.30),transparent 13rem),
+    linear-gradient(155deg,#17463a,#0a2a21 74%);
+}
+.closing p{margin:0;font-family:var(--serif);font-size:clamp(20px,5.6vw,26px);font-weight:900;line-height:1.65}
+.closing strong{color:var(--gold-bright)}
+
+@media (max-width:560px){
+  .page{padding:26px 14px 60px}
+  .chapter-ghost{font-size:94px;top:-20px}
+  .chapter-badge{width:46px;height:46px;font-size:19px}
+  .lead{font-size:16px}
+  .chain{padding:22px 12px 20px}
+  .node{width:52px;height:52px;padding:3px;font-size:11.5px;line-height:1.3}
+  .link{margin:0 2px}
+  .link i{padding:0 3px;font-size:10px}
+  .chain-head b{font-size:17.5px}
+  .chain-row.good .chain-head b{font-size:19px}
+  .chain-head span{font-size:12.5px}
+  .col-head{grid-template-columns:1fr 16px 1fr;gap:6px;font-size:12px}
+  .point-row{grid-template-columns:1fr 16px 1fr;gap:6px}
+  .cell{padding:13px 12px;font-size:14px;line-height:1.6}
+  .point-arrow{font-size:13px}
+  .proof{padding:20px 16px}
+  .closing{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <strong>教培获客一对一私教</strong>
+  <span class="reading">已阅读 <b id="readingPct">0%</b></span>
+</header>
+
+<main class="page">
+  <section class="gate" aria-labelledby="gate4Title">
+    <div class="gate-head">
+      <span class="chapter-ghost" aria-hidden="true">04</span>
+      <div class="chapter-row">
+        <span class="chapter-badge" aria-hidden="true">4</span>
+        <span class="chapter-label">第四条 · 快速拿结果</span>
+      </div>
+      <h2 id="gate4Title">我如何帮你<br><span class="mk-hl">快速拿到结果</span></h2>
+    </div>
+
+    <p class="lead"><strong>5～7 天跑出第一批精准咨询</strong>，不是 7 天招满班。快只是结果——招生是一条链，<span class="mk-hl">断一环就是零</span></p>
+
+    <div class="chain" aria-label="招生链条对比：自己干链是断的，私教带你跑链是通的">
+      <div class="chain-row">
+        <div class="chain-head"><b>自己干</b><span>链是断的</span></div>
+        <div class="chain-flow">
+          <span class="node">有曝光</span>
+          <span class="link" aria-hidden="true"><i>断</i></span>
+          <span class="node">有<br>内容量</span>
+          <span class="link" aria-hidden="true"><i>断</i></span>
+          <span class="node">家长<br>愿意问</span>
+          <span class="link" aria-hidden="true"><i>断</i></span>
+          <span class="node">坚持<br>做下去</span>
+          <span class="link" aria-hidden="true"><i>断</i></span>
+          <span class="node">第一批<br>咨询</span>
+        </div>
+      </div>
+      <div class="chain-row good">
+        <div class="chain-head"><b>私教带你跑</b><span>链是通的</span></div>
+        <div class="chain-flow">
+          <span class="node">有曝光</span>
+          <span class="link" aria-hidden="true"><i>✓</i></span>
+          <span class="node">有<br>内容量</span>
+          <span class="link" aria-hidden="true"><i>✓</i></span>
+          <span class="node">家长<br>愿意问</span>
+          <span class="link" aria-hidden="true"><i>✓</i></span>
+          <span class="node">坚持<br>做下去</span>
+          <span class="link" aria-hidden="true"><i>✓</i></span>
+          <span class="node end">第一批<br>咨询</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="points-title">自己干，五道断点</h3>
+    <div class="col-head" aria-hidden="true"><span>你自己做</span><span></span><span>我带你做</span></div>
+
+    <div class="point">
+      <div class="point-head"><span class="no">01</span><h3>起号</h3></div>
+      <div class="point-row">
+        <p class="cell bad"><i aria-hidden="true">✕</i>发几个月没人看，还找不到原因</p>
+        <span class="point-arrow" aria-hidden="true">→</span>
+        <p class="cell good"><i aria-hidden="true">✓</i>投流今天开今天曝光</p>
+      </div>
+    </div>
+
+    <div class="point">
+      <div class="point-head"><span class="no">02</span><h3>内容量</h3></div>
+      <div class="point-row">
+        <p class="cell bad"><i aria-hidden="true">✕</i>一周两三条，量根本起不来</p>
+        <span class="point-arrow" aria-hidden="true">→</span>
+        <p class="cell good"><i aria-hidden="true">✓</i>AI 批量出片，两天铺完</p>
+      </div>
+    </div>
+
+    <div class="point">
+      <div class="point-head"><span class="no">03</span><h3>转化</h3></div>
+      <div class="point-row">
+        <p class="cell bad"><i aria-hidden="true">✕</i>干货几十条，问课的没几个</p>
+        <span class="point-arrow" aria-hidden="true">→</span>
+        <p class="cell good"><i aria-hidden="true">✓</i>只发家长看完就问课的内容</p>
+      </div>
+    </div>
+
+    <div class="point">
+      <div class="point-head"><span class="no">04</span><h3>学习</h3></div>
+      <div class="point-row">
+        <p class="cell bad"><i aria-hidden="true">✕</i>买课研究一两周，第一条还没发</p>
+        <span class="point-arrow" aria-hidden="true">→</span>
+        <p class="cell good"><i aria-hidden="true">✓</i>成品到手，直接开跑</p>
+      </div>
+    </div>
+
+    <div class="point">
+      <div class="point-head"><span class="no">05</span><h3>停摆</h3></div>
+      <div class="point-row">
+        <p class="cell bad"><i aria-hidden="true">✕</i>没人问也不知道问题在哪</p>
+        <span class="point-arrow" aria-hidden="true">→</span>
+        <p class="cell good"><i aria-hidden="true">✓</i>卡住当场拆，立刻调</p>
+      </div>
+    </div>
+
+    <p class="audience-note">投流人群按你的招生范围定：<b>同城投同城，线上投全国对应年级学科</b></p>
+
+    <div class="proof">
+      <div class="proof-head">
+        <h3>学员实证</h3>
+        <span class="pending">待补真实素材</span>
+      </div>
+      <div class="proof-slot">
+        <p style="margin:0"><b>第一条家长咨询截图</b>从启动到收到咨询，带日期放这里</p>
+      </div>
+    </div>
+
+    <div class="closing">
+      <p>不是我让你快一点，是这条路你自己走处处都可能断。我带你走的这条，<strong>每一环都有人替你接上</strong></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var pct = document.getElementById('readingPct');
+  function update() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? window.scrollY / max : 1;
+    pct.textContent = Math.min(100, Math.max(0, Math.round(ratio * 100))) + '%';
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
